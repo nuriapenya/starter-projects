@@ -284,7 +284,7 @@ a { color: var(--wpcom-link); }
 .facts li { display: flex; justify-content: space-between; padding: 6px 0; }
 .facts li span:first-child { color: var(--wpcom-text-2); }
 .aside .cta { padding-top: 16px; }
-.aside #go { height: 44px; border-radius: 999px; }
+.aside #go { height: 40px; border-radius: 2px; font-size: 13px; } /* WPDS button: 40px, 2px radius */
 .aside .desc { margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--wpcom-text-2); }
 .quick .field { margin-bottom: 12px; }
 .quick .field label, .quick .lbl { display: block; font-size: 12px; font-weight: 500; color: var(--wpcom-text-2); margin-bottom: 4px; }
@@ -420,6 +420,36 @@ details.prompt pre { white-space: pre-wrap; background: var(--wpcom-bg-2); borde
 .toast { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; background: var(--wpcom-bg-inverse); color: #fff; border-radius: 8px; padding: 12px 18px; font-size: 14px; z-index: 50; box-shadow: 0 8px 30px rgba(0,0,0,.2); animation: up var(--wpcom-dur-normal) var(--wpcom-ease-enter); }
 @keyframes up { from { opacity: 0; translate: -50% 8px; } }
 
+/* ---------- Loading, then a full-screen preview of your copy ---------- */
+.pv-load { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: var(--wpcom-bg, #fff); text-align: center; transition: opacity .5s var(--wpcom-ease); }
+.pv-load.out { opacity: 0; pointer-events: none; }
+.pv-load-in { width: min(420px, 86vw); }
+.pv-load .thumb { width: 100%; aspect-ratio: 4/3; border-radius: 12px; margin: 0 0 32px; box-shadow: 0 0 0 1px var(--line), 0 24px 60px -30px rgba(0,0,0,.35); filter: blur(var(--blur, 12px)); transition: filter .9s var(--wpcom-ease); }
+.pv-load h1 { font-family: var(--wpcom-font-display); font-weight: 400; font-size: 32px; line-height: 1.15; margin: 0 0 18px; }
+.pv-bar { height: 3px; border-radius: 3px; background: var(--wpcom-bg-3); overflow: hidden; margin: 0 auto 12px; width: 220px; }
+.pv-bar i { display: block; height: 100%; width: var(--p, 0%); background: var(--wpcom-brand); transition: width .7s var(--wpcom-ease); }
+.pv-step { font-size: 14px; color: var(--wpcom-text-2); min-height: 20px; margin: 0; }
+.pv { height: 100vh; }
+.pv-canvas { position: fixed; inset: 0; background: #fff; }
+.pv-canvas .frame { position: absolute; inset: 0; }
+.pv-box { position: fixed; right: 16px; bottom: 16px; z-index: 20; width: 340px; padding: 24px; border-radius: 8px; color: #fff; font-size: 15px; line-height: 1.5;
+	background: var(--wpcom-brand);
+	box-shadow: 0 20px 50px -20px rgba(0,0,0,.4); animation: pvIn .5s var(--wpcom-ease) both; }
+@keyframes pvIn { from { opacity: 0; translate: 0 12px; } }
+.pv-mark { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; }
+.pv-mark svg { width: 22px; height: 22px; fill: #fff; }
+.pv-mark b { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+.pv-box p { margin: 0 0 18px; }
+.pv-cta { display: grid; place-items: center; height: 44px; border-radius: 4px; background: #fff; color: var(--wpcom-brand); text-decoration: none; font-size: 15px; }
+.pv-cta:hover { background: #f0f3ff; }
+.pv-box .ag-btn { background: transparent; border-color: #fff; color: #fff; border-radius: 4px; }
+.pv-box .ag-btn:hover, .pv-box .ag-btn[aria-expanded="true"] { background: rgba(255,255,255,.12); }
+.pv-box .ag-btn .chev { color: #fff; rotate: 180deg; }
+.pv-box .ag-btn[aria-expanded="true"] .chev { rotate: 0deg; }
+.pv-box .ag-stack .mono { box-shadow: 0 0 0 2px var(--wpcom-brand); }
+.pv-box .ag-menu { top: auto; bottom: calc(100% + 6px); color: var(--wpcom-text); }
+body:has(.pv) #proto { right: auto; left: 12px; }
+@media (prefers-reduced-motion: reduce) { .pv-load, .pv-load .thumb, .pv-bar i { transition: none; } }
 /* ---------- Studio (web) ---------- */
 .st { height: 100vh; display: grid; grid-template-columns: 220px 360px minmax(0, 1fr); background: #fff; }
 .st-rail { background: #1e1e1e; color: #ddd; display: flex; flex-direction: column; padding: 12px; font-size: 13px; }
@@ -583,6 +613,12 @@ dialog.plans::backdrop { background: rgba(16,21,23,.45); }
 .proto a, .proto button { color: #fff; text-decoration: none; padding: 4px 10px; border-radius: 999px; background: none; border: 0; cursor: pointer; font-size: 12px; opacity: .75; }
 .proto a[aria-current], .proto a:hover, .proto button:hover { opacity: 1; background: rgba(255,255,255,.14); }
 .proto .lbl { padding: 0 6px 0 10px; opacity: .5; }
+/* Collapsed by default: one small dark dot; the steps open to its left */
+.proto .proto-t { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; opacity: .85; order: 9; }
+.proto .proto-t svg { width: 14px; height: 14px; }
+.proto:not(.open) { padding: 2px; }
+.proto:not(.open) > :not(.proto-t) { display: none; }
+.proto.open .proto-t { opacity: .6; }
 
 @media (max-width: 960px) {
 	.related .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -654,6 +690,29 @@ dialog.plans::backdrop { background: rgba(16,21,23,.45); }
 .s-empty { border: 1.5px dashed color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 16px; padding: 40px; text-align: center; opacity: .7; }
 .s-foot { padding: 40px 64px; font-size: 14px; opacity: .65; display: flex; justify-content: space-between; border-top: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); }
 .s-new { animation: flash 1.6s var(--wpcom-ease); }
+/* Mix & match */
+.mx-card { margin-top: 28px; padding: 16px; border: 1px solid var(--wpcom-border, #dcdcde); border-radius: 12px; }
+.mx-card h3 { margin: 0 0 4px !important; font-size: 13px !important; color: var(--wpcom-text) !important; font-weight: 600 !important; }
+.mx-card p { margin: 0 0 12px; color: var(--wpcom-text-2); line-height: 1.45; }
+.mx-card .mx-faces { display: flex; margin-bottom: 12px; }
+.mx-card .mx-faces i { width: 34px; height: 26px; border-radius: 5px; background-size: cover; background-position: center; border: 2px solid var(--wpcom-bg, #fff); margin-right: -8px; }
+.mx-step { padding: 18px 0; border-top: 1px solid var(--wpcom-border, #dcdcde); }
+.mx-step:first-of-type { border-top: 0; padding-top: 4px; }
+.mx-step h2 { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; margin: 0 0 12px; }
+.mx-step h2 span { width: 22px; height: 22px; border-radius: 50%; background: var(--wpcom-bg-3); display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+.mx-looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mx-look { padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font-size: 12px; color: var(--wpcom-text-2); }
+.mx-look i { display: block; aspect-ratio: 4/3; border-radius: 8px; background-size: cover; background-position: center; margin-bottom: 5px; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .15s; }
+.mx-look[aria-checked="true"] { color: var(--wpcom-text); font-weight: 500; }
+.mx-look[aria-checked="true"] i { outline-color: var(--wpcom-brand); }
+.mx-look:focus-visible { outline: none; } .mx-look:focus-visible i { outline-color: var(--wpcom-text); }
+.mx-secs { display: flex; flex-wrap: wrap; gap: 6px; }
+.mx-sec { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid var(--wpcom-border, #dcdcde); background: none; font-size: 13px; cursor: pointer; color: var(--wpcom-text); transition: background .15s, border-color .15s; }
+.mx-sec b { font-weight: 400; width: 14px; text-align: center; color: var(--wpcom-text-2); }
+.mx-sec[aria-pressed="true"] { background: var(--wpcom-bg-3); border-color: transparent; }
+.mx-sec[aria-pressed="true"] b { color: var(--wpcom-brand); }
+.mx-sum { font-size: 13px; color: var(--wpcom-text-2); margin: 0 0 12px; line-height: 1.5; }
+.mx-sum b { color: var(--wpcom-text); font-weight: 500; }
 @keyframes flash { 0% { box-shadow: inset 0 0 0 4px var(--wpcom-brand); } 100% { box-shadow: inset 0 0 0 4px transparent; } }
 /* Mobile site layout */
 .s-site.m .s-nav { padding: 20px 24px; }
@@ -936,7 +995,7 @@ const R = [
 	  feats: [['Care guides', 'On every product.'], ['Delivery', 'Local zones and dates.'], ['Gift notes', 'Add one at checkout.']],
 	  about: 'A plant shop with products and care guides.',
 	  forList: ['Plant shops', 'Florists'], uses: ['WooCommerce', 'Block theme'] },
-	{ id: 'calc-block', blurb: 'One working calculator block for the site you already have, with your own rates.', cat: 'Add-ons', sub: 'Blocks', title: 'Savings calculator', line: 'Add a working calculator to a site you already have',
+	{ id: 'calc-block', blurb: 'One working calculator block for the site you already have, with your own rates.', cat: 'Apps', sub: 'Blocks', title: 'Savings calculator', line: 'Add a working calculator to a site you already have',
 	  brand: 'Your site', tagline: 'See what you could save', subline: 'A calculator block your agent sets up with your numbers.', cta: 'Get a quote',
 	  pal: { bg: '#ffffff', fg: '#1e1e1e', ac: '#3858e9', soft: '#ecf0f9' }, font: 'sans', plan: 'business', addon: true,
 	  extra: { label: 'Your rate', unit: 'per kWh', value: '0.28' },
@@ -944,7 +1003,7 @@ const R = [
 	  feats: [['Your numbers', 'Rates and assumptions are yours.'], ['Any theme', 'Picks up your site’s styles.'], ['Leads', 'Results can go into a form.']],
 	  about: 'Not a whole site: one block added to the site you have. Your agent installs it and sets your numbers.',
 	  forList: ['Existing WordPress.com sites'], uses: ['Calculator block', 'Form block'] },
-	{ id: 'booking', blurb: 'One booking block for the site you already have. Visitors pick a free slot.', cat: 'Add-ons', sub: 'Blocks', title: 'Appointment booking', line: 'Let visitors pick a time slot',
+	{ id: 'booking', blurb: 'One booking block for the site you already have. Visitors pick a free slot.', cat: 'Apps', sub: 'Blocks', title: 'Appointment booking', line: 'Let visitors pick a time slot',
 	  brand: 'Your site', tagline: 'Book a time', subline: 'Visitors pick a slot, you get an email.', cta: 'Book',
 	  pal: { bg: '#ffffff', fg: '#1e1e1e', ac: '#3858e9', soft: '#ecf0f9' }, font: 'sans', plan: 'personal', addon: true,
 	  extra: { label: 'Slot length', value: '30 minutes' },
@@ -956,11 +1015,11 @@ const R = [
 // The portfolio starters in starters/portfolio: real pages, shown live in an iframe.
 const PF = [
 	{ id: "pf-studio", src: "starters/portfolio/studio.html", kind: "Designer or small studio", blurb: "For designers and small studios. Visitors can start a project from any page.", cat: 'Websites', sub: 'Portfolio', title: "Studio", line: "Designer or small studio. Start a project",
-	  brand: "Lindqvist", tagline: "Independent design studio", subline: "Lindqvist is an independent design studio in Copenhagen making brand identities, packaging and type for companies that plan to stay.", cta: "Start a project", pal: { bg: '#ffffff', fg: '#111111', ac: '#111111', soft: '#f0f0f0' }, font: 'sans', plan: 'premium',
+	  brand: "Lindqvist", tagline: "Brand identities that stay put for a decade.", subline: "Lindqvist is an independent design studio in Copenhagen making brand identities, packaging and type for companies that plan to stay.", cta: "Start a project", pal: { bg: '#ffffff', fg: '#111111', ac: '#111111', soft: '#f0f0f0' }, font: 'sans', plan: 'premium',
 	  feats: [['Home', 'Work up front, one clear next step.'], ['Project pages', 'A page for each piece of work.'], ['Enquiries', "“Start a project”, checked and confirmed in place."]],
 	  about: "A portfolio for designers and small studios.", forList: ["Designer or small studio"], uses: ["Block theme", "Patterns", "Jetpack Forms"] },
 	{ id: "pf-darkroom", src: "starters/portfolio/darkroom.html", kind: "Photographer (portrait, wedding)", blurb: "For portrait and wedding photographers. Visitors can book a shoot from any page.", cat: 'Websites', sub: 'Portfolio', title: "Darkroom", line: "Photographer (portrait, wedding). Book a shoot",
-	  brand: "Elio Marsh", tagline: "Portraits, weddings and weather byElio Marsh", subline: "Elio Marsh photographs people, weddings and weather. Based in Lisbon, booking across Europe.", cta: "Book a shoot", pal: { bg: '#ffffff', fg: '#111111', ac: '#111111', soft: '#f0f0f0' }, font: 'sans', plan: 'premium',
+	  brand: "Elio Marsh", tagline: "Portraits, weddings and weather by", subline: "Elio Marsh photographs people, weddings and weather. Based in Lisbon, booking across Europe.", cta: "Book a shoot", pal: { bg: '#ffffff', fg: '#111111', ac: '#111111', soft: '#f0f0f0' }, font: 'sans', plan: 'premium',
 	  feats: [['Home', 'Work up front, one clear next step.'], ['Project pages', 'A page for each piece of work.'], ['Enquiries', "“Book a shoot”, checked and confirmed in place."]],
 	  about: "A portfolio for portrait and wedding photographers.", forList: ["Photographer (portrait, wedding)"], uses: ["Block theme", "Patterns", "Jetpack Forms"] },
 	{ id: "pf-catalogue", src: "starters/portfolio/catalogue.html", kind: "Artist with a print shop", blurb: "For artists who sell prints. Visitors can add to bag from any page.", cat: 'Websites', sub: 'Portfolio', title: "Catalogue", line: "Artist with a print shop. Add to bag, Commission",
@@ -976,7 +1035,7 @@ const PF = [
 	  feats: [['Home', 'Work up front, one clear next step.'], ['Project pages', 'A page for each piece of work.'], ['Enquiries', "“Buy a print”, checked and confirmed in place."]],
 	  about: "A portfolio for documentary photographers.", forList: ["Documentary and street photographer"], uses: ["Block theme", "Patterns", "WooCommerce"] },
 	{ id: "pf-stage", src: "starters/portfolio/stage.html", kind: "Choreographer and dancer", blurb: "For choreographers and dancers. Visitors can see upcoming dates from any page.", cat: 'Websites', sub: 'Portfolio', title: "Stage", line: "Choreographer and dancer. See upcoming dates",
-	  brand: "Rosa Kalnins", tagline: "RosaKalnins", subline: "Rosa Kalnins makes dance for stages, car parks and cameras. Based in Glasgow, touring Europe. Dates, workshops and commissions.", cta: "See upcoming dates", pal: { bg: '#ffffff', fg: '#111111', ac: '#111111', soft: '#f0f0f0' }, font: 'sans', plan: 'premium',
+	  brand: "Rosa Kalnins", tagline: "Choreographer and dancer. I make work for stages, car parks and cameras, usually about weight, falling and getting back up.", subline: "Rosa Kalnins makes dance for stages, car parks and cameras. Based in Glasgow, touring Europe. Dates, workshops and commissions.", cta: "See upcoming dates", pal: { bg: '#ffffff', fg: '#111111', ac: '#111111', soft: '#f0f0f0' }, font: 'sans', plan: 'premium',
 	  feats: [['Home', 'Work up front, one clear next step.'], ['Project pages', 'A page for each piece of work.'], ['Enquiries', "“See upcoming dates”, checked and confirmed in place."]],
 	  about: "A portfolio for choreographers and dancers.", forList: ["Choreographer and dancer"], uses: ["Block theme", "Patterns", "Jetpack Forms"] },
 	{ id: "pf-mural", src: "starters/portfolio/mural.html", kind: "Muralist and street artist", blurb: "For muralists. Visitors can commission a wall from any page.", cat: 'Websites', sub: 'Portfolio', title: "Mural", line: "Muralist and street artist. Commission a wall",
@@ -984,7 +1043,7 @@ const PF = [
 	  feats: [['Home', 'Work up front, one clear next step.'], ['Project pages', 'A page for each piece of work.'], ['Enquiries', "“Commission a wall”, checked and confirmed in place."]],
 	  about: "A portfolio for muralists.", forList: ["Muralist and street artist"], uses: ["Block theme", "Patterns", "Jetpack Forms"] },
 	{ id: "pf-atelier", src: "starters/portfolio/atelier.html", kind: "Fashion and portrait photographer", blurb: "For a fashion and portrait photographer. Visitors can book a session from any page.", cat: 'Websites', sub: 'Portfolio', title: "Atelier", line: "Fashion and portrait photographer. Book a session",
-	  brand: "Oda Vell", tagline: "Fashion and portrait photographer", subline: "Oda Vell photographs fashion campaigns, editorials and portraits from a daylight studio in Copenhagen. Book a session.", cta: "Book a session", pal: { bg: '#ffffff', fg: '#111111', ac: '#111111', soft: '#f0f0f0' }, font: 'sans', plan: "premium",
+	  brand: "Oda Vell", tagline: "Fashion and portrait photography from a daylight studio in Copenhagen. Campaigns, editorials and people who'd rather not be photographed.", subline: "Oda Vell photographs fashion campaigns, editorials and portraits from a daylight studio in Copenhagen. Book a session.", cta: "Book a session", pal: { bg: '#ffffff', fg: '#111111', ac: '#111111', soft: '#f0f0f0' }, font: 'sans', plan: "premium",
 	  feats: [['Home', 'Work up front, one clear next step.'], ['Project pages', 'A page for each piece of work.'], ['Enquiries', "“Book a session”, checked and confirmed in place."]],
 	  about: "A portfolio for a fashion and portrait photographer.", forList: ["Fashion and portrait photographer"], uses: ["Block theme", "Patterns", "Jetpack Forms"] },
 	{ id: "pf-still", src: "starters/portfolio/still.html", kind: "Still-life and product photographer", blurb: "For a still-life and product photographer. Visitors can send an enquiry from any page.", cat: 'Websites', sub: 'Portfolio', title: "Still", line: "Still-life and product photographer. Inquire",
@@ -992,7 +1051,7 @@ const PF = [
 	  feats: [['Home', 'Work up front, one clear next step.'], ['Project pages', 'A page for each piece of work.'], ['Enquiries', "“Inquire”, checked and confirmed in place."]],
 	  about: "A portfolio for a still-life and product photographer.", forList: ["Still-life and product photographer"], uses: ["Block theme", "Patterns", "Jetpack Forms"] },
 	{ id: "pf-muse", src: "starters/portfolio/muse.html", kind: "Portrait photographer and art director", blurb: "For a portrait photographer and art director. Visitors can book a shoot from any page.", cat: 'Websites', sub: 'Portfolio', title: "Muse", line: "Portrait photographer and art director. Book me",
-	  brand: "Adele Rivas", tagline: "Portrait photographer and art director", subline: "Adele Rivas makes portraits and art directs shoots for people, small brands and magazines. Based in Lisbon. Book me.", cta: "Book me", pal: { bg: '#ffffff', fg: '#111111', ac: '#111111', soft: '#f0f0f0' }, font: 'sans', plan: "premium",
+	  brand: "Adele Rivas", tagline: "Portraits and art direction from Lisbon. For people, small brands and the magazines that love them.", subline: "Adele Rivas makes portraits and art directs shoots for people, small brands and magazines. Based in Lisbon. Book me.", cta: "Book me", pal: { bg: '#ffffff', fg: '#111111', ac: '#111111', soft: '#f0f0f0' }, font: 'sans', plan: "premium",
 	  feats: [['Home', 'Work up front, one clear next step.'], ['Project pages', 'A page for each piece of work.'], ['Enquiries', "“Book me”, checked and confirmed in place."]],
 	  about: "A portfolio for a portrait photographer and art director.", forList: ["Portrait photographer and art director"], uses: ["Block theme", "Patterns", "Jetpack Forms"] },
 	{ id: "pf-field", src: "starters/portfolio/field.html", kind: "Landscape and travel photographer", blurb: "For a landscape and travel photographer. Visitors can buy a print from any page.", cat: 'Websites', sub: 'Portfolio', title: "Field", line: "Landscape and travel photographer. Buy a print",
@@ -1060,11 +1119,11 @@ const PF = [
 	  feats: [['Home', 'Work up front, one clear next step.'], ['Project pages', 'A page for each piece of work.'], ['Enquiries', "“Book a film”, checked and confirmed in place."]],
 	  about: "A portfolio for a videographer and filmmaker.", forList: ["Videographer and filmmaker"], uses: ["Block theme", "Patterns", "Jetpack Forms"] },
 	{ id: "pf-sound", src: "starters/portfolio/sound.html", kind: "Musician and composer", blurb: "For a musician and composer. Visitors can send a booking enquiry from any page.", cat: 'Websites', sub: 'Portfolio', title: "Sound", line: "Musician and composer. Booking enquiries",
-	  brand: "Marit Lowe", tagline: "Composer and pianist", subline: "Marit Lowe is a composer and pianist from Bergen. Records, film scores and live shows. Booking enquiries for concerts, festivals and commissions.", cta: "Booking enquiries", pal: { bg: '#ffffff', fg: '#111111', ac: '#111111', soft: '#f0f0f0' }, font: 'sans', plan: "premium",
+	  brand: "Marit Lowe", tagline: "Composer and pianist from Bergen. Quiet records, film scores, and concerts in rooms with good acoustics.", subline: "Marit Lowe is a composer and pianist from Bergen. Records, film scores and live shows. Booking enquiries for concerts, festivals and commissions.", cta: "Booking enquiries", pal: { bg: '#ffffff', fg: '#111111', ac: '#111111', soft: '#f0f0f0' }, font: 'sans', plan: "premium",
 	  feats: [['Home', 'Work up front, one clear next step.'], ['Project pages', 'A page for each piece of work.'], ['Enquiries', "“Booking enquiries”, checked and confirmed in place."]],
 	  about: "A portfolio for a musician and composer.", forList: ["Musician and composer"], uses: ["Block theme", "Patterns", "Jetpack Forms"] },
 	{ id: "pf-face", src: "starters/portfolio/face.html", kind: "Model and actor", blurb: "For a model and actor. Visitors can contact the agent from any page.", cat: 'Websites', sub: 'Portfolio', title: "Face", line: "Model and actor. Contact my agent",
-	  brand: "Elsa Marlowe", tagline: "Model and actor", subline: "Elsa Marlowe is a model and actor based in London and Paris. Portfolio, digitals, measurements and agency contacts.", cta: "Contact my agent", pal: { bg: '#ffffff', fg: '#111111', ac: '#111111', soft: '#f0f0f0' }, font: 'sans', plan: "premium",
+	  brand: "Elsa Marlowe", tagline: "Model and actor, between London and Paris. Fashion, beauty, commercials and the occasional short film.", subline: "Elsa Marlowe is a model and actor based in London and Paris. Portfolio, digitals, measurements and agency contacts.", cta: "Contact my agent", pal: { bg: '#ffffff', fg: '#111111', ac: '#111111', soft: '#f0f0f0' }, font: 'sans', plan: "premium",
 	  feats: [['Home', 'Work up front, one clear next step.'], ['Project pages', 'A page for each piece of work.'], ['Enquiries', "“Contact my agent”, checked and confirmed in place."]],
 	  about: "A portfolio for a model and actor.", forList: ["Model and actor"], uses: ["Block theme", "Patterns", "Jetpack Forms"] },
 	{ id: "pf-author", src: "starters/portfolio/author.html", kind: "Novelist", blurb: "For a novelist. Visitors can join the newsletter from any page.", cat: 'Websites', sub: 'Portfolio', title: "Author", line: "Novelist. Join the newsletter",
@@ -1072,7 +1131,7 @@ const PF = [
 	  feats: [['Home', 'Work up front, one clear next step.'], ['Project pages', 'A page for each piece of work.'], ['Enquiries', "“Join the newsletter”, checked and confirmed in place."]],
 	  about: "A portfolio for a novelist.", forList: ["Novelist"], uses: ["Block theme", "Patterns", "Jetpack Forms"] },
 	{ id: "pf-salon", src: "starters/portfolio/salon.html", kind: "Hair and makeup artist", blurb: "For a hair and makeup artist. Visitors can book an appointment from any page.", cat: 'Websites', sub: 'Portfolio', title: "Salon", line: "Hair and makeup artist. Book an appointment",
-	  brand: "Odette Vale", tagline: "Hair and makeup", subline: "Odette Vale is a hair and makeup artist in Lisbon for weddings, editorials and evenings out. Book an appointment at the studio or on location.", cta: "Book an appointment", pal: { bg: '#ffffff', fg: '#111111', ac: '#111111', soft: '#f0f0f0' }, font: 'sans', plan: "premium",
+	  brand: "Odette Vale", tagline: "Hair and makeup in Lisbon for weddings, editorials and evenings that deserve it.", subline: "Odette Vale is a hair and makeup artist in Lisbon for weddings, editorials and evenings out. Book an appointment at the studio or on location.", cta: "Book an appointment", pal: { bg: '#ffffff', fg: '#111111', ac: '#111111', soft: '#f0f0f0' }, font: 'sans', plan: "premium",
 	  feats: [['Home', 'Work up front, one clear next step.'], ['Project pages', 'A page for each piece of work.'], ['Enquiries', "“Book an appointment”, checked and confirmed in place."]],
 	  about: "A portfolio for a hair and makeup artist.", forList: ["Hair and makeup artist"], uses: ["Block theme", "Patterns", "Jetpack Forms"] },
 ];
@@ -1097,11 +1156,30 @@ const FEAT = [
 	  feats: [['Wall', 'Masonry, any length.'], ['Rating', 'Average and count.'], ['Sources', 'Your site or Google.']], uses: ['Testimonials block', 'Patterns'] },
 	{ id: 'f-fundraiser', feature: 'fundraiser', kind: 'Fundraiser', title: 'Raise', blurb: 'A donation box with a live progress bar, suggested amounts and the latest supporters.', brand: 'Common Ground', extra: { label: 'Goal', value: '50000', unit: 'USD' }, plan: 'premium', photo: '1502672260266-1c1ef2d93688', ac: '#2f7a4b',
 	  feats: [['Progress', 'Raised so far, live.'], ['Amounts', 'Suggested or custom.'], ['Supporters', 'Recent names, if they agree.']], uses: ['Donations block', 'Payments'] },
-].map(f => ({ cat: 'Add-ons', sub: 'Blocks', addon: true, line: f.kind, tagline: f.kind, subline: f.blurb, cta: 'Add it', font: 'sans', pal: { bg: '#ffffff', fg: '#111111', ac: f.ac, soft: '#f0f0f0' },
+].map(f => ({ cat: 'Apps', sub: 'Blocks', addon: true, line: f.kind, tagline: f.kind, subline: f.blurb, cta: 'Add it', font: 'sans', pal: { bg: '#ffffff', fg: '#111111', ac: f.ac, soft: '#f0f0f0' },
 	about: `One ${f.kind.toLowerCase()} block for the site you already have.`, forList: ['Existing WordPress.com sites'], ...f }));
 // Spread them through the grid: one in every six.
 FEAT.forEach((f, i) => R.splice(3 + i * 6, 0, f));
-const byId = id => R.find(r => r.id === id);
+const byId = id => id === 'mix' ? mixR() : R.find(r => r.id === id);
+
+/* ===== Mix & match: one look plus the sections you pick, as a starter of its own ===== */
+const MIXLOOKS = ['bakery', 'photo', 'yoga', 'architect', 'consultant', 'salon'];
+const MIXSEC = {
+	gallery: { name: 'Gallery', html: r => `<section class="s-sec" data-x="gallery"><h2>Selected work</h2><div class="s-tiles">${[...PH[r.ph].g, PH[r.ph].hero, ...PH[r.ph].g].slice(0, 6).map(g => `<div style="background-image:url(${img(g, 600)})"></div>`).join('')}</div></section>` },
+	prices: { name: 'Prices', html: () => `<section class="s-sec alt" data-x="prices"><h2>Prices</h2><div class="s-rows"><div><span>Taster</span><span>$45</span></div><div><span>Standard</span><span>$90</span></div><div><span>Full day</span><span>$420</span></div></div></section>` },
+	booking: { name: 'Booking', html: () => `<section class="s-sec alt" data-x="booking"><h2>Book a time</h2><div class="s-form"><span>Name</span><span>Email</span><span class="wide">Pick a date and time</span><span class="s-btn" style="width:max-content">Book</span></div></section>` },
+	shop: { name: 'Shop', html: r => `<section class="s-sec" data-x="shop"><h2>Shop</h2><div class="s-prods">${[['Gift card', 'From $25'], ['Print, A3', '$60'], ['Workshop seat', '$85']].map(([a, b], i) => `<div><div class="p-img" style="background-image:url(${img(PH[r.ph].g[i % 3], 600)})"></div><b>${a}</b><span>${b}</span></div>`).join('')}</div></section>` },
+	reviews: { name: 'Reviews', html: () => `<section class="s-sec" data-x="reviews"><h2>What people say</h2><div class="s-feats"><div><h3>★★★★★</h3><p>“Exactly what we hoped for, and then some.”</p></div><div><h3>★★★★★</h3><p>“Easy to book, lovely to deal with.”</p></div><div><h3>★★★★★</h3><p>“We tell all our friends.”</p></div></div></section>` },
+	newsletter: { name: 'Newsletter', html: () => `<section class="s-sec alt" data-x="newsletter"><h2>Get the newsletter</h2><div class="s-sub"><span>Your email</span><span class="s-btn">Subscribe</span></div></section>` },
+	faq: { name: 'FAQ', html: () => `<section class="s-sec" data-x="faq"><h2>Questions</h2><div class="s-rows"><div><span>How long does it take?</span><span>+</span></div><div><span>Do you offer refunds?</span><span>+</span></div><div><span>Where are you based?</span><span>+</span></div></div></section>` },
+	contact: { name: 'Contact form', html: (r, b) => `<section class="s-sec alt" data-x="contact"><h2>Get in touch</h2><div class="s-form"><span>Name</span><span>Email</span><span class="wide tall">How can ${esc(b)} help?</span><span class="s-btn" style="width:max-content">Send</span></div></section>` },
+};
+function mixState() { return S.mix || (S.mix = { look: MIXLOOKS[0], secs: ['gallery', 'reviews', 'contact'] }); }
+function mixR() {
+	const m = mixState(), b = R.find(r => r.id === m.look);
+	return { ...b, id: 'mix', ph: b.id, title: 'Your mix', sub: 'Mix & match', w: null, extra: undefined, mixSecs: m.secs,
+		plan: m.secs.includes('shop') ? 'business' : 'premium', blurb: 'One look plus the sections you picked, put together as your own starter.' };
+}
 
 /* ===== State ===== */
 const KEY = 'recipes-proto';
@@ -1251,7 +1329,7 @@ function site(r, d, o = {}) {
 	const meta = [d.location, r.extra?.unit ? null : extra].filter(Boolean).join(' · ');
 	const style = `--bg:${p.bg};--fg:${p.fg};--ac:${p.ac};--soft:${p.soft};--df:${f.css}`;
 	const extras = (d.extras || []).map(x => EXTRAS[x] ? EXTRAS[x](brand) : '').join('');
-	const ph = PH[r.id], full = ph.v === 'full', lite = o.still || o.small, w = lite ? 640 : 1600;
+	const ph = PH[r.ph || r.id], full = ph.v === 'full', lite = o.still || o.small, w = lite ? 640 : 1600;
 	return `<div class="s-site ${ph.v}${o.mobile ? ' m' : ''}" style="${style}" data-rate="${esc(extra)}">
 		<nav class="s-nav"><span class="s-brand">${esc(brand)}</span>${pages.map(x => `<span>${esc(x)}</span>`).join('')}<span class="s-btn">${esc(r.cta)}</span></nav>
 		<header class="s-hero"${full ? ` style="background-image:linear-gradient(180deg, rgba(0,0,0,.05) 30%, rgba(0,0,0,.55)), url(${img(ph.hero, w)})"` : ''}><div class="s-copy"><h1>${esc(tag)}</h1><p>${esc(r.subline)}</p><div class="s-acts"><span class="s-btn">${esc(r.cta)}</span><span class="s-btn out">About us</span></div>${meta ? `<div class="s-meta">${esc(meta)}</div>` : ''}</div>
@@ -1264,11 +1342,13 @@ function site(r, d, o = {}) {
 	</div>`}`;
 }
 function widget(r, extra, still) {
+	if (r.mixSecs) return r.mixSecs.map(k => MIXSEC[k] ? MIXSEC[k].html(r, r.brand) : '').join('');
+	if (!r.w) return '';
 	const w = r.w, h = `<h2>${esc(w.title)}</h2>`;
 	if (w.type === 'calc') return `<section class="s-sec alt">${h}<div class="s-calc"><div><label>Your monthly electricity bill</label><div class="big" data-bill>$140</div>${still ? '<span style="display:block;height:6px;border-radius:3px;background:var(--soft)"></span>' : '<input type="range" min="40" max="400" value="140" step="5" aria-label="Monthly bill">'}<p class="s-meta">At ${esc(money(+extra || 0.28))} per kWh</p></div><div class="res"><label>Estimated savings a year</label><div class="big" data-save>${money(calc(140, extra))}</div><div class="small">Estimate only. We confirm it after a free survey.</div></div></div></section>`;
 	if (w.type === 'rows') return `<section class="s-sec alt">${h}<div class="s-rows">${w.rows.map(([a, b]) => `<div><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}</div></section>`;
-	if (w.type === 'tiles') return `<section class="s-sec">${h}<div class="s-tiles">${[...PH[r.id].g, PH[r.id].hero, ...PH[r.id].g].slice(0, 6).map(g => `<div style="background-image:url(${img(g, 600)})"></div>`).join('')}</div></section>`;
-	if (w.type === 'prods') return `<section class="s-sec">${h}<div class="s-prods">${w.rows.map(([a, b], i) => `<div><div class="p-img" style="background-image:url(${img(PH[r.id].g[i % 3], 600)})"></div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></section>`;
+	if (w.type === 'tiles') return `<section class="s-sec">${h}<div class="s-tiles">${[...PH[r.ph || r.id].g, PH[r.ph || r.id].hero, ...PH[r.ph || r.id].g].slice(0, 6).map(g => `<div style="background-image:url(${img(g, 600)})"></div>`).join('')}</div></section>`;
+	if (w.type === 'prods') return `<section class="s-sec">${h}<div class="s-prods">${w.rows.map(([a, b], i) => `<div><div class="p-img" style="background-image:url(${img(PH[r.ph || r.id].g[i % 3], 600)})"></div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></section>`;
 	if (w.type === 'sub') return `<section class="s-sec alt">${h}<div class="s-sub"><span>Your email</span><span class="s-btn">Subscribe</span></div></section>`;
 	if (w.type === 'form') return `<section class="s-sec alt">${h}<div class="s-form"><span>Name</span><span>Email</span><span class="wide">Meal choice</span><span class="wide tall">Anything we should know?</span><span class="s-btn" style="width:max-content">Send RSVP</span></div></section>`;
 	return '';
@@ -1295,9 +1375,19 @@ function reveal() {
 	els.forEach(e => io.observe(e));
 }
 // Real pages: put the visitor's name and headline into the iframe without reloading it.
+function pfHead(doc, r) {
+	const h = doc.querySelector('h1'); if (!h) return null;
+	const n = t => t.replace(/\s+/g, '').toLowerCase(), b = n(r.brand);
+	if (n(h.textContent) === b) return [...doc.querySelectorAll('p')].find(p => h.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING) || null;
+	const em = h.querySelector('em');
+	if (em && n(h.textContent.replace(em.textContent, '')) === b) return em;
+	return h;
+}
 function pfText(fr, r) {
 	const doc = fr.contentDocument; if (!doc || !doc.body) return;
-	const h = doc.querySelector('h1'); if (h) { h.dataset.orig ??= h.innerHTML; h.innerHTML = S.tagline ? esc(S.tagline) : h.dataset.orig; }
+	// The headline field changes the headline, never the site's name: when the page's h1 is the name, use the line beside it.
+	const h = doc.__head === undefined ? (doc.__head = pfHead(doc, r)) : doc.__head;
+	if (h) { h.dataset.orig ??= h.innerHTML; h.innerHTML = S.tagline ? esc(S.tagline) : h.dataset.orig; }
 	const w = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
 	for (let n; (n = w.nextNode());) { n.orig ??= n.nodeValue; n.nodeValue = S.business ? n.orig.split(r.brand).join(S.business) : n.orig; }
 }
@@ -1351,7 +1441,7 @@ function mast() {
 	return `<header class="mast"><div class="mast-in"><a class="brand" href="#/" aria-label="WordPress.com">${WORDMARK()}</a>
 	<nav aria-label="Main"><button class="nav-i" data-menu="products" aria-expanded="false">Products${chev}</button><button class="nav-i" data-menu="resources" aria-expanded="false">Resources${chev}</button><a class="nav-i">Support</a><a class="nav-i">Pricing</a></nav>
 	<div class="msearch" role="search">${I.search}<label class="sr" for="mq">Search starter projects</label><input id="mq" type="search" placeholder="Search starter projects" value="${esc(S.q)}" autocomplete="off"></div>
-	<div class="right"><a class="login">Log in</a><a class="gs" href="#/">Get started</a></div></div></header>`;
+	<div class="right"></div></div></header>`;
 }
 let megaOpen = null;
 function openMega(k) {
@@ -1386,19 +1476,22 @@ function gallery() {
 	const q = S.q.trim().toLowerCase();
 	const inCat = R.filter(r => S.cat === 'All' || r.cat === S.cat);
 	const list = inCat.filter(r => (!S.subs.length || S.subs.includes(r.sub)) && (!q || (r.title + r.line + r.sub + r.cat).toLowerCase().includes(q)));
-	const cats = ['All', 'Websites', 'Stores', 'Add-ons'];
+	const cats = ['All', 'Websites', 'Stores', 'Apps'];
 	const subs = [...new Set(R.map(r => r.sub))];
 	const pages = Math.max(1, Math.ceil(list.length / PER)), page = Math.min(Math.max(1, S.page || 1), pages);
 	return mast() + `<div class="wrap wide">
 	<section class="hero">
 		<div><h1>Starter projects</h1>
-		<p>Real sites, made by people. Make one yours in minutes, in Studio or with your agent.</p></div>
+		<p>Ready-made sites with the design, pages, sample content and features already in place, put together by real designers. Pick one and make it yours in minutes, in Studio or with your agent.</p></div>
 		<label class="search">${I.search}<span class="sr">Search starter projects</span><input id="q" type="search" placeholder="Search starter projects" value="${esc(S.q)}"></label>
 	</section>
 	<div class="lib">
 		<aside class="side" aria-label="Filters"><h2>${list.length} ${list.length === 1 ? 'result' : 'results'}</h2>
 			<h3>Category</h3>${cats.map(c => `<button class="cat" data-cat="${c}" aria-pressed="${S.cat === c}"><span>${c}</span><span>${c === 'All' ? R.length : R.filter(r => r.cat === c).length}</span></button>`).join('')}
 			<h3>Subcategory</h3>${subs.map(s => `<label class="sub"><input type="checkbox" data-sub="${esc(s)}" ${S.subs.includes(s) ? 'checked' : ''}><span>${esc(s)}</span><span>${R.filter(r => r.sub === s).length}</span></label>`).join('')}
+			<div class="mx-card"><div class="mx-faces" aria-hidden="true">${MIXLOOKS.slice(0, 4).map(id => `<i style="background-image:url(${img(PH[id].hero, 120)})"></i>`).join('')}</div>
+				<h3>Mix & match</h3><p>Pick a look, add the sections you need, and get a starter made for you.</p>
+				<a class="btn block" href="#/mix">Start mixing</a></div>
 		</aside>
 		<div><div class="grid big">${list.slice((page - 1) * PER, page * PER).map((r, i) => scard(r, i)).join('') || '<p class="empty">Nothing matches. Try another word or clear the filters.</p>'}</div>${pager(page, pages)}</div>
 	</div></div>${curated()}`;
@@ -1464,7 +1557,7 @@ function searchView() {
 	return mast() + `<div class="wrap srch">
 	<div class="sbar">
 		<div class="sfilters">
-			<label class="sr" for="f-cat">Category</label><select id="f-cat" class="sel"><option value="">Category</option>${['Websites', 'Stores', 'Add-ons'].map(c => `<option ${S.fcat === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
+			<label class="sr" for="f-cat">Category</label><select id="f-cat" class="sel"><option value="">Category</option>${['Websites', 'Stores', 'Apps'].map(c => `<option ${S.fcat === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
 			<label class="sr" for="f-plan">Plan</label><select id="f-plan" class="sel"><option value="">Plan</option>${PLANS.map(p => `<option value="${p.id}" ${S.fplan === p.id ? 'selected' : ''}>${p.name}</option>`).join('')}</select>
 		</div>
 	</div>
@@ -1487,12 +1580,10 @@ function recipe(r) {
 			<div class="quick">
 				${r.addon ? field('name', 'Your name', S.name, 'Ana Ribeiro') : field('business', 'Site name', S.business, r.brand)}
 				${r.addon ? '' : field('tagline', 'Headline', S.tagline, r.tagline)}
-				${r.extra ? field('extra', r.extra.label, S.extra, r.extra.value, r.extra.unit) : ''}
+				${r.addon && r.extra ? field('extra', r.extra.label, S.extra, r.extra.value, r.extra.unit) : ''}
 				${r.addon || r.src ? '' : `<div class="field"><span class="lbl" id="pl">Colours</span><div class="dots" role="radiogroup" aria-labelledby="pl">${palOpts.map(([k, p]) => `<button type="button" class="dot" role="radio" data-pal="${k}" aria-checked="${S.palette === k}" title="${esc(p.name)}" aria-label="${esc(p.name)}" style="background:linear-gradient(135deg, ${p.bg} 0 50%, ${p.ac} 50% 100%)"></button>`).join('')}</div></div>`}
 			</div>
-			<div class="cta"><button class="btn primary lg block" id="go">Start with this site ${I.arrow}</button>
-				<div class="ag-wrap"><button type="button" class="ag-btn" id="agbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="agmenu"><span class="ag-stack" aria-hidden="true">${Object.keys(AGENTS).map(mono).join('')}<span class="mono more">+</span></span><span class="ag-l">Use with your agent</span>${chev}</button>
-				<div class="ag-menu" id="agmenu" role="menu" hidden><p class="ag-h">Works with any AI agent</p>${Object.entries(AGENTS).map(([k, a]) => `<button type="button" role="menuitem" data-send="${k}">${mono(k)}${a.name}</button>`).join('')}<button type="button" role="menuitem" data-copyprompt><span class="mono more">${I.copy}</span>Copy prompt for any agent</button></div></div></div>
+			<div class="cta"><button class="btn primary lg block" id="go">Start with this design</button></div>
 		</form>
 	</div>
 	<div class="about">
@@ -1505,7 +1596,47 @@ function recipe(r) {
 	<section class="related" aria-labelledby="rel-h"><div class="rel-head"><h2 id="rel-h">More like this</h2><a href="#/">See all starter projects</a></div><div class="grid">${similar(r).map(card).join('')}</div></section>
 	</div>`;
 }
+function mixView() {
+	const m = mixState(), r = mixR(), dv = S.device === 'mobile';
+	const palOpts = [['recipe', { name: 'Original', ...r.pal }], ...Object.entries(PALS)];
+	return mast() + `<div class="wrap wide">
+	<div class="crumbs"><a href="#/">Starter projects</a> / <b>Mix & match</b></div>
+	<div class="detail">
+		<div><div class="shell${dv ? ' mobile' : ''}"><div class="frame${dv ? ' mobile' : ''}" id="live" tabindex="0" aria-label="Live preview of your mix">${site(r, S, { mobile: dv })}</div></div>${seg(S.device)}</div>
+		<form class="aside" id="make" novalidate>
+			<h1>Mix & match</h1>
+			<p class="desc">Pick a look, then the sections your site needs. We put them together into one starter you can keep editing.</p>
+			<div class="mx-step"><h2><span>1</span>Pick a look</h2>
+				<div class="mx-looks" role="radiogroup" aria-label="Look">${MIXLOOKS.map(id => { const b = R.find(x => x.id === id); return `<button type="button" class="mx-look" role="radio" data-look="${id}" aria-checked="${m.look === id}"><i style="background-image:url(${img(PH[id].hero, 300)})"></i>${esc(b.brand)}</button>`; }).join('')}</div></div>
+			<div class="mx-step"><h2><span>2</span>Add sections</h2>
+				<div class="mx-secs">${Object.entries(MIXSEC).map(([k, x]) => `<button type="button" class="mx-sec" data-sec="${k}" aria-pressed="${m.secs.includes(k)}"><b aria-hidden="true">${m.secs.includes(k) ? '✓' : '+'}</b>${x.name}</button>`).join('')}</div></div>
+			<div class="mx-step"><h2><span>3</span>Name and colours</h2>
+				<div class="quick">${field('business', 'Site name', S.business, r.brand)}
+				<div class="field"><span class="lbl" id="pl">Colours</span><div class="dots" role="radiogroup" aria-labelledby="pl">${palOpts.map(([k, p]) => `<button type="button" class="dot" role="radio" data-pal="${k}" aria-checked="${S.palette === k}" title="${esc(p.name)}" aria-label="${esc(p.name)}" style="background:linear-gradient(135deg, ${p.bg} 0 50%, ${p.ac} 50% 100%)"></button>`).join('')}</div></div></div></div>
+			<div class="cta"><p class="mx-sum" id="mxsum" aria-live="polite">${mixSum(r)}</p><button class="btn primary lg block" id="go">Start with this mix ${I.arrow}</button></div>
+		</form>
+	</div></div>`;
+}
+function mixSum(r) {
+	const n = r.mixSecs.length;
+	return `<b>${n} ${n === 1 ? 'section' : 'sections'}</b> on the ${esc(R.find(x => x.id === r.ph).brand)} look · publishes on ${esc(PLANS.find(p => p.id === recPlan(r)).name)}`;
+}
 // Recommendations: same subcategory first, then same category, then shared features. Always 4.
+function agentHTML(label) {
+	return `<div class="ag-wrap"><button type="button" class="ag-btn" id="agbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="agmenu"><span class="ag-stack" aria-hidden="true">${Object.keys(AGENTS).map(mono).join('')}<span class="mono more">+</span></span><span class="ag-l">${label}</span>${chev}</button>
+	<div class="ag-menu" id="agmenu" role="menu" hidden><p class="ag-h">Works with any AI agent</p>${Object.entries(AGENTS).map(([k, a]) => `<button type="button" role="menuitem" data-send="${k}">${mono(k)}${a.name}</button>`).join('')}<button type="button" role="menuitem" data-copyprompt><span class="mono more">${I.copy}</span>Copy prompt for any agent</button></div></div>`;
+}
+function bindAgent(r) {
+	const agb = $('#agbtn'), agm = $('#agmenu'); if (!agb) return;
+	const agOpen = o => { agm.hidden = !o; agb.setAttribute('aria-expanded', o); if (o) agm.querySelector('[role=menuitem]').focus(); };
+	agb.onclick = () => agOpen(agm.hidden);
+	document.onclick = e => { if (!agm.hidden && !e.target.closest('.ag-wrap')) agOpen(false); };
+	agm.onkeydown = e => { const items = [...agm.querySelectorAll('[role=menuitem]')], i = items.indexOf(document.activeElement);
+		if (e.key === 'Escape') { agOpen(false); agb.focus(); }
+		if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus(); } };
+	document.querySelectorAll('[data-send]').forEach(b => b.onclick = () => { agOpen(false); openAgent(r, b.dataset.send); });
+	$('[data-copyprompt]').onclick = () => { agOpen(false); navigator.clipboard?.writeText(prompt(r)); toast('Prompt copied. Paste it into any agent connected to WordPress.com'); };
+}
 function similar(r) {
 	const score = x => (x.sub === r.sub ? 4 : 0) + (x.cat === r.cat ? 2 : 0) + x.uses.filter(u => r.uses.includes(u)).length;
 	return R.filter(x => x.id !== r.id).map((x, i) => [score(x), -i, x]).sort((a, b) => b[0] - a[0] || b[1] - a[1]).slice(0, 4).map(a => a[2]);
@@ -1515,10 +1646,13 @@ function field(k, label, val, ph, hint) {
 }
 function prompt(r, via) {
 	const p = S.palette === 'recipe' ? 'the original colours' : PALS[S.palette].name + ' colours';
+	if (r.mixSecs) return [`${via === 'studio' ? 'Build' : 'Use the WordPress.com MCP to build'} a new site with the “${R.find(x => x.id === r.ph).brand}” look from WordPress.com starter projects.`,
+		`Site name: ${S.business || r.brand}. Sections, in this order: ${r.mixSecs.map(k => MIXSEC[k].name).join(', ')}.`,
+		`Use ${S.palette === 'recipe' ? 'the original colours' : PALS[S.palette].name + ' colours'}. Show me the result and ask before publishing anything.`].join('\n');
 	return [via === 'studio' ? `${r.addon ? 'Add the' : 'Start from the'} “${r.title}” ${r.addon ? 'block' : 'site'}.` : `Use the WordPress.com MCP to ${r.addon ? 'add the' : 'copy the'} “${r.title}” starter project (${r.id}) ${r.addon ? 'to my site' : 'into a new preview site'}.`,
 		r.addon ? '' : `Site name: ${(S.business || r.brand).replace(/\.$/, '')}. Headline: ${S.tagline || r.tagline}.`,
 		S.name ? `Owner: ${S.name}.` : '', S.location ? `Location: ${S.location}.` : '',
-		r.extra ? `${r.extra.label}: ${S.extra || r.extra.value}${r.extra.unit ? ' ' + r.extra.unit : ''}.` : '',
+		r.addon && r.extra ? `${r.extra.label}: ${S.extra || r.extra.value}${r.extra.unit ? ' ' + r.extra.unit : ''}.` : '',
 		r.addon ? '' : `Use ${p} and ${FONTS[S.font].name.toLowerCase()} fonts. Pages: ${S.pages.join(', ')}.`,
 		'Keep its theme and patterns so it matches the preview. Show me the result and ask before publishing anything.'].filter(Boolean).join('\n');
 }
@@ -1556,6 +1690,26 @@ function editor(r) {
 	</section></div>`;
 }
 
+// After "Start with this site": a short loading screen, then the copy of the starter as a full-screen preview.
+function previewView(r) {
+	const name = S.business || r.brand;
+	return `<div class="pv">
+	<div class="pv-canvas"><div class="frame" id="live" aria-label="Preview of ${esc(name)}">${site(r, S, {})}</div></div>
+	<aside class="pv-box" aria-label="WordPress.com">
+		<div class="pv-mark">${I.w}<b>WordPress.com</b></div>
+		${S.published
+			? `<p>Your site is live at <b>${esc(S.siteUrl)}</b>.</p><a class="pv-cta" href="#/editor">Edit site</a>`
+			: `<p>This is a preview of your site, only you can see it for now. Publish it to make it public.</p><a class="pv-cta" href="#/checkout">Publish site</a>`}
+		${agentHTML('Use your own agent')}
+	</aside>
+	${S.previewReady ? '' : `<div class="pv-load" id="pvload" role="status" aria-live="polite"><div class="pv-load-in">
+		<div class="thumb">${site(r, S, { still: true })}</div>
+		<h1>Setting up ${esc(name)}</h1>
+		<div class="pv-bar"><i></i></div><p class="pv-step" id="pvstep">Copying the design</p>
+	</div></div>`}
+	</div>`;
+}
+
 // Simplified version of the one-page checkout (prototypes/single-page-signup, based on the 2026 checkout redesign).
 function checkout(r) {
 	const sl = slug(S.business || r.brand);
@@ -1567,7 +1721,7 @@ function checkout(r) {
 	const planDue = planTotal(plan), domDue = monthly ? d.was : 0, due = planDue + domDue;
 	const save = Math.round((1 - plan.yr / plan.mo) * 100);
 	return `<div class="ck">
-	<header class="ck-head"><a class="ck-brand" href="#/editor" aria-label="WordPress.com">${WORDMARK()}</a><a class="ck-back" href="#/editor">${I.back}Back to Studio</a><span class="ck-help">Need help?</span></header>
+	<header class="ck-head"><a class="ck-brand" href="#/preview" aria-label="WordPress.com">${WORDMARK()}</a><a class="ck-back" href="#/preview">${I.back}Back to preview</a><span class="ck-help">Need help?</span></header>
 	<div class="ck-grid">
 	<div class="ck-main"><div>
 		<h1>Checkout</h1>
@@ -1620,11 +1774,11 @@ function paintMsg(m) {
 }
 function buildRun(r) {
 	const steps = [
-		r.addon ? `Found your site and installed the ${r.title.toLowerCase()} block` : `Copied the “${r.title}” site into a new preview site`,
+		r.mixSecs ? `Started a new preview site with the ${R.find(x => x.id === r.ph).brand} look` : r.addon ? `Found your site and installed the ${r.title.toLowerCase()} block` : `Copied the “${r.title}” site into a new preview site`,
 		`Added ${S.business || r.brand}${S.location ? `, ${S.location}` : ''}`,
 		r.addon ? `Set ${r.extra.label.toLowerCase()} to ${S.extra || r.extra.value}` : `Applied ${S.palette === 'recipe' ? 'the original' : PALS[S.palette].name} colours and ${FONTS[S.font].name.toLowerCase()} fonts`,
 		r.addon ? 'Matched it to your theme' : `Set up pages: ${S.pages.join(', ')}`,
-		!r.w ? 'Kept the project pages and enquiry form' : r.w.type === 'calc' ? `Set the calculator to ${money(+S.extra || 0.28)} per kWh` : `Filled in ${r.w.title.toLowerCase()}`,
+		r.mixSecs ? `Added ${r.mixSecs.map(k => MIXSEC[k].name.toLowerCase()).join(', ')}` : !r.w ? 'Kept the project pages and enquiry form' : r.w.type === 'calc' ? 'Set up the savings calculator' : `Filled in ${r.w.title.toLowerCase()}`,
 	];
 	const lines = prompt(r, 'studio').split('\n').slice(0, 2).join(' ');
 	addMsg(esc(lines), 'user');
@@ -1704,7 +1858,10 @@ function route() {
 	const parts = h.split('/').filter(Boolean);
 	const r = byId(S.recipe) || R[0];
 	let view = 'gallery';
+	if (parts[0] === 't' && parts[1] === 'mix') { location.replace('#/mix'); return; }
 	if ((parts[0] === 't' || parts[0] === 'r') && byId(parts[1])) { const rr = byId(parts[1]); if (parts[2] || parts[0] === 'r') { location.replace(`#/t/${rr.id}`); return; } startRecipe(rr); view = 'recipe'; app.innerHTML = recipe(rr); }
+	else if (parts[0] === 'mix') { mixState(); startRecipe(mixR()); view = 'mix'; app.innerHTML = mixView(); }
+	else if (parts[0] === 'preview') { if (!S.recipe) startRecipe(r); view = 'preview'; app.innerHTML = previewView(byId(S.recipe)); }
 	else if (parts[0] === 'editor') { if (!S.recipe) startRecipe(r); view = 'editor'; app.innerHTML = editor(byId(S.recipe)); }
 	else if (parts[0] === 'signup') { location.replace('#/checkout'); return; }
 	else if (parts[0] === 'checkout') { if (!S.recipe) startRecipe(r); view = 'checkout'; app.innerHTML = checkout(byId(S.recipe)); }
@@ -1712,12 +1869,15 @@ function route() {
 	else { S.q = ''; app.innerHTML = gallery(); }
 	save(); frames(); proto(view); bind(view); if (view === 'search') paintResults();
 	window.scrollTo(0, 0);
-	document.title = { gallery: 'Starter projects', search: S.q ? `“${S.q}”` : 'Search', recipe: 'Starter project', editor: 'Studio', checkout: 'Checkout' }[view] + ' · WordPress.com prototype';
+	document.title = { gallery: 'Starter projects', search: S.q ? `“${S.q}”` : 'Search', recipe: 'Starter project', mix: 'Mix & match', preview: 'Preview', editor: 'Studio', checkout: 'Checkout' }[view] + ' · WordPress.com prototype';
 }
 function proto(view) {
 	const r = S.recipe || 'solar';
-	const steps = [['gallery', 'Gallery', '#/'], ['recipe', 'Starter project', `#/t/${r}`], ['editor', 'Studio', '#/editor'], ['checkout', 'Checkout', '#/checkout']];
-	$('#proto').innerHTML = `<span class="lbl">Prototype</span>${steps.map(([k, t, href]) => `<a href="${href}" ${k === view ? 'aria-current="step"' : ''}>${t}</a>`).join('')}<button id="reset">Start over</button>`;
+	const steps = [['gallery', 'Gallery', '#/'], [r === 'mix' ? 'mix' : 'recipe', 'Starter project', r === 'mix' ? '#/mix' : `#/t/${r}`], ['preview', 'Preview', '#/preview'], ['checkout', 'Checkout', '#/checkout']];
+	const open = sessionStorage.getItem('proto-open') === '1', el = $('#proto');
+	el.classList.toggle('open', open);
+	el.innerHTML = `<button class="proto-t" id="protot" aria-expanded="${open}" aria-label="${open ? 'Hide' : 'Show'} prototype steps" title="Prototype steps">${open ? '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 4 8 8M12 4l-8 8"/></svg>' : '<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3.5" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="12.5" cy="8" r="1.4"/></svg>'}</button><span class="lbl">Prototype</span>${steps.map(([k, t, href]) => `<a href="${href}" ${k === view ? 'aria-current="step"' : ''}>${t}</a>`).join('')}<button id="reset">Start over</button>`;
+	$('#protot').onclick = () => { sessionStorage.setItem('proto-open', open ? '0' : '1'); proto(view); $('#protot').focus(); };
 	$('#reset').onclick = () => { sessionStorage.removeItem(KEY); S = fresh(); location.hash = '#/'; route(); };
 }
 
@@ -1759,20 +1919,40 @@ function bind(view) {
 		document.querySelectorAll('[data-page]').forEach(b => b.onclick = () => { S.page = +b.dataset.page; route(); $('.lib').scrollIntoView({ block: 'start' }); window.scrollBy(0, -88); });
 		document.querySelectorAll('[data-sub]').forEach(c => c.onchange = () => { const s = c.dataset.sub; S.subs = c.checked ? [...S.subs, s] : S.subs.filter(x => x !== s); S.page = 1; route(); });
 	}
+	if (view === 'mix') {
+		const f = $('#live');
+		const paint = k => {
+			const r = mixR(); f.innerHTML = site(r, S, { mobile: S.device === 'mobile' }); fit(f); $('#mxsum').innerHTML = mixSum(r); save();
+			const sec = k && f.querySelector(`[data-x="${k}"]`);
+			if (sec) { sec.classList.add('s-new'); f.scrollTo({ top: f.scrollTop + sec.getBoundingClientRect().top - f.getBoundingClientRect().top - 24, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+		};
+		document.querySelectorAll('[data-look]').forEach(b => b.onclick = () => {
+			S.mix.look = b.dataset.look; S.palette = 'recipe'; S.font = mixR().font;
+			document.querySelectorAll('[data-look]').forEach(x => x.setAttribute('aria-checked', x === b));
+			document.querySelectorAll('[data-pal="recipe"]').forEach(x => { const p = mixR().pal; x.style.background = `linear-gradient(135deg, ${p.bg} 0 50%, ${p.ac} 50% 100%)`; });
+			document.querySelectorAll('[data-pal]').forEach(x => x.setAttribute('aria-checked', x.dataset.pal === 'recipe'));
+			$('#f-business').placeholder = mixR().brand; f.scrollTo(0, 0); paint();
+		});
+		document.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => {
+			const k = b.dataset.sec, on = !S.mix.secs.includes(k);
+			S.mix.secs = on ? [...S.mix.secs, k] : S.mix.secs.filter(x => x !== k);
+			b.setAttribute('aria-pressed', on); b.querySelector('b').textContent = on ? '✓' : '+';
+			paint(on ? k : null);
+		});
+		$('#f-business').oninput = e => { S.business = e.target.value; paint(); };
+		document.querySelectorAll('[data-pal]').forEach(b => b.onclick = () => { S.palette = b.dataset.pal; document.querySelectorAll('[data-pal]').forEach(x => x.setAttribute('aria-checked', x === b)); paint(); });
+		$('#make').onsubmit = e => {
+			e.preventDefault();
+			if (!S.mix.secs.length) { toast('Add at least one section first'); return; }
+			S.built = false; S.log = []; S.previewReady = false; save(); location.hash = '#/preview';
+		};
+	}
 	if (view === 'recipe') {
 		const live = () => { const f = $('#live'); if (r.src && f.querySelector('iframe')) { pfText(f.querySelector('iframe'), r); save(); return; } f.innerHTML = site(r, S, { mobile: S.device === 'mobile' }); fit(f); save(); };
 		document.querySelectorAll('[data-k]').forEach(i => i.oninput = () => { S[i.dataset.k] = i.value; live(); });
 		document.querySelectorAll('[data-pal]').forEach(b => b.onclick = () => { S.palette = b.dataset.pal; document.querySelectorAll('[data-pal]').forEach(x => x.setAttribute('aria-checked', x === b)); live(); });
-		const agb = $('#agbtn'), agm = $('#agmenu');
-		const agOpen = o => { agm.hidden = !o; agb.setAttribute('aria-expanded', o); if (o) agm.querySelector('[role=menuitem]').focus(); };
-		agb.onclick = () => agOpen(agm.hidden);
-		document.onclick = e => { if (!agm.hidden && !e.target.closest('.ag-wrap')) agOpen(false); };
-		agm.onkeydown = e => { const items = [...agm.querySelectorAll('[role=menuitem]')], i = items.indexOf(document.activeElement);
-			if (e.key === 'Escape') { agOpen(false); agb.focus(); }
-			if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus(); } };
-		document.querySelectorAll('[data-send]').forEach(b => b.onclick = () => { agOpen(false); openAgent(r, b.dataset.send); });
-		$('[data-copyprompt]').onclick = () => { agOpen(false); navigator.clipboard?.writeText(prompt(r)); toast('Prompt copied. Paste it into any agent connected to WordPress.com'); };
-		$('#make').onsubmit = e => { e.preventDefault(); S.built = false; S.log = []; save(); location.hash = '#/editor'; };
+		bindAgent(r);
+		$('#make').onsubmit = e => { e.preventDefault(); S.built = false; S.log = []; S.previewReady = false; save(); location.hash = '#/preview'; };
 	}
 	if (view === 'editor') {
 		S.log.forEach(paintMsg);
@@ -1797,6 +1977,23 @@ function bind(view) {
 		$('#ask').onsubmit = e => { e.preventDefault(); const t = ta.value.trim(); if (!t) return; ta.value = ''; ask(null, t, r); };
 		if (S.justPublished) { S.justPublished = false; save(); toast(`${S.siteUrl} is live`); }
 	}
+	if (view === 'preview') {
+		const f = $('#live'), fr = f.querySelector('iframe');
+		if (fr) fr.addEventListener('load', () => pfText(fr, r));
+		bindAgent(r);
+		const ld = $('#pvload');
+		if (ld) {
+			const steps = ['Copying the design', `Adding ${S.business || r.brand}`, 'Setting up your pages', 'Getting your preview ready'];
+			const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, t = reduce ? 150 : 850;
+			steps.forEach((x, i) => setTimeout(() => {
+				$('#pvstep').textContent = x;
+				ld.style.setProperty('--p', `${(i + 1) / steps.length * 100}%`);
+				ld.style.setProperty('--blur', `${12 - (i + 1) * 3}px`);
+			}, i * t));
+			setTimeout(() => { S.previewReady = true; save(); ld.classList.add('out'); setTimeout(() => ld.remove(), 500); }, steps.length * t + 300);
+		}
+		if (S.justPublished) { S.justPublished = false; save(); toast(`${S.siteUrl} is live`); }
+	}
 	if (view === 'checkout') {
 		const keep = fn => () => { fn(); const y = scrollY; route(); scrollTo(0, y); };
 		document.querySelectorAll('input[name=dom]').forEach(i => i.onchange = keep(() => { S.domain = +i.value; }));
@@ -1816,7 +2013,7 @@ function bind(view) {
 				const pl = plansFor(r); S.plan = (pl.find(p => p.id === S.plan) || pl.find(p => p.id === recPlan(r)) || pl[0]).id;
 				S.published = true; S.justPublished = true; S.siteUrl = [`${s}.com`, `${s}.co`, `${s}.wordpress.com`][S.domain] || `${s}.com`;
 				S.log.push({ who: 'agent', html: `<p>Your site is live at <b>${esc(S.siteUrl)}</b>. Keep editing here and push changes when you’re ready.${S.extras.includes('contact') ? '' : ' Want a contact form next?'}</p>` });
-				save(); location.hash = '#/editor';
+				S.previewReady = true; save(); location.hash = '#/preview';
 			}, 1400);
 		};
 	}
