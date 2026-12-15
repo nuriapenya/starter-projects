@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elsa Marlowe · Model and actor</title>
+<meta name="description" content="Elsa Marlowe is a model and actor based in London and Paris. Portfolio, digitals, measurements and agency contacts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f1ec;
+    --ink: #1d1b19;
+    --muted: #8a8279;
+    --line: #dcd6cd;
+    --serif: 'Bodoni Moda', Didot, Georgia, serif;
+    --sans: 'Jost', system-ui, sans-serif;
+    --pad: clamp(20px, 5vw, 72px);
+    --sec: clamp(96px, 13vw, 180px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+  .lab { font: 500 11px/1.5 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+
+  header.top { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px var(--pad); background: rgba(244,241,236,0.92); backdrop-filter: blur(10px); }
+  .mark { font: 400 20px/1 var(--serif); text-decoration: none; white-space: nowrap; }
+  header nav { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 34px); }
+  header nav a:not(.btn) { font: 500 11px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color 160ms ease; }
+  header nav a:not(.btn):hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; background: transparent; color: var(--ink); border: 1px solid var(--ink); font: 500 11px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+  .btn:hover, .btn.fill { background: var(--ink); color: var(--bg); }
+  .btn.fill:hover { background: transparent; color: var(--ink); }
+
+  /* Comp card */
+  .card { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); padding: clamp(32px, 5vw, 72px) var(--pad) 0; align-items: end; }
+  .card .ph { aspect-ratio: 4 / 5; overflow: hidden; }
+  .card h1 { margin: 0; font: 400 clamp(64px, 10vw, 180px)/0.9 var(--serif); letter-spacing: -0.02em; }
+  .card h1 em { display: block; font-style: italic; }
+  .card p { margin: clamp(24px, 4vw, 44px) 0 28px; max-width: 32ch; font-size: 18px; }
+  .stats { display: grid; grid-template-columns: repeat(8, auto); justify-content: space-between; gap: 12px 20px; margin: clamp(28px, 4vw, 48px) var(--pad) 0; padding: 18px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .stats dd { margin: 4px 0 0; font: 400 15px/1.2 var(--sans); }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .sh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: clamp(28px, 4vw, 48px); }
+  .sh h2 { margin: 0; font: 400 clamp(40px, 5vw, 76px)/1 var(--serif); }
+
+  /* Digitals */
+  .pol { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 3vw, 44px); max-width: 1100px; margin: 0 auto; }
+  .pol figure { margin: 0; padding: 12px 12px 0; background: #fff; border: 1px solid var(--line); }
+  .pol .ph { aspect-ratio: 1; overflow: hidden; }
+  .pol figcaption { padding: 14px 2px 18px; }
+
+  /* Portfolio */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 64px); }
+  .tile { display: block; text-decoration: none; }
+  .tile:nth-child(even) { margin-top: clamp(40px, 8vw, 140px); }
+  .tile .ph { aspect-ratio: 4 / 5; overflow: hidden; }
+  .tile img { transition: transform 1200ms var(--ease); }
+  .tile h3 { margin: 16px 0 2px; font: 400 clamp(24px, 2.4vw, 34px)/1.1 var(--serif); }
+  @media (hover: hover) and (pointer: fine) { .tile:hover img { transform: scale(1.03); } .tile:hover h3 { font-style: italic; } }
+
+  /* Acting credits */
+  .cr { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .cr li { display: grid; grid-template-columns: 80px 1.2fr 1fr 1fr; gap: 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .cr b { font: 400 22px/1.2 var(--serif); }
+
+  blockquote.q { margin: 0 auto; max-width: 28ch; text-align: center; font: italic 400 clamp(28px, 3.4vw, 48px)/1.2 var(--serif); }
+  .q-by { display: block; margin-top: 22px; text-align: center; }
+
+  /* Agency */
+  .agents { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); margin-bottom: clamp(40px, 6vw, 72px); }
+  .agents > div { padding: 24px 24px 24px 0; }
+  .agents > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .agents h3 { margin: 8px 0 6px; font: 400 30px/1.1 var(--serif); }
+  .agents p { margin: 0; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; max-width: 900px; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 500 11px/1.5 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #bdb5aa; border-radius: 0; padding: 8px 0 10px; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231d1b19' stroke-width='1.2'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  [data-done] { display: none; grid-column: 1 / -1; }
+  [data-done] p { margin: 0; font: italic 400 clamp(26px, 3vw, 40px)/1.2 var(--serif); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer { margin-top: var(--sec); padding: 32px var(--pad) 44px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+  footer a { text-decoration: none; }
+  footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Job page */
+  .jp { padding: clamp(32px, 5vw, 72px) var(--pad) 0; text-align: center; }
+  .jp h1 { margin: 22px 0 10px; font: 400 clamp(52px, 9vw, 150px)/0.95 var(--serif); }
+  .jp-lead { max-width: 760px; margin: clamp(36px, 5vw, 64px) auto 0; aspect-ratio: 4 / 5; overflow: hidden; }
+  .jp-body { max-width: 640px; margin: clamp(56px, 8vw, 112px) auto 0; padding: 0 var(--pad); text-align: center; }
+  .jp-body .big { margin: 0 0 18px; font: italic 400 clamp(24px, 2.6vw, 34px)/1.3 var(--serif); }
+  .jp-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin: 28px 0; }
+  .jp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 40px); padding: clamp(56px, 8vw, 112px) var(--pad) 0; }
+  .jp-pair .ph { aspect-ratio: 4 / 5; overflow: hidden; }
+  .jp-pair .ph:only-child { grid-column: 1 / -1; width: 100%; max-width: 760px; margin: 0 auto; }
+  .next { display: block; margin: var(--sec) var(--pad) 0; padding-top: 18px; border-top: 1px solid var(--line); text-align: center; text-decoration: none; }
+  .next b { display: block; margin-top: 10px; font: 400 clamp(44px, 7vw, 112px)/1 var(--serif); }
+  .next:hover b { font-style: italic; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(16px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 900px) {
+    .card { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(4, 1fr); }
+    .cr li { grid-template-columns: 64px 1fr 1fr; }
+    .cr li > :last-child { grid-column: 2 / -1; }
+  }
+  @media (max-width: 560px) {
+    .pol, .grid, .agents, form, .jp-pair { grid-template-columns: 1fr; }
+    .tile:nth-child(even) { margin-top: 0; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .agents > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .cr li { grid-template-columns: 1fr; gap: 2px; }
+    .cr li > :last-child { grid-column: auto; }
+    header nav a.hide-sm { display: none; }
+    .btn { padding: 12px 14px; letter-spacing: 0.14em; }
+  }
+</style>
+</head>
+<body data-site="Elsa Marlowe" data-title="Elsa Marlowe · Model and actor">
+
+<header class="top">
+  <a class="mark" href="#/">Elsa Marlowe</a>
+  <nav aria-label="Main">
+    <a class="hide-sm" href="#/portfolio">Portfolio</a>
+    <a class="hide-sm" href="#/digitals">Digitals</a>
+    <a class="hide-sm" href="#/acting">Acting</a>
+    <a class="btn" href="#/agent">Contact my agent</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="card">
+    <div class="ph rv"><img src="https://images.unsplash.com/photo-1485875437342-9b39470b3d95?w=1400&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1485875437342-9b39470b3d95?w=800&q=80&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1485875437342-9b39470b3d95?w=1400&q=80&auto=format&fit=crop 1400w" sizes="(max-width:900px) 100vw, 50vw" alt="Elsa Marlowe, head and shoulders, long ombre hair and round glasses, against a pale blue sky" fetchpriority="high"></div>
+    <div>
+      <h1>Elsa <em>Marlowe</em></h1>
+      <p>Model and actor, between London and Paris. Fashion, beauty, commercials and the occasional short film.</p>
+      <a class="btn fill" href="#/agent">Contact my agent →</a>
+    </div>
+  </div>
+  <dl class="stats lab">
+    <div><dt class="muted">Height</dt><dd>174 cm</dd></div>
+    <div><dt class="muted">Bust</dt><dd>82 cm</dd></div>
+    <div><dt class="muted">Waist</dt><dd>61 cm</dd></div>
+    <div><dt class="muted">Hips</dt><dd>89 cm</dd></div>
+    <div><dt class="muted">Dress</dt><dd>UK 8 · FR 36</dd></div>
+    <div><dt class="muted">Shoes</dt><dd>EU 39</dd></div>
+    <div><dt class="muted">Hair</dt><dd>Brown, ombre</dd></div>
+    <div><dt class="muted">Eyes</dt><dd>Hazel</dd></div>
+  </dl>
+
+  <section id="portfolio" aria-labelledby="pf-h">
+    <div class="sh"><h2 id="pf-h">Portfolio</h2><span class="lab muted">Recent work</span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="digitals" aria-labelledby="dg-h">
+    <div class="sh"><h2 id="dg-h">Digitals</h2><span class="lab muted">No make-up, natural light · November 2026</span></div>
+    <div class="pol">
+      <figure class="rv"><div class="ph"><img src="https://images.unsplash.com/photo-1485875437342-9b39470b3d95?w=800&q=80&auto=format&fit=crop&crop=faces" alt="Digital: Elsa Marlowe, close-up of the face" loading="lazy"></div><figcaption class="lab muted">Close</figcaption></figure>
+      <figure class="rv"><div class="ph"><img src="https://images.unsplash.com/photo-1488716820095-cbe80883c496?w=800&q=80&auto=format&fit=crop" alt="Digital: Elsa Marlowe, three-quarter length in a striped jumper by a lake" loading="lazy"></div><figcaption class="lab muted">Three-quarter</figcaption></figure>
+      <figure class="rv"><div class="ph"><img src="https://images.unsplash.com/photo-1475180098004-ca77a66827be?w=800&q=80&auto=format&fit=crop" alt="Digital: Elsa Marlowe in profile on a rocky shore" loading="lazy"></div><figcaption class="lab muted">Profile</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="acting" aria-labelledby="ac-h">
+    <div class="sh"><h2 id="ac-h">Acting</h2><span class="lab muted">Selected credits</span></div>
+    <ol class="cr">
+      <li class="rv"><span class="lab muted">2026</span><b><a href="#/work/tow" style="text-decoration:none">Tow</a></b><span>June, lead</span><span class="muted">Short film, dir. Kit Abara</span></li>
+      <li class="rv"><span class="lab muted">2025</span><b>Coastline</b><span>The swimmer</span><span class="muted">Commercial, Atlas Road Trips</span></li>
+      <li class="rv"><span class="lab muted">2024</span><b>The Quiet Floor</b><span>Ines</span><span class="muted">Stage, Wharf Street Theatre</span></li>
+    </ol>
+  </section>
+
+  <section aria-label="What casting directors say">
+    <blockquote class="q rv">Elsa takes direction in one take and still brings something you didn't ask for.</blockquote>
+    <span class="q-by lab muted">Rhea Okafor · Casting director</span>
+  </section>
+
+  <section id="agent" aria-labelledby="ag-h">
+    <div class="sh"><h2 id="ag-h">Contact my agent</h2><span class="lab muted">Bookings, options and castings</span></div>
+    <div class="agents">
+      <div><span class="lab muted">Mother agency · London</span><h3>Harlow Models</h3><p>Tamsin Greer · <a href="mailto:tamsin@example.com">tamsin@example.com</a></p></div>
+      <div><span class="lab muted">Paris</span><h3>Agence Lumen</h3><p>Camille Roux · <a href="mailto:camille@example.com">camille@example.com</a></p></div>
+    </div>
+    <form data-enquire novalidate aria-label="Booking enquiry for Elsa Marlowe">
+      <div class="f"><label for="a-name">Your name</label><input id="a-name" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="a-email">Email</label><input id="a-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="a-co">Brand, agency or production</label><input id="a-co" name="company" autocomplete="organization"></div>
+      <div class="f"><label for="a-type">Job</label>
+        <select id="a-type" name="type" required><option value="">Choose one</option><option>Campaign or lookbook</option><option>Editorial</option><option>Commercial</option><option>Film or stage casting</option></select></div>
+      <div class="f full"><label for="a-msg">Dates, location and usage</label><textarea id="a-msg" name="message" required></textarea></div>
+      <div class="form-foot"><button class="btn fill" type="submit">Send to my agent →</button><span class="lab muted">Reply within one working day</span></div>
+      <div data-done tabindex="-1" role="status"><p>Thank you, <span data-name></span>. Tamsin will come back to you within a working day.</p></div>
+    </form>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer>
+  <span class="lab">© 2026 Elsa Marlowe</span>
+  <span class="lab"><a href="#">Instagram</a> · <a href="#">Download comp card</a></span>
+  <span class="lab muted">Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'lakeside', title: 'Lakeside', kind: 'Lookbook', client: 'Fenwick & Rowe Knitwear', by: 'Sara Kell', year: 2026, img: 'photo-1475180098004-ca77a66827be', alt: 'Elsa in a brown and cream knitted jumper on a rocky lake shore',
+      line: 'Autumn knitwear, shot in one grey afternoon by a mountain lake.',
+      body: 'Twelve looks in five hours, with the wind doing the styling. The brand kept the glasses I wore to the shoot and made them part of the campaign.',
+      pair: [['photo-1488716820095-cbe80883c496', 'Elsa in a striped jumper holding a coffee by the lake'], ['photo-1485875437342-9b39470b3d95', 'Close portrait of Elsa in round glasses']] },
+    { slug: 'red-dot', title: 'Red Dot Summer', kind: 'Campaign', client: 'Maison Alba', by: 'Theo Marsh', year: 2025, img: 'photo-1502716119720-b23a93e5fe1b', alt: 'A red polka dot dress caught in the wind in a dry summer field',
+      line: 'A summer dress campaign shot in a hayfield, on film, in a heatwave.',
+      body: 'Stills and a 30 second film on the same day. Most of the movement in the dresses is real wind, which arrived exactly when the light did.',
+      pair: [['photo-1496747611176-843222e1e57c', 'Elsa in a floral wrap dress by the sea, from the same campaign']] },
+    { slug: 'teal-room', title: 'The Teal Room', kind: 'Editorial', client: 'Quarter Magazine', by: 'Ines Valk', year: 2025, img: 'photo-1509631179647-0177331693ae', alt: 'Elsa leaning back against a teal wall in striped trousers',
+      line: 'Eight pages on colour and tailoring for a spring issue.',
+      body: 'One painted wall, one strong colour per look. The brief was to stand as if the room were tilting.',
+      pair: [['photo-1515886657613-9f3515b0c78f', 'Elsa in a yellow tracksuit, arms raised over her face, by the sea']] },
+    { slug: 'tow', title: 'Tow', kind: 'Short film', client: 'Lead role, June', by: 'Kit Abara', year: 2026, img: 'photo-1513379733131-47fc74b45fc7', alt: 'Elsa sitting on the back of a tow truck carrying a rusted car at night',
+      line: 'A tow truck driver gives a stranger a lift across the city, and neither of them says where they are going.',
+      body: 'Eighteen minutes, shot over four nights. My first lead on screen, and the first time I learned to drive anything bigger than a hatchback.',
+      pair: [['photo-1519608487953-e999c86e7455', 'An empty neon-lit street at night, a location from the film'], ['photo-1524712245354-2c4e5e7121c0', 'Red cinema seats before the premiere screening']] },
+  ];
+
+  document.getElementById('grid').innerHTML = WORK.map((w) => `
+    <a class="tile rv" href="#/work/${w.slug}">
+      <div class="ph">${pic(w.img, w.alt, '', '(max-width:560px) 100vw, 50vw')}</div>
+      <h3>${w.title}</h3><span class="lab muted">${w.kind} · ${w.client} · ${w.year}</span>
+    </a>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="jp">
+      <a class="lab muted" href="#/portfolio" style="text-decoration:none">← Portfolio</a>
+      <h1>${w.title}</h1>
+      <span class="lab muted">${w.kind} · ${w.year}</span>
+      <div class="jp-lead">${pic(w.img, w.alt, '', '(max-width:800px) 100vw, 760px')}</div>
+    </div>
+    <div class="jp-body">
+      <p class="big">${w.line}</p>
+      <p class="muted">${w.body}</p>
+      <div class="jp-meta lab"><span><span class="muted">Client</span> ${w.client}</span><span><span class="muted">${w.kind === 'Short film' ? 'Director' : 'Photographer'}</span> ${w.by}</span></div>
+      <a class="btn fill" href="#/agent">Contact my agent →</a>
+    </div>
+    <div class="jp-pair">${w.pair.map(([id, alt]) => `<div class="ph rv">${pic(id, alt, '', '(max-width:560px) 100vw, 50vw')}</div>`).join('')}</div>
+    <a class="next" href="#/work/${next.slug}"><span class="lab muted">Next · ${next.kind}</span><b>${next.title} →</b></a>`;
+</script>
+</body>
+</html>

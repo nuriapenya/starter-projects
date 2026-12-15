@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juno Abel · Graphic designer, Rotterdam</title>
+<meta name="description" content="Juno Abel is an independent graphic designer in Rotterdam. Identities, books and packaging for small companies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f3ef;
+    --ink: #111111;
+    --muted: #85827a;
+    --line: #d8d5cd;
+    --accent: #ff4f1f;
+    --sans: 'Inter Tight', system-ui, sans-serif;
+    --pad: clamp(18px, 4vw, 56px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1.5px solid var(--ink); outline-offset: 4px; }
+  .lab { font: 500 12px/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+
+  header.top { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px var(--pad); background: var(--bg); }
+  .name { font: 600 15px/1 var(--sans); letter-spacing: -0.01em; text-decoration: none; }
+  header nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 32px); }
+  header nav a:not(.btn) { font: 500 13px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color 150ms ease; }
+  header nav a:not(.btn):hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 11px 16px; background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 0; font: 500 13px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease); }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn:active { transform: scale(0.97); }
+  .btn.fill { background: var(--ink); color: var(--bg); }
+  .btn.fill:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; padding: clamp(80px, 12vw, 180px) var(--pad) clamp(40px, 6vw, 80px); }
+  .intro p { margin: 0; max-width: 34ch; font: 400 clamp(20px, 1.9vw, 24px)/1.4 var(--sans); letter-spacing: -0.01em; }
+  .intro .lab { justify-self: end; text-align: right; }
+
+  /* The index: a big list of names, image follows the cursor */
+  .index { list-style: none; margin: 0; padding: 0 var(--pad); border-top: 1px solid var(--line); --x: 70vw; --y: 50vh; }
+  .index li { border-bottom: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; align-items: baseline; padding: clamp(10px, 1.4vw, 18px) 0; text-decoration: none; transition: opacity 250ms ease; }
+  .row h3 { margin: 0; font: 500 clamp(38px, 7.4vw, 124px)/0.98 var(--sans); letter-spacing: -0.045em; }
+  .row .meta { text-align: right; }
+  .thumb { grid-column: 2 / -1; display: block; margin: 14px 0 6px; aspect-ratio: 4 / 3; overflow: hidden; background: var(--line); }
+  @media (hover: hover) and (pointer: fine) {
+    .index:hover .row { opacity: 0.28; }
+    .index .row:hover, .index .row:focus-visible { opacity: 1; }
+    .thumb { position: fixed; left: 0; top: 0; z-index: 5; width: clamp(240px, 24vw, 380px); margin: 0; pointer-events: none; opacity: 0; scale: 0.94;
+      translate: calc(var(--x) - 50%) calc(var(--y) - 50%); transition: opacity 220ms ease, scale 320ms var(--ease); }
+    .row:hover .thumb, .row:focus-visible .thumb { opacity: 1; scale: 1; }
+  }
+
+  section { padding: clamp(120px, 14vw, 200px) var(--pad) 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .sec-head h2 { margin: 0; font: 500 clamp(32px, 4vw, 56px)/1 var(--sans); letter-spacing: -0.035em; }
+
+  .about { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 6vw, 96px); padding-top: clamp(32px, 4vw, 56px); }
+  .about .ph { aspect-ratio: 4 / 5; overflow: hidden; max-width: 460px; }
+  .about .big { margin: 0 0 24px; font: 400 clamp(24px, 2.6vw, 36px)/1.25 var(--sans); letter-spacing: -0.02em; }
+  .about p { max-width: 52ch; }
+
+  .services { list-style: none; margin: 0; padding: 0; }
+  .services li { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 24px; align-items: baseline; padding: clamp(22px, 3vw, 36px) 0; border-bottom: 1px solid var(--line); }
+  .services h3 { margin: 0; font: 500 clamp(22px, 2.2vw, 30px)/1.1 var(--sans); letter-spacing: -0.025em; }
+  .services p { margin: 0; color: #3d3b37; max-width: 46ch; }
+  .services .from { font: 500 17px/1.2 var(--sans); white-space: nowrap; }
+
+  .quote { max-width: 980px; margin: 0; }
+  .quote blockquote { margin: 0; font: 400 clamp(28px, 3.6vw, 52px)/1.15 var(--sans); letter-spacing: -0.03em; }
+  .quote figcaption { margin-top: 24px; }
+
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 24px; max-width: 920px; padding-top: clamp(32px, 4vw, 56px); }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 500 12px/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: 400 18px/1.4 var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #b9b5ab; border-radius: 0; padding: 8px 0 10px; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='1.2'/%3E%3C/svg%3E") right 2px center no-repeat; }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  [data-done] { display: none; grid-column: 1 / -1; }
+  [data-done] p { margin: 0; font: 400 clamp(26px, 3vw, 40px)/1.2 var(--sans); letter-spacing: -0.025em; }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer { margin-top: clamp(120px, 14vw, 200px); padding: 24px var(--pad) 36px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  /* Project page */
+  .wp { padding: clamp(40px, 6vw, 88px) var(--pad) 0; }
+  .wp h1 { margin: 20px 0 0; font: 500 clamp(52px, 10vw, 168px)/0.92 var(--sans); letter-spacing: -0.05em; }
+  .wp dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: clamp(32px, 4vw, 56px) 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
+  .wp dd { margin: 4px 0 0; }
+  .wp .lead { margin-top: clamp(28px, 4vw, 48px); aspect-ratio: 16 / 10; overflow: hidden; }
+  .wp-body { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(24px, 5vw, 80px); padding: clamp(64px, 9vw, 140px) 0; }
+  .wp-body .big { margin: 0 0 18px; font: 400 clamp(24px, 2.4vw, 34px)/1.25 var(--sans); letter-spacing: -0.02em; }
+  .wp-body p { max-width: 54ch; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 28px); }
+  .pair .ph { aspect-ratio: 4 / 5; overflow: hidden; }
+  .next { display: block; margin-top: clamp(96px, 12vw, 180px); padding-top: 16px; border-top: 1px solid var(--line); text-decoration: none; }
+  .next b { display: block; margin-top: 10px; font: 500 clamp(44px, 8vw, 128px)/0.95 var(--sans); letter-spacing: -0.045em; transition: color 160ms ease; }
+  .next:hover b { color: var(--accent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(16px); transition: opacity 800ms var(--ease), transform 800ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .thumb, .row { transition: none !important; } }
+  @media (max-width: 900px) {
+    .intro, .about, .wp-body { grid-template-columns: 1fr; }
+    .intro .lab { justify-self: start; text-align: left; }
+    .services li { grid-template-columns: 1fr auto; }
+    .services p { grid-column: 1 / -1; grid-row: 2; }
+    .wp dl { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .row { grid-template-columns: 1fr; gap: 4px; }
+    .row > .lab:first-child { display: none; }
+    .row .meta { text-align: left; }
+    .thumb { grid-column: 1; }
+    form, .pair { grid-template-columns: 1fr; }
+    header nav a.hide-sm { display: none; }
+    .btn { padding: 10px 12px; }
+  }
+</style>
+</head>
+<body data-site="Juno Abel" data-title="Juno Abel · Graphic designer, Rotterdam">
+
+<header class="top">
+  <a class="name" href="#/">Juno Abel</a>
+  <nav aria-label="Main">
+    <a href="#/work">Work</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a class="hide-sm" href="#/services">Services</a>
+    <a class="btn" href="#/start">Start a project</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="intro">
+    <p>Independent graphic designer in Rotterdam. Identities, books and packaging for small companies that care how things look.</p>
+    <span class="lab muted">Booking from February 2027</span>
+  </div>
+
+  <ol class="index" id="work" aria-label="Selected projects"></ol>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="sec-head"><h2 id="about-h">About</h2><span class="lab muted">Studio of one, since 2017</span></div>
+    <div class="about">
+      <div class="ph rv"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=1000&q=80&auto=format&fit=crop" alt="Portrait of Juno Abel against a plain grey wall" loading="lazy"></div>
+      <div>
+        <p class="big">I work with one client at a time, from the first sketch to the last proof on press.</p>
+        <p>Before going independent I spent six years at two studios in Amsterdam, mostly on cultural identities and books. Now I work directly with founders, publishers and makers, and bring in a writer or a developer when the job needs one.</p>
+        <p>Most projects are small teams with a clear idea of what they make. My job is to help everyone else see it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="services-h">
+    <div class="sec-head"><h2 id="services-h">Services</h2><span class="lab muted">Fixed fees, agreed up front</span></div>
+    <ul class="services">
+      <li class="rv"><h3>Identity</h3><p>Name check, logo, type, colour and a short guide your team can actually use. Two rounds of changes.</p><span class="from">from €6,500</span></li>
+      <li class="rv"><h3>Books and editorial</h3><p>Format, grid and type for books, catalogues and annual reports. I handle the printer and attend the press check.</p><span class="from">from €3,800</span></li>
+      <li class="rv"><h3>Packaging</h3><p>Labels, boxes and pouches for one product or a full range, with print-ready files and supplier notes.</p><span class="from">from €4,200</span></li>
+    </ul>
+  </section>
+
+  <section aria-label="Testimonial">
+    <figure class="quote rv">
+      <blockquote>Juno gave us a name that sounds like us and labels people pick up twice. Our stockists ask who did it every week.</blockquote>
+      <figcaption class="lab muted">Mira Osei · Founder, Oster Ferments</figcaption>
+    </figure>
+  </section>
+
+  <section id="start" aria-labelledby="start-h">
+    <div class="sec-head"><h2 id="start-h">Start a project</h2><span class="lab muted">Reply within two working days</span></div>
+    <form data-enquire novalidate>
+      <div class="f"><label for="p-name">Your name</label><input id="p-name" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="p-email">Email</label><input id="p-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="p-what">What do you need</label>
+        <select id="p-what" name="what" required><option value="">Choose one</option><option>Identity</option><option>Book or editorial</option><option>Packaging</option><option>Not sure yet</option></select></div>
+      <div class="f"><label for="p-budget">Budget</label>
+        <select id="p-budget" name="budget"><option>€3,000 to €6,000</option><option>€6,000 to €12,000</option><option>Over €12,000</option><option>Let's talk</option></select></div>
+      <div class="f full"><label for="p-msg">Tell me about it</label><textarea id="p-msg" name="message" required placeholder="What you make, who it's for, and when you'd like to launch."></textarea></div>
+      <div class="form-foot"><button class="btn fill" type="submit">Start a project</button><span class="muted" style="font-size:15px">Or email <a href="mailto:hello@example.com">hello@example.com</a></span></div>
+      <div data-done tabindex="-1" role="status"><p>Thanks, <span data-name></span>. I'll read it properly and reply within two working days.</p></div>
+    </form>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer>
+  <span class="lab">© 2026 Juno Abel · Rotterdam</span>
+  <span class="lab"><a href="#">Instagram</a> · <a href="#">Are.na</a> · <a href="mailto:hello@example.com">Email</a></span>
+  <span class="lab muted">Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'oster-ferments', title: 'Oster Ferments', what: 'Identity', year: 2026, client: 'Oster Ferments, Utrecht',
+      img: 'photo-1614036634955-ae5e90f9b9eb', alt: 'Printed spread showing a yellow identity system: cards, labels, a bottle and a box',
+      line: 'A small fermentation kitchen that needed to look as confident as its kimchi tastes.',
+      body: 'One loud yellow, one plain grotesk and a label system that works on a jar, a box or a market stall sign. Everything prints in a single colour to keep runs cheap.',
+      pair: [['photo-1716471330463-f475b00f0506', 'Paint swatches and pencils on a desk during colour selection'], ['photo-1572044162444-ad60f128bdea', 'Designer drawing on a tablet next to colour swatch books']],
+      credits: [['Copy', 'Saar de Wit'], ['Print', 'Drukkerij Kade']] },
+    { slug: 'loupe-press', title: 'Loupe Press', what: 'Books', year: 2025, client: 'Loupe Press, Ghent',
+      img: 'photo-1715154470884-1c2be0b0129f', alt: 'Magnifying loupe resting on a printed colour proof',
+      line: 'A series design for a small art publisher, built to survive twelve very different books.',
+      body: 'A fixed cover grid with one variable: a colour pulled from each book\'s own pictures. Interiors share a type system and a margin that leaves room for notes.',
+      pair: [['photo-1750537735437-847075c29538', 'Shelves stacked with coloured paper stock'], ['photo-1581291518857-4e27b48ff24e', 'Hand sketching page layouts with a pen']],
+      credits: [['Editor', 'Lotte Baert'], ['Paper', 'Mill sample library']] },
+    { slug: 'form-and-field', title: 'Form & Field', what: 'Identity', year: 2025, client: 'Form & Field, Copenhagen',
+      img: 'photo-1574944986778-1791b484fef5', alt: 'Two printed cards with geometric letterforms in soft pastel colours',
+      line: 'A landscape architecture practice, drawn from the shapes of its own plans.',
+      body: 'The letters are built from the same circles, squares and quarter-turns the team uses on site drawings. It works as a sign, a stamp and a wall of tiles in their office.',
+      pair: [['photo-1561070791-2526d30994b5', 'Colour palette book open beside a tablet sketch'], ['photo-1716471330463-f475b00f0506', 'Swatches and pencils on a desk']],
+      credits: [['Signage', 'Studio Werf'], ['Photography', 'Ida Holm']] },
+    { slug: 'amber-and-co', title: 'Amber & Co.', what: 'Packaging', year: 2024, client: 'Amber & Co., Antwerp',
+      img: 'photo-1763668177859-0ed5669a795e', alt: 'Amber glass jar with a plain white label on a kitchen counter',
+      line: 'Labels for a range of herbal syrups, sold in pharmacies and one very good deli.',
+      body: 'Plain white labels, a single weight of type and a small numbered system, so the range reads like a shelf of tools. Room for the pharmacist to write on.',
+      pair: [['photo-1790861286814-0fcb8ed0a4c9', 'Plain kraft paper pouch on white'], ['photo-1544816155-12df9643f363', 'Natural canvas tote bag on a white wall']],
+      credits: [['Copy', 'Saar de Wit'], ['Print', 'Labelhuis']] },
+    { slug: 'sora-chairs', title: 'Sora Chairs', what: 'Catalogue', year: 2023, client: 'Sora, Rotterdam',
+      img: 'photo-1640938776314-4d303f8a1380', alt: 'Pale wooden chair against a flat yellow background',
+      line: 'A first catalogue for a furniture maker with eleven chairs and no tables.',
+      body: 'One chair per spread, always photographed against a single colour, with the joinery drawn to scale on the facing page. Printed in an edition of 800.',
+      pair: [['photo-1699588772787-1eed3b726e0a', 'Wooden chair on a soft lilac background'], ['photo-1750537735437-847075c29538', 'Coloured paper stock on shelves']],
+      credits: [['Photography', 'Ida Holm'], ['Print', 'Drukkerij Kade']] },
+  ];
+
+  document.getElementById('work').innerHTML = WORK.map((w, i) => `
+    <li><a class="row" href="#/work/${w.slug}">
+      <span class="lab muted">${String(i + 1).padStart(2, '0')}</span>
+      <h3>${w.title}</h3>
+      <span class="lab muted meta">${w.what} · ${w.year}</span>
+      <span class="thumb">${pic(w.img, w.alt, '', '(max-width:560px) 100vw, 380px')}</span>
+    </a></li>`).join('');
+
+  // The floating preview follows the pointer
+  const list = document.getElementById('work');
+  list.addEventListener('pointermove', (e) => {
+    list.style.setProperty('--x', `${e.clientX}px`);
+    list.style.setProperty('--y', `${e.clientY}px`);
+  });
+
+  window.renderWork = (w, next) => `
+    <div class="wp">
+      <a class="lab muted" href="#/work" style="text-decoration:none">← All projects</a>
+      <h1>${w.title}</h1>
+      <dl class="lab"><div><dt class="muted">Client</dt><dd>${w.client}</dd></div><div><dt class="muted">Work</dt><dd>${w.what}</dd></div>
+        <div><dt class="muted">Year</dt><dd>${w.year}</dd></div>${w.credits.map(([k, v]) => `<div><dt class="muted">${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <div class="lead">${pic(w.img, w.alt)}</div>
+      <div class="wp-body"><span class="lab muted">${w.what} · ${w.year}</span>
+        <div><p class="big">${w.line}</p><p>${w.body}</p><p style="margin-top:28px"><a class="btn" href="#/start">Start a project</a></p></div></div>
+      <div class="pair">${w.pair.map(([id, alt]) => `<div class="ph rv">${pic(id, alt, '', '(max-width:560px) 100vw, 50vw')}</div>`).join('')}</div>
+      <a class="next" href="#/work/${next.slug}"><span class="lab muted">Next project</span><b>${next.title} →</b></a>
+    </div>`;
+</script>
+</body>
+</html>

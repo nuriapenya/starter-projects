@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remy Okoro · Fashion and music photography</title>
+<meta name="description" content="Remy Okoro photographs fashion editorials, lookbooks, tours and album campaigns. Based in London, working in Lagos and across Europe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --text: #ece9e4;
+    --muted: #7a7670;
+    --ghost: #1e1d1c;
+    --line: #2a2927;
+    --sans: 'Archivo', system-ui, sans-serif;
+    --pad: clamp(20px, 5vw, 72px);
+    --sec: clamp(96px, 13vw, 176px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--text); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1.5px solid var(--text); outline-offset: 4px; }
+  .lab { font: 500 11px/1.5 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  .ph { overflow: hidden; background: #141413; }
+
+  header.top { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 26px var(--pad); }
+  .name { font: 700 13px/1 var(--sans); font-stretch: 125%; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
+  header nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 34px); }
+  header nav a { font: 500 11px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color 150ms ease; }
+  header nav a:hover { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; background: transparent; color: var(--text); border: 1px solid var(--text); border-radius: 0; font: 500 11px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease); }
+  .btn:hover { background: var(--text); color: var(--bg); }
+  .btn:active { transform: scale(0.97); }
+
+  /* Hero: a ghosted wide wordmark behind one centred photograph */
+  .hero { position: relative; display: grid; place-items: center; padding: clamp(24px, 5vw, 72px) var(--pad) 0; }
+  .mark { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-62%); margin: 0; text-align: center; font: 800 clamp(64px, 19vw, 330px)/0.8 var(--sans); font-stretch: 125%; letter-spacing: -0.02em; text-transform: uppercase; color: var(--ghost); white-space: nowrap; user-select: none; }
+  .hero .ph { position: relative; z-index: 1; width: min(400px, 64vw); aspect-ratio: 4 / 5; }
+  .hero-cap { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 16px; width: 100%; margin-top: clamp(28px, 4vw, 48px); }
+
+  /* Marquee band */
+  .band { margin-top: clamp(56px, 8vw, 104px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .band-in { display: flex; width: max-content; }
+  .band span { padding: 16px 0; white-space: nowrap; }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .sec-head h2 { margin: 0; font: 700 clamp(28px, 3.4vw, 48px)/1 var(--sans); font-stretch: 125%; letter-spacing: -0.01em; text-transform: uppercase; }
+
+  /* Numbered gallery */
+  .gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(48px, 7vw, 104px) clamp(16px, 2vw, 28px); margin-top: clamp(40px, 6vw, 80px); }
+  .gi { text-decoration: none; }
+  .gi:nth-child(5n+1) { grid-column: 1 / 7; }
+  .gi:nth-child(5n+2) { grid-column: 8 / 12; margin-top: 18%; }
+  .gi:nth-child(5n+3) { grid-column: 3 / 8; }
+  .gi:nth-child(5n+4) { grid-column: 9 / 13; margin-top: 30%; }
+  .gi:nth-child(5n) { grid-column: 4 / 10; }
+  .gi .ph { aspect-ratio: 4 / 5; }
+  .gi:nth-child(5n+1) .ph, .gi:nth-child(5n) .ph { aspect-ratio: 3 / 2; }
+  .gi .ph img { transition: transform 1200ms var(--ease), opacity 300ms ease; }
+  @media (hover: hover) and (pointer: fine) { .gi:hover .ph img { transform: scale(1.03); } }
+  .gi .meta { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: baseline; padding-top: 14px; }
+  .gi h3 { margin: 0; font: 600 18px/1.2 var(--sans); font-stretch: 112%; letter-spacing: 0.02em; text-transform: uppercase; }
+
+  /* Services */
+  .svc { display: grid; grid-template-columns: 1fr 1.4fr 150px; gap: clamp(16px, 4vw, 56px); padding: 26px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .svc h3 { margin: 0; font: 600 clamp(20px, 2vw, 26px)/1.15 var(--sans); font-stretch: 112%; text-transform: uppercase; letter-spacing: 0.01em; }
+  .svc p { margin: 0; max-width: 46ch; color: #b5b0a8; }
+  .svc .pr { text-align: right; white-space: nowrap; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(28px, 7vw, 112px); align-items: center; }
+  .about .ph { aspect-ratio: 4 / 5; max-width: 400px; }
+  .about p { margin: 0 0 16px; max-width: 46ch; color: #c9c4bc; }
+  blockquote { margin: var(--sec) auto 0; max-width: 28ch; text-align: center; font: 300 clamp(26px, 3vw, 42px)/1.25 var(--sans); letter-spacing: -0.01em; }
+  blockquote footer { margin-top: 22px; }
+
+  /* Contact */
+  .contact { max-width: 780px; margin: 0 auto; }
+  .contact h2 { margin: 0 0 14px; text-align: center; font: 800 clamp(44px, 8vw, 120px)/0.9 var(--sans); font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.02em; }
+  .contact > p { margin: 0 auto 40px; max-width: 40ch; text-align: center; color: #c9c4bc; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 500 11px/1.5 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--text); background: transparent; border: 0; border-bottom: 1px solid #3b3a37; border-radius: 0; padding: 8px 0 10px; color-scheme: dark; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ece9e4' stroke-width='1.2'/%3E%3C/svg%3E") right 2px center no-repeat; }
+  select option { background: #141413; }
+  textarea { min-height: 100px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--text); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 10px; }
+  [data-done] { display: none; grid-column: 1 / -1; text-align: center; padding: 24px 0; }
+  [data-done] p { margin: 0; font: 300 clamp(24px, 2.8vw, 36px)/1.25 var(--sans); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer.site { margin-top: var(--sec); padding: 32px var(--pad) 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer.site a { text-decoration: none; }
+  footer.site a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Project page */
+  .wp-head { position: relative; padding: clamp(40px, 6vw, 88px) var(--pad) 0; text-align: center; }
+  .wp-head h1 { margin: 18px 0 0; font: 800 clamp(44px, 9vw, 150px)/0.88 var(--sans); font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.02em; }
+  .wp-head p { margin: 22px auto 0; max-width: 42ch; color: #c9c4bc; }
+  .wp-lead { width: min(760px, calc(100% - 2 * var(--pad))); margin: clamp(40px, 6vw, 80px) auto 0; aspect-ratio: 4 / 5; }
+  .wp-body { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(28px, 6vw, 96px); padding: var(--sec) var(--pad) 0; }
+  .wp-body dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; margin: 0; align-content: start; }
+  .wp-body dd { margin: 0; }
+  .wp-body p { margin: 0 0 16px; max-width: 54ch; color: #c9c4bc; }
+  .wp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 40px); padding: clamp(64px, 9vw, 128px) var(--pad) 0; }
+  .wp-pair .ph { aspect-ratio: 4 / 5; }
+  .wp-pair .ph:last-child { margin-top: 20%; }
+  .next { display: block; margin: var(--sec) var(--pad) 0; padding-top: 22px; border-top: 1px solid var(--line); text-align: center; text-decoration: none; }
+  .next b { display: block; margin-top: 10px; font: 800 clamp(36px, 6vw, 96px)/0.95 var(--sans); font-stretch: 125%; text-transform: uppercase; color: var(--muted); transition: color 200ms ease; }
+  .next:hover b { color: var(--text); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .band-in { animation: slide 60s linear infinite; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+    .js .rv { opacity: 0; transform: translateY(14px); transition: opacity 1000ms var(--ease), transform 1000ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 860px) {
+    .about, .wp-body { grid-template-columns: 1fr; }
+    .svc { grid-template-columns: 1fr auto; }
+    .svc p { grid-column: 1 / -1; grid-row: 2; }
+    .gi:nth-child(n) { grid-column: 1 / -1; margin-top: 0; }
+    .gi:nth-child(even) { grid-column: 4 / -1; }
+  }
+  @media (max-width: 600px) {
+    form, .wp-pair { grid-template-columns: 1fr; }
+    .wp-pair .ph:last-child { margin-top: 0; }
+    .hero .ph { width: 54vw; }
+    .hero-cap { flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+    .gi .meta { grid-template-columns: 36px 1fr; }
+    .gi .meta > :last-child { grid-column: 2; }
+    header nav a.hide-sm { display: none; }
+  }
+</style>
+</head>
+<body data-site="Remy Okoro" data-title="Remy Okoro · Fashion and music photography">
+
+<header class="top">
+  <a class="name" href="#/">Remy Okoro</a>
+  <nav aria-label="Main">
+    <a href="#/work">Work</a>
+    <a class="hide-sm" href="#/services">Services</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a href="#/contact">Contact</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero">
+    <p class="mark" aria-hidden="true">Okoro</p>
+    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Remy Okoro, fashion and music photographer</h1>
+    <div class="ph"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1000&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=640&q=80&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1000&q=80&auto=format&fit=crop 1000w" sizes="(max-width:620px) 64vw, 400px" alt="Studio portrait of a model in a sheer black top against a dark grey backdrop" fetchpriority="high"></div>
+    <div class="hero-cap lab"><span>Fashion and music photography</span><span class="muted">London · Lagos</span></div>
+  </div>
+
+  <div class="band lab" aria-label="Now booking editorials, lookbooks, tours and album campaigns for 2027">
+    <div class="band-in" aria-hidden="true" id="band"></div>
+  </div>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="sec-head"><h2 id="work-h">Selected work</h2><span class="lab muted">Editorial · Tour · Campaign</span></div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section id="services" aria-labelledby="svc-h">
+    <div class="sec-head"><h2 id="svc-h">Services</h2><span class="lab muted">Retouching and usage included</span></div>
+    <div class="svc rv"><h3>Editorial and lookbook</h3><p>Concept, casting help, a full shoot day and thirty retouched images within ten days.</p><span class="lab pr">from £1,800 / day</span></div>
+    <div class="svc rv"><h3>Tour and live</h3><p>Soundcheck, backstage and the show, with a same-night edit of twenty images for socials.</p><span class="lab pr">from £900 / show</span></div>
+    <div class="svc rv"><h3>Album and press</h3><p>Cover, press portraits and a set of vertical cuts for streaming and posters.</p><span class="lab pr">from £1,400</span></div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div class="ph rv"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=900&q=80&auto=format&fit=crop" alt="Portrait of Remy Okoro in a dark knit jumper against a black background" loading="lazy"></div>
+      <div>
+        <span class="lab muted">About</span>
+        <h2 id="about-h" style="margin:12px 0 18px;font:300 clamp(28px,3vw,42px)/1.2 var(--sans)">I light people like they're already famous.</h2>
+        <p>Ten years shooting between London and Lagos, first in clubs, then for the magazines that wrote about them. I work with a small crew and one big light.</p>
+        <p>Clients include independent labels, young designers and a few names you'd know but I can't mention.</p>
+      </div>
+    </div>
+    <blockquote class="rv">Remy got more out of our artist in one afternoon than we'd managed in a year of press shoots.<footer class="lab muted">Dami Ayo · Head of creative, Lowlight Records</footer></blockquote>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="contact">
+      <h2 id="contact-h">Contact</h2>
+      <p>Dates, a moodboard link if you have one, and roughly where the budget sits. I reply within two working days.</p>
+      <form data-enquire novalidate>
+        <div class="f"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="c-type">Project</label><select id="c-type" name="type" required><option value="">Choose one</option><option>Editorial or lookbook</option><option>Tour or live</option><option>Album and press</option><option>Something else</option></select></div>
+        <div class="f"><label for="c-date">Dates</label><input id="c-date" name="date" placeholder="e.g. early March"></div>
+        <div class="f full"><label for="c-msg">The idea</label><textarea id="c-msg" name="message" required></textarea></div>
+        <div class="form-foot"><button class="btn" type="submit">Contact</button><span class="lab muted">Or write to studio@example.com</span></div>
+        <div data-done tabindex="-1" role="status"><p>Thanks, <span data-name></span>. I'll be in touch within two days.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer class="site lab">
+  <span>© 2026 Remy Okoro</span>
+  <span><a href="#">Instagram</a> · <a href="mailto:studio@example.com">studio@example.com</a></span>
+  <span class="muted">Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'velvet-arcade', title: 'Velvet Arcade', kind: 'Editorial', year: 2026, client: 'Halden Magazine', img: 'photo-1485462537746-965f33f7f6a7', alt: 'A model in a long camel coat standing in a stone arcade',
+      line: 'Autumn coats shot in an empty shopping arcade at six in the morning.',
+      body: ['We had the arcade for two hours before the shutters went up. One light, one model, eleven looks.', 'The magazine ran it over twelve pages and used the arcade frame for the cover.'],
+      pair: [['photo-1502823403499-6ccfcf4fb453', 'Profile of a model with braided hair in magenta light'], ['photo-1524504388940-b1c1722653e1', 'Studio portrait in a sheer black top']], credits: 'Styling Ines Moreau · Hair and make-up Kemi Bello' },
+    { slug: 'low-end-tour', title: 'Low End Tour', kind: 'Tour', year: 2025, client: 'The Hollow Saints', img: 'photo-1526478806334-5fd488fcaabc', alt: 'A band playing on a dark stage under amber and blue lights',
+      line: 'Fourteen cities in nineteen days with a four-piece band and one tour bus.',
+      body: ['I shot every soundcheck and every show, and edited on the bus between cities.', 'The band used the pictures for the live album sleeve and the whole of the next year of posters.'],
+      pair: [['photo-1501612780327-45045538702b', 'A black and white view of a stage with a lit frame and smoke'], ['photo-1508973379184-7517410fb0bc', 'Black and white crowd with hands raised at a concert']], credits: 'Management Alder Artists' },
+    { slug: 'pink-noise', title: 'Pink Noise', kind: 'Album campaign', year: 2025, client: 'Sade Ilori', img: 'photo-1504898770365-14faca6a7320', alt: 'A figure in a black hat surrounded by thick pink smoke',
+      line: 'Album cover and campaign for a debut record about noise and quiet.',
+      body: ['We built the smoke in a studio with two machines and a lot of patience. Every frame is in camera.', 'The cover ran on billboards in Lagos and London the week the record came out.'],
+      pair: [['photo-1493225457124-a3eb161ffa5f', 'A singer with an arm raised through smoke and red light'], ['photo-1502823403499-6ccfcf4fb453', 'A model in profile in magenta light']], credits: 'Creative direction Lowlight Records' },
+    { slug: 'six-strings', title: 'Six Strings', kind: 'Portrait series', year: 2024, client: 'Personal', img: 'photo-1498038432885-c6f3f1b912ee', alt: 'A guitarist with long hair playing on a dark stage in blue light',
+      line: 'Guitarists photographed in the last minute before they go on.',
+      body: ['A personal series made backstage over two years. I asked each player for sixty seconds and one look straight at the camera.', 'Exhibited at the Canal Street Gallery in 2025.'],
+      pair: [['photo-1471478331149-c72f17e33c73', 'Close-up of hands playing an acoustic guitar'], ['photo-1468164016595-6108e4c60c8b', 'A vinyl record spinning on a turntable']], credits: 'Prints from £280' },
+    { slug: 'studio-faces', title: 'Studio Faces', kind: 'Press portraits', year: 2024, client: 'Various artists', img: 'photo-1519699047748-de8e457a634e', alt: 'Soft studio portrait of a woman with natural curly hair against a dusty pink backdrop',
+      line: 'Press portraits for nine artists, one backdrop, one light.',
+      body: ['Labels kept asking for the same thing: something simple that still looks like nobody else. So I built one set and kept it.', 'Every artist chose their own colour for the backdrop.'],
+      pair: [['photo-1534528741775-53994a69daeb', 'Portrait of a woman in a dark jumper against a lilac wall'], ['photo-1502823403499-6ccfcf4fb453', 'Profile in magenta light']], credits: 'Retouching in house' },
+  ];
+
+  const words = ['Now booking 2027', 'Editorials', 'Lookbooks', 'Tours', 'Album campaigns', 'London · Lagos'];
+  const run = words.map((w) => `<span>${w}&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>`).join('');
+  document.getElementById('band').innerHTML = run.repeat(4);
+
+  document.getElementById('gallery').innerHTML = WORK.map((w, i) => `
+    <a class="gi rv" href="#/work/${w.slug}">
+      <div class="ph">${pic(w.img, w.alt, '', '(max-width:860px) 100vw, 50vw')}</div>
+      <div class="meta"><span class="lab muted">${String(i + 1).padStart(2, '0')}</span><h3>${w.title}</h3><span class="lab muted">${w.kind} · ${w.year}</span></div>
+    </a>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="wp-head">
+      <a class="lab muted" href="#/work" style="text-decoration:none">← All work</a>
+      <h1>${w.title}</h1><p>${w.line}</p>
+    </div>
+    <div class="ph wp-lead">${pic(w.img, w.alt, '', '(max-width:800px) 100vw, 760px')}</div>
+    <div class="wp-body">
+      <dl class="lab"><dt class="muted">Client</dt><dd>${w.client}</dd><dt class="muted">Type</dt><dd>${w.kind}</dd><dt class="muted">Year</dt><dd>${w.year}</dd><dt class="muted">Credits</dt><dd>${w.credits}</dd></dl>
+      <div>${w.body.map((p) => `<p>${p}</p>`).join('')}<p style="margin-top:28px"><a class="btn" href="#/contact">Contact</a></p></div>
+    </div>
+    <div class="wp-pair">${w.pair.map(([id, alt]) => `<div class="ph rv">${pic(id, alt, '', '(max-width:600px) 100vw, 50vw')}</div>`).join('')}</div>
+    <a class="next" href="#/work/${next.slug}"><span class="lab muted">Next · ${next.kind}</span><b>${next.title} →</b></a>`;
+</script>
+</body>
+</html>

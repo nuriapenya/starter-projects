@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margot Lane · Wedding photographer</title>
+<meta name="description" content="Margot Lane photographs weddings in Cornwall and across Europe. Calm, honest pictures of the whole day. Check your date.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f5;
+    --ink: #2b2725;
+    --muted: #8c847c;
+    --line: #e6e0d8;
+    --sand: #b49678;
+    --serif: 'Cormorant', Georgia, serif;
+    --sans: 'Jost', system-ui, sans-serif;
+    --pad: clamp(18px, 4vw, 56px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+  .lab { font: 500 11px/1.5 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+
+  header.top { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 18px var(--pad); background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px); }
+  header nav { display: flex; gap: clamp(14px, 2.4vw, 30px); }
+  header nav a { font: 500 11px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: color 150ms ease; }
+  header nav a:hover { color: var(--sand); }
+  .name { font: 400 26px/1 var(--serif); letter-spacing: 0.04em; text-decoration: none; white-space: nowrap; }
+  header .btn { justify-self: end; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; font: 500 11px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease); }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn:active { transform: scale(0.97); }
+
+  .hero { position: relative; height: min(88svh, 900px); min-height: 480px; overflow: hidden; }
+  .hero img { filter: saturate(0.85); }
+  .hero .cap { position: absolute; left: var(--pad); bottom: 22px; color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,0.25); }
+  .intro { padding: clamp(120px, 14vw, 200px) var(--pad); text-align: center; }
+  .intro h1 { margin: 0 auto; max-width: 20ch; font: 300 clamp(36px, 5vw, 72px)/1.12 var(--serif); }
+  .intro p { margin: 28px auto 36px; max-width: 46ch; color: #5a534d; }
+
+  section { padding: 0 var(--pad) clamp(120px, 14vw, 200px); }
+  .sec-head { text-align: center; margin-bottom: clamp(48px, 6vw, 88px); }
+  .sec-head h2 { margin: 10px 0 0; font: 300 clamp(38px, 4.6vw, 64px)/1.05 var(--serif); }
+
+  .weddings { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(56px, 7vw, 112px) clamp(24px, 5vw, 80px); max-width: 1180px; margin: 0 auto; }
+  .wed { display: block; text-decoration: none; }
+  .wed:nth-child(even) { margin-top: clamp(0px, 10vw, 160px); }
+  .wed .ph { aspect-ratio: 4 / 5; overflow: hidden; background: var(--line); }
+  .wed img { filter: saturate(0.85); transition: transform 1600ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .wed:hover img { transform: scale(1.025); } }
+  .wed h3 { margin: 22px 0 2px; font: 400 clamp(26px, 2.4vw, 34px)/1.1 var(--serif); }
+
+  .quote { max-width: 860px; margin: 0 auto; text-align: center; }
+  .quote blockquote { margin: 0; font: italic 300 clamp(28px, 3.4vw, 46px)/1.25 var(--serif); }
+  .quote figcaption { margin-top: 24px; }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 120px); align-items: center; max-width: 1180px; margin: 0 auto; }
+  .about .ph { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 999px 999px 0 0; max-width: 440px; }
+  .about h2 { margin: 10px 0 22px; font: 300 clamp(36px, 4vw, 56px)/1.08 var(--serif); }
+  .about p { max-width: 46ch; color: #4f4843; }
+
+  .collections { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1180px; margin: 0 auto; border-top: 1px solid var(--line); }
+  .col { padding: 36px 32px 8px 0; }
+  .col + .col { padding-left: 32px; border-left: 1px solid var(--line); }
+  .col h3 { margin: 10px 0 6px; font: 400 32px/1.1 var(--serif); }
+  .col .from { margin: 0 0 18px; font: 300 22px/1.2 var(--serif); color: var(--sand); }
+  .col ul { margin: 0; padding: 0; list-style: none; font-size: 15px; color: #5a534d; }
+  .col li { padding: 8px 0; border-top: 1px solid var(--line); }
+
+  .check { max-width: 760px; margin: 0 auto; text-align: center; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 28px; margin-top: clamp(36px, 4vw, 56px); text-align: left; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 500 11px/1.5 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  input, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #cfc7bd; border-radius: 0; padding: 8px 0 10px; }
+  textarea { min-height: 100px; resize: vertical; }
+  input:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 8px; }
+  [data-done] { display: none; grid-column: 1 / -1; text-align: center; }
+  [data-done] p { margin: 0; font: italic 300 clamp(26px, 3vw, 38px)/1.3 var(--serif); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer { padding: 40px var(--pad) 48px; border-top: 1px solid var(--line); display: grid; gap: 12px; justify-items: center; text-align: center; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--sand); }
+
+  /* Wedding page */
+  .wp-head { padding: clamp(64px, 9vw, 140px) var(--pad) clamp(48px, 6vw, 88px); text-align: center; }
+  .wp-head h1 { margin: 18px 0 12px; font: 300 clamp(52px, 8vw, 128px)/1 var(--serif); }
+  .wp-lead { height: min(80svh, 820px); min-height: 380px; overflow: hidden; }
+  .wp-lead img, .wp-trio img { filter: saturate(0.85); }
+  .wp-story { max-width: 640px; margin: 0 auto; padding: clamp(80px, 10vw, 160px) var(--pad); text-align: center; }
+  .wp-story .big { margin: 0 0 22px; font: italic 300 clamp(26px, 2.8vw, 38px)/1.3 var(--serif); }
+  .wp-story p { color: #4f4843; }
+  .wp-trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: clamp(12px, 2vw, 28px); padding: 0 var(--pad); }
+  .wp-trio .ph { aspect-ratio: 3 / 4; overflow: hidden; }
+  .wp-trio .ph:nth-child(2) { margin-top: clamp(0px, 6vw, 96px); }
+  .wp-credits { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 36px; margin: clamp(64px, 8vw, 120px) var(--pad) 0; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .next { display: block; padding: clamp(80px, 10vw, 160px) var(--pad) clamp(40px, 5vw, 80px); text-align: center; text-decoration: none; }
+  .next b { display: block; margin-top: 12px; font: 300 clamp(44px, 6.4vw, 96px)/1 var(--serif); transition: color 200ms ease; }
+  .next:hover b { color: var(--sand); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(14px); transition: opacity 1100ms var(--ease), transform 1100ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .wed img { transition: none; } }
+  @media (max-width: 900px) {
+    header.top { grid-template-columns: auto 1fr; }
+    header nav { display: none; }
+    .about, .collections { grid-template-columns: 1fr; }
+    .col + .col { padding-left: 0; border-left: 0; }
+    .about .ph { margin: 0 auto; }
+  }
+  @media (max-width: 560px) {
+    .weddings, form, .wp-trio { grid-template-columns: 1fr; }
+    .wed:nth-child(even), .wp-trio .ph:nth-child(2) { margin-top: 0; }
+    .name { font-size: 22px; }
+    .btn { padding: 11px 14px; letter-spacing: 0.14em; }
+  }
+</style>
+</head>
+<body data-site="Margot Lane" data-title="Margot Lane · Wedding photographer">
+
+<header class="top">
+  <nav aria-label="Main">
+    <a href="#/weddings">Weddings</a>
+    <a href="#/about">About</a>
+    <a href="#/collections">Collections</a>
+  </nav>
+  <a class="name" href="#/">Margot Lane</a>
+  <a class="btn" href="#/check">Check availability</a>
+</header>
+
+<main data-view="home">
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=2200&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=1080&q=80&auto=format&fit=crop 1080w, https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=1600&q=80&auto=format&fit=crop 1600w, https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=2400&q=80&auto=format&fit=crop 2400w" sizes="100vw" alt="Bride and groom walking hand in hand across a hilltop in soft evening haze" fetchpriority="high">
+    <a class="cap lab" href="#/work/elin-and-tom" style="text-decoration:none">Elin &amp; Tom · The high meadow, September</a>
+  </div>
+
+  <div class="intro">
+    <h1>Calm, honest photographs of the day you'll want to remember slowly.</h1>
+    <p>I'm Margot, a wedding photographer based in Cornwall. I travel for weddings across the UK and Europe, and take on twenty couples a year.</p>
+    <a class="btn" href="#/check">Check availability</a>
+  </div>
+
+  <section id="weddings" aria-labelledby="wed-h">
+    <div class="sec-head"><span class="lab muted">Featured</span><h2 id="wed-h">Weddings</h2></div>
+    <div class="weddings" id="wed-list"></div>
+  </section>
+
+  <section aria-label="Kind words">
+    <figure class="quote rv">
+      <blockquote>We barely noticed Margot all day, and then the photographs arrived and we cried at the kitchen table. Every one of them looks like us.</blockquote>
+      <figcaption class="lab muted">Hanna &amp; Sam · Married at Porthcurno, 2025</figcaption>
+    </figure>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div class="ph rv"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1000&q=80&auto=format&fit=crop" alt="Portrait of Margot Lane laughing" loading="lazy"></div>
+      <div>
+        <span class="lab muted">About</span>
+        <h2 id="about-h">Hello, I'm Margot.</h2>
+        <p>I've photographed weddings for eleven years, from register offices to three-day celebrations on a hillside. I work quietly and mostly in natural light, and I'll never ask you to pose for longer than a minute.</p>
+        <p>You'll get a call before you book, a walk of the venue together, and your gallery within six weeks.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="collections" aria-labelledby="col-h">
+    <div class="sec-head"><span class="lab muted">Collections</span><h2 id="col-h">Ways to work together</h2></div>
+    <div class="collections">
+      <div class="col rv"><span class="lab muted">Intimate</span><h3>The Ceremony</h3><p class="from">from £1,900</p>
+        <ul><li>Four hours of coverage</li><li>Ceremony, portraits and toasts</li><li>Online gallery of 250 or more</li></ul></div>
+      <div class="col rv"><span class="lab muted">Most chosen</span><h3>The Day</h3><p class="from">from £2,900</p>
+        <ul><li>Nine hours, getting ready to first dance</li><li>Venue walk before the day</li><li>Online gallery of 600 or more</li></ul></div>
+      <div class="col rv"><span class="lab muted">Destination</span><h3>The Weekend</h3><p class="from">from £4,200</p>
+        <ul><li>Two days, welcome dinner included</li><li>Travel in the UK and Europe</li><li>Linen-bound album of 40 pages</li></ul></div>
+    </div>
+  </section>
+
+  <section id="check" aria-labelledby="check-h">
+    <div class="check">
+      <span class="lab muted">2027 and 2028</span>
+      <h2 id="check-h" style="margin:10px 0 14px;font:300 clamp(38px,4.6vw,64px)/1.05 var(--serif)">Check availability</h2>
+      <p class="muted" style="margin:0 auto;max-width:44ch">Share your date and a little about the day. I'll let you know if I'm free within two days.</p>
+      <form data-enquire novalidate>
+        <div class="f"><label for="v-name">Your names</label><input id="v-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="v-email">Email</label><input id="v-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="v-date">Wedding date</label><input id="v-date" name="date" type="date" required></div>
+        <div class="f"><label for="v-venue">Venue or area</label><input id="v-venue" name="venue" placeholder="If you know it yet"></div>
+        <div class="f full"><label for="v-msg">Tell me about the day</label><textarea id="v-msg" name="message" placeholder="How many guests, what matters most, anything you're dreaming of."></textarea></div>
+        <div class="form-foot"><button class="btn" type="submit">Check availability</button><span class="lab muted">No obligation</span></div>
+        <div data-done tabindex="-1" role="status"><p>Thank you, <span data-name></span>. I'll check my calendar and write back within two days.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer>
+  <a class="name" href="#/">Margot Lane</a>
+  <span class="lab muted">Wedding photographer · Cornwall and Europe</span>
+  <span class="lab"><a href="#">Instagram</a> · <a href="mailto:hello@example.com">hello@example.com</a></span>
+  <span class="lab muted">© 2026 · Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'elin-and-tom', title: 'Elin & Tom', place: 'The high meadow, Picos de Europa', date: 'September 2026', img: 'photo-1532712938310-34cb3982ef74',
+      alt: 'Couple walking hand in hand across a hilltop at dusk',
+      line: 'Forty guests, a borrowed farmhouse and a walk up the hill just before the light went.',
+      body: 'Elin and Tom wanted no schedule at all, so we planned around the sun. The vows were at four, dinner at the long table at seven, and the last of these pictures were made at ten past nine.',
+      trio: [['photo-1520854221256-17451cc331bf', 'Bride and groom holding hands, their shadows on the grass'], ['photo-1529636798458-92182e662485', 'Flowers tied to a draped wooden ceremony arch'], ['photo-1622841345591-07927ccaf6af', 'Black and white view of rolling hills']],
+      credits: [['Venue', 'Casa Rubio'], ['Flowers', 'Wild Acre'], ['Dress', 'Atelier Noor']] },
+    { slug: 'freya-and-jonah', title: 'Freya & Jonah', place: 'Black sand beach, Iceland', date: 'June 2026', img: 'photo-1537633552985-df8429e8048b',
+      alt: 'Bride and groom embracing on a pebble beach, her veil blowing in the wind',
+      line: 'An elopement with two witnesses, one picnic and a great deal of wind.',
+      body: 'We drove the south coast for two days and stopped wherever they wanted to. The veil survived; the picnic didn\'t.',
+      trio: [['photo-1544078751-58fee2d8a03b', 'Couple on a black sand beach with sea stacks behind'], ['photo-1460978812857-470ed1c77af0', 'Black and white photo of a couple under a long veil'], ['photo-1515934751635-c81c6bc9a2d8', 'Two wedding rings resting on pale pink roses']],
+      credits: [['Planning', 'North Shore Elopements'], ['Flowers', 'Reykjavik Blóm'], ['Suit', 'Hale Tailoring']] },
+    { slug: 'ruth-and-amir', title: 'Ruth & Amir', place: 'Walled garden, Cornwall', date: 'May 2026', img: 'photo-1469371670807-013ccf25f16a',
+      alt: 'Garden ceremony aisle lined with pink and white flowers and gold chairs',
+      line: 'A garden ceremony, a long lunch and speeches that ran an hour over.',
+      body: 'Ruth\'s grandmother planted half the borders in that garden. We spent ten quiet minutes there together before anyone else arrived.',
+      trio: [['photo-1519225421980-715cb0215aed', 'Long dinner table laid with small vases of wildflowers'], ['photo-1522673607200-164d1b6ce486', 'Two white chairs with flower garlands facing a lake'], ['photo-1465495976277-4387d4b0b4c6', 'Close-up of joined hands showing wedding rings']],
+      credits: [['Venue', 'Trewin House'], ['Catering', 'Salt & Fennel'], ['Flowers', 'Wild Acre']] },
+    { slug: 'clara-and-ben', title: 'Clara & Ben', place: 'Cloister chapel, Girona', date: 'October 2025', img: 'photo-1539357521934-197bc014f047',
+      alt: 'Black and white photo of a bride leaning against a stone column in a dark cloister',
+      line: 'A candlelit chapel and a cloister that was cool even in the afternoon.',
+      body: 'Most of this day was in shadow, so I shot almost all of it in black and white. Clara asked for colour of exactly one thing: the oranges on the dinner tables.',
+      trio: [['photo-1524650448000-02d0a2aeb6cb', 'Black and white view down a church aisle to the couple'], ['photo-1519741196428-6a2175fa2557', 'Couple foreheads together under a sheer veil'], ['photo-1515934751635-c81c6bc9a2d8', 'Wedding rings on soft pink flowers']],
+      credits: [['Venue', 'Monestir de Sant Pere'], ['Planning', 'Llum Events'], ['Dress', 'Atelier Noor']] },
+    { slug: 'maya-and-leo', title: 'Maya & Leo', place: 'Orchard barn, Devon', date: 'August 2025', img: 'photo-1583939003579-730e3918a45a',
+      alt: 'Couple kissing under a shower of confetti, surrounded by bridesmaids in pale blue',
+      line: 'A hundred and twenty guests, a confetti tunnel and a ceilidh until one.',
+      body: 'Big, loud and full of family. My favourite frame is Leo\'s dad halfway through the second dance, not looking at the camera at all.',
+      trio: [['photo-1606216794074-735e91aa2c92', 'Bride and groom laughing as they walk together'], ['photo-1519741497674-611481863552', 'Bride holding a bouquet in warm backlight'], ['photo-1507504031003-b417219a0fde', 'Wooden sign reading Mr and Mrs hanging from a tree']],
+      credits: [['Venue', 'Hollow Lane Barn'], ['Music', 'The Tamar Ceilidh Band'], ['Cake', 'Crumb & Co.']] },
+  ];
+
+  document.getElementById('wed-list').innerHTML = WORK.slice(1).map((w) => `
+    <a class="wed rv" href="#/work/${w.slug}">
+      <div class="ph">${pic(w.img, w.alt, '', '(max-width:560px) 100vw, 50vw')}</div>
+      <h3>${w.title}</h3><span class="lab muted">${w.place}</span>
+    </a>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="wp-head">
+      <a class="lab muted" href="#/weddings" style="text-decoration:none">← All weddings</a>
+      <h1>${w.title}</h1>
+      <span class="lab muted">${w.place} · ${w.date}</span>
+    </div>
+    <div class="wp-lead">${pic(w.img, w.alt)}</div>
+    <div class="wp-story"><p class="big">${w.line}</p><p>${w.body}</p></div>
+    <div class="wp-trio">${w.trio.map(([id, alt]) => `<div class="ph rv">${pic(id, alt, '', '(max-width:560px) 100vw, 33vw')}</div>`).join('')}</div>
+    <div class="wp-credits lab">${w.credits.map(([k, v]) => `<span><span class="muted">${k}</span> · ${v}</span>`).join('')}</div>
+    <div style="text-align:center;padding-top:48px"><a class="btn" href="#/check">Check availability</a></div>
+    <a class="next" href="#/work/${next.slug}"><span class="lab muted">Next wedding</span><b>${next.title} →</b></a>`;
+</script>
+</body>
+</html>

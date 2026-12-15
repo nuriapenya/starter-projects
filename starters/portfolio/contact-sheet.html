@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nadia Varga · Documentary and street photographs</title>
+<meta name="description" content="Nadia Varga makes black and white documentary photographs and long-form photo essays in Port Aster. Signed prints and editorial assignments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,300..900;1,300..500&family=Courier+Prime:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2f1ec;
+    --ink: #0e0e0e;
+    --film: #121212;
+    --muted: #6f6e68;
+    --line: #cfcdc4;
+    --red: #d32a1e;
+    --edge: #c9a24a;
+    --sans: 'Libre Franklin', system-ui, sans-serif;
+    --type: 'Courier Prime', ui-monospace, monospace;
+    --hand: 'Permanent Marker', cursive;
+    --pad: clamp(16px, 3.4vw, 52px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.12); } a { color: inherit; }
+  :focus-visible { outline: 2.5px solid var(--red); outline-offset: 3px; } .ty { font: 400 14px/1.45 var(--type); }
+  .muted { color: var(--muted); }
+  header.top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px var(--pad); background: var(--paper); border-bottom: 3px double var(--ink); }
+  .name { font: 900 21px/1 var(--sans); letter-spacing: -0.02em; text-transform: uppercase; text-decoration: none; }
+  header nav { display: flex; align-items: center; gap: clamp(10px, 2.2vw, 26px); }
+  header nav a:not(.btn) { font: 400 15px/1 var(--type); text-decoration: none; }
+  header nav a:not(.btn):hover { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; background: var(--ink); color: var(--paper); border: 0; border-radius: 0; font: 700 14px/1 var(--sans); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 160ms var(--ease), background-color 160ms ease; }
+  .btn:hover { background: var(--red); } .btn:active { transform: scale(0.97); }
+  .btn.out { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  .btn.out:hover { background: var(--ink); color: var(--paper); }
+  /* Hero */
+  .intro { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: end; padding: clamp(24px, 4vw, 56px) var(--pad) clamp(20px, 3vw, 36px); }
+  .intro h1 { margin: 0; font: 900 clamp(56px, 11vw, 190px)/0.84 var(--sans); letter-spacing: -0.05em; text-transform: uppercase; }
+  .intro p { margin: 0 0 18px; font-size: 18px; max-width: 34ch; } .intro .acts { display: flex; flex-wrap: wrap; gap: 10px; }
+  /* The contact sheet */
+  .sheet { margin: 0 var(--pad); padding: clamp(14px, 2vw, 28px); background: #fbfaf6; box-shadow: 0 1px 0 var(--line), 0 24px 48px -32px rgba(0,0,0,0.5); }
+  .strip { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; padding: 24px 8px 38px; background: var(--film); }
+  .strip + .strip { margin-top: 10px; }
+  .strip::before, .strip::after { content: ''; position: absolute; left: 6px; right: 6px; height: 8px; background: repeating-linear-gradient(90deg, transparent 0 7px, #3a3936 7px 17px, transparent 17px 26px); border-radius: 1px; }
+  .strip::before { top: 8px; } .strip::after { bottom: 8px; }
+  .fr { position: relative; display: block; aspect-ratio: 3 / 2; text-decoration: none; } .fr .ph { width: 100%; height: 100%; overflow: hidden; }
+  .fr img { transition: filter 200ms ease; }
+  @media (hover: hover) and (pointer: fine) { .fr:hover img { filter: grayscale(1) contrast(1.12) brightness(1.15); } }
+  .fr .no { position: absolute; left: 2px; bottom: -22px; font: 700 11px/1 var(--type); color: var(--edge); letter-spacing: 0.06em; }
+  .fr .no::after { content: attr(data-a); margin-left: 26%; position: absolute; left: 100%; white-space: nowrap; }
+  .grease { position: absolute; pointer-events: none; overflow: visible; fill: none; stroke: var(--red); stroke-linecap: round; stroke-linejoin: round; }
+  .grease.ring { inset: -18% -12%; width: 124%; height: 136%; stroke-width: 2.6; }
+  .grease.x { inset: 8%; width: 84%; height: 84%; stroke-width: 3.4; opacity: 0.85; }
+  .grease.crop { inset: 0; width: 100%; height: 100%; stroke-width: 3; stroke: #f2f1ec; }
+  .note { position: absolute; z-index: 2; right: -8%; top: 100%; margin-top: 4px; font: 400 clamp(15px, 1.4vw, 20px)/1 var(--hand); color: var(--red); transform: rotate(-6deg); white-space: nowrap; pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .grease path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 900ms var(--ease) forwards; animation-delay: var(--d, 600ms); }
+    .js .note { opacity: 0; animation: fade 300ms ease forwards; animation-delay: 1500ms; }
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 1; } }
+  .sheet-cap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  section { padding: clamp(64px, 9vw, 128px) var(--pad) 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 3px double var(--ink); }
+  .sec-head h2 { margin: 0; font: 900 clamp(40px, 6vw, 96px)/0.88 var(--sans); letter-spacing: -0.045em; text-transform: uppercase; }
+  /* Essays */
+  .essay { display: grid; grid-template-columns: 80px 1.3fr 1fr; gap: clamp(14px, 2.4vw, 36px); padding: clamp(22px, 3vw, 36px) 0; border-bottom: 1px solid var(--line); text-decoration: none; align-items: start; }
+  .essay h3 { margin: 0 0 10px; font: 800 clamp(30px, 3.6vw, 54px)/0.95 var(--sans); letter-spacing: -0.035em; transition: color 160ms ease; }
+  .essay p { margin: 0 0 10px; max-width: 46ch; font: 300 19px/1.45 var(--sans); }
+  .essay .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px; background: var(--film); }
+  .essay .thumbs .ph { aspect-ratio: 3 / 2; overflow: hidden; }
+  @media (hover: hover) and (pointer: fine) { .essay:hover h3 { color: var(--red); } }
+  /* Prints */
+  .prints { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 28px); margin-top: clamp(20px, 3vw, 36px); }
+  .print { display: flex; flex-direction: column; gap: 10px; }
+  .print .mat { padding: 9%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 14px 30px -20px rgba(0,0,0,0.5); }
+  .print .ph { aspect-ratio: 4 / 5; overflow: hidden; } .print h3 { margin: 6px 0 0; font: 700 19px/1.2 var(--sans); }
+  .price-list { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(24px, 3vw, 40px); border-top: 2px solid var(--ink); }
+  .price-list div { padding: 14px 16px 16px 0; } .price-list div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+  .price-list b { display: block; font: 800 34px/1.1 var(--sans); letter-spacing: -0.03em; }
+  /* Proof and about */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); margin-top: clamp(20px, 3vw, 36px); }
+  .about p { margin: 0 0 16px; max-width: 52ch; } .about p:first-child { font: 300 clamp(22px, 2.3vw, 30px)/1.3 var(--sans); }
+  .pub { list-style: none; margin: 0; padding: 0; }
+  .pub li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .pub li b { font-weight: 700; }
+  blockquote.big { margin: clamp(40px, 6vw, 80px) 0 0; padding: clamp(20px, 3vw, 32px) 0; border-top: 3px double var(--ink); border-bottom: 3px double var(--ink); font: 300 italic clamp(26px, 3.4vw, 48px)/1.15 var(--sans); letter-spacing: -0.015em; }
+  blockquote.big footer { margin: 16px 0 0; padding: 0; border: 0; font: 400 14px/1.4 var(--type); font-style: normal; color: var(--muted); }
+  /* Forms */
+  .forms { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 56px); margin-top: clamp(20px, 3vw, 36px); }
+  .panel { padding: clamp(20px, 3vw, 36px); background: #fbfaf6; box-shadow: inset 0 0 0 1px var(--line); }
+  .panel h3 { margin: 0 0 6px; font: 900 clamp(28px, 3vw, 40px)/1 var(--sans); letter-spacing: -0.03em; text-transform: uppercase; }
+  .rates { list-style: none; margin: 14px 0 18px; padding: 0; }
+  .rates li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; } .f { display: grid; gap: 5px; }
+  .f.full { grid-column: 1 / -1; } label, legend { font: 700 13px/1.3 var(--type); text-transform: uppercase; letter-spacing: 0.04em; }
+  input, select, textarea { width: 100%; font: 400 16px/1.4 var(--sans); color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0; padding: 11px 12px; }
+  select { appearance: none; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230e0e0e' stroke-width='1.5'/%3E%3C/svg%3E") right 12px center no-repeat; }
+  textarea { min-height: 100px; resize: vertical; } input:focus, select:focus, textarea:focus { outline: none; box-shadow: 3px 3px 0 var(--red); }
+  fieldset { border: 0; margin: 0; padding: 0; } .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chips label { position: relative; font: 400 15px/1 var(--sans); text-transform: none; letter-spacing: 0; }
+  .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chips span { display: inline-block; padding: 9px 12px; border: 1.5px solid var(--ink); cursor: pointer; }
+  .chips input:checked + span { background: var(--ink); color: var(--paper); }
+  .chips input:focus-visible + span { outline: 2.5px solid var(--red); outline-offset: 2px; }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  [data-done] { display: none; grid-column: 1 / -1; }
+  [data-done] p { margin: 0; font: 400 clamp(22px, 2.4vw, 30px)/1.25 var(--hand); color: var(--red); }
+  form.is-sent > :not([data-done]) { display: none; } form.is-sent [data-done] { display: block; }
+  body > footer { margin-top: clamp(64px, 8vw, 110px); padding: 22px var(--pad) 32px; border-top: 3px double var(--ink); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  body > footer a { text-decoration: none; } body > footer a:hover { color: var(--red); }
+  /* Essay page */
+  .ep-head { padding: clamp(24px, 4vw, 56px) var(--pad) 0; max-width: 1100px; }
+  .ep-head h1 { margin: 16px 0 18px; font: 900 clamp(56px, 10vw, 168px)/0.84 var(--sans); letter-spacing: -0.05em; text-transform: uppercase; }
+  .ep-head .dek { margin: 0; font: 300 clamp(22px, 2.6vw, 34px)/1.3 var(--sans); max-width: 34ch; } .ep-fig { margin: clamp(32px, 5vw, 64px) 0 0; }
+  .ep-fig .ph { aspect-ratio: 3 / 2; overflow: hidden; } .ep-fig.bleed .ph { aspect-ratio: 16 / 9; }
+  .ep-fig figcaption { padding: 10px var(--pad) 0; } .ep-fig:not(.bleed) { padding: 0 var(--pad); }
+  .ep-fig:not(.bleed) figcaption { padding-left: 0; } .ep-pair .ep-fig { padding: 0; }
+  .ep-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.6vw, 20px); }
+  .ep-text { max-width: 64ch; margin: clamp(32px, 5vw, 64px) auto 0; padding: 0 var(--pad); font-size: 19px; line-height: 1.7; }
+  .ep-text p:first-child::first-letter { float: left; font: 900 4.2em/0.8 var(--sans); margin: 0.06em 0.08em 0 0; }
+  .ep-roll { margin: clamp(48px, 7vw, 96px) var(--pad) 0; } .ep-roll .strip { grid-template-columns: repeat(4, 1fr); }
+  .ep-acts { display: flex; flex-wrap: wrap; gap: 10px; padding: 28px var(--pad) 0; }
+  .next { display: block; margin: clamp(56px, 8vw, 110px) var(--pad) 0; padding-top: 14px; border-top: 3px double var(--ink); text-decoration: none; }
+  .next b { display: block; margin-top: 6px; font: 900 clamp(44px, 8vw, 130px)/0.86 var(--sans); letter-spacing: -0.05em; text-transform: uppercase; transition: color 160ms ease; }
+  .next:hover b { color: var(--red); }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(14px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 900px) {
+    .intro, .about, .forms { grid-template-columns: 1fr; } .essay { grid-template-columns: 56px 1fr; }
+    .essay .thumbs { grid-column: 2; } .prints { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .strip { grid-template-columns: repeat(3, 1fr); row-gap: 30px; } .prints, form, .price-list, .ep-pair { grid-template-columns: 1fr; }
+    .price-list div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } .essay { grid-template-columns: 1fr; }
+    .essay .thumbs { grid-column: auto; } header nav a.hide-sm { display: none; }
+    .btn { padding: 11px 13px; }
+  }
+</style>
+</head>
+<body data-site="Nadia Varga" data-title="Nadia Varga · Documentary and street photographs">
+
+<header class="top">
+  <a class="name" href="#/">Nadia Varga</a>
+  <nav aria-label="Main">
+    <a href="#/essays">Essays</a>
+    <a href="#/prints">Prints</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a class="btn" href="#/commission">Commission</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="intro">
+    <h1>Port Aster, after dark</h1>
+    <div>
+      <p>Black and white photographs of one city and the people who keep it running. Five long essays, signed darkroom prints, and assignments for editors.</p>
+      <div class="acts"><a class="btn" href="#/prints">Buy a print</a><a class="btn out" href="#/commission">Commission an assignment</a></div>
+    </div>
+  </div>
+
+  <div class="sheet rv" aria-label="Contact sheet from roll 214. Each frame links to its essay.">
+    <div id="strips"></div>
+    <div class="sheet-cap ty muted"><span>Roll 214 · 400 film pushed to 1600 · March 2026</span><span>Frame 9 printed as “Station Road, 8:10”</span></div>
+  </div>
+
+  <section id="essays" aria-labelledby="essays-h">
+    <div class="sec-head"><h2 id="essays-h">Essays</h2><span class="ty muted">Long-form, 2019 to now</span></div>
+    <div id="essay-list"></div>
+  </section>
+
+  <section id="prints" aria-labelledby="prints-h">
+    <div class="sec-head"><h2 id="prints-h">Prints</h2><span class="ty muted">Silver gelatin, fibre paper, printed by hand</span></div>
+    <div class="prints" id="print-grid"></div>
+    <div class="price-list ty">
+      <div><span class="muted">30 × 40 cm · edition of 25</span><b>£180</b></div>
+      <div><span class="muted">50 × 60 cm · edition of 15</span><b>£340</b></div>
+      <div><span class="muted">80 × 100 cm · edition of 5</span><b>£780</b></div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="sec-head"><h2 id="about-h">About</h2><span class="ty muted">Published in</span></div>
+    <div class="about">
+      <div>
+        <p>I have photographed Port Aster for eleven years, mostly on foot, mostly between ten at night and six in the morning.</p>
+        <p>I shoot film, print in my own darkroom on Quay Street and write the words that go with each essay. Before this I was a staff photographer at The Northern Ledger for six years.</p>
+      </div>
+      <ul class="pub">
+        <li><b>The Northern Ledger</b><span class="ty muted">Weekend essays</span></li>
+        <li><b>Weekend Review</b><span class="ty muted">Cover, 2025</span></li>
+        <li><b>Field Notes Quarterly</b><span class="ty muted">Portfolio</span></li>
+        <li><b>Tidewater Books</b><span class="ty muted">“Last Trains”, 2026</span></li>
+        <li><b>Aster Open Photo Prize</b><span class="ty muted">Shortlisted, 2025</span></li>
+      </ul>
+    </div>
+    <blockquote class="big rv">Nadia comes back with the picture you didn't know to ask for, and the captions are always right.<footer>Mira Lund · Picture editor, The Northern Ledger</footer></blockquote>
+  </section>
+
+  <section id="commission" aria-labelledby="com-h">
+    <div class="sec-head"><h2 id="com-h">Buy or commission</h2><span class="ty muted">Replies within two days</span></div>
+    <div class="forms">
+      <div class="panel" id="order">
+        <h3>Buy a print</h3>
+        <p class="muted" style="margin:0">Signed and numbered. Printed to order and posted flat in four weeks.</p>
+        <form data-enquire novalidate>
+          <div class="f"><label for="o-name">Name</label><input id="o-name" name="name" autocomplete="name" required></div>
+          <div class="f"><label for="o-email">Email</label><input id="o-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="f full"><label for="o-print">Print</label><select id="o-print" name="print" required><option value="">Choose a print</option></select></div>
+          <fieldset class="f full"><legend>Size</legend>
+            <div class="chips">
+              <label><input type="radio" name="size" value="30x40" checked><span>30 × 40 · £180</span></label>
+              <label><input type="radio" name="size" value="50x60"><span>50 × 60 · £340</span></label>
+              <label><input type="radio" name="size" value="80x100"><span>80 × 100 · £780</span></label>
+            </div>
+          </fieldset>
+          <div class="f full"><label for="o-country">Ship to</label><input id="o-country" name="country" autocomplete="country-name" placeholder="Country" required></div>
+          <div class="form-foot"><button class="btn" type="submit">Buy a print</button><span class="ty muted">I'll send a payment link</span></div>
+          <div data-done tabindex="-1" role="status"><p>Thanks, <span data-name></span>. Payment link on its way, then into the darkroom it goes.</p></div>
+        </form>
+      </div>
+      <div class="panel">
+        <h3>Commission an assignment</h3>
+        <ul class="rates ty">
+          <li><span>Day rate</span><b>£650</b></li>
+          <li><span>Half day</span><b>£380</b></li>
+          <li><span>Photo essay, 5 to 10 days</span><b>quoted</b></li>
+          <li><span>Editorial usage</span><b>included</b></li>
+        </ul>
+        <form data-enquire novalidate>
+          <div class="f"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
+          <div class="f"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="f"><label for="c-pub">Publication</label><input id="c-pub" name="publication" autocomplete="organization"></div>
+          <div class="f"><label for="c-date">Dates</label><input id="c-date" name="date" type="date"></div>
+          <div class="f full"><label for="c-msg">The story</label><textarea id="c-msg" name="message" required placeholder="Who, where, how many days, and when it runs."></textarea></div>
+          <div class="form-foot"><button class="btn" type="submit">Commission an assignment</button></div>
+          <div data-done tabindex="-1" role="status"><p>Got it, <span data-name></span>. I'll call you about the story tomorrow.</p></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer>
+  <span class="ty">© 2026 Nadia Varga · 9 Quay Street, Port Aster</span>
+  <span class="ty"><a href="#">Instagram</a> · <a href="mailto:prints@example.com">prints@example.com</a></span>
+  <span class="ty muted">Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'last-trains', no: '01', title: 'Last Trains', years: '2023 to 2026', place: 'Port Aster Central and the night lines',
+      dek: 'Three winters on the night network, with the drivers, cleaners and passengers who ride it after midnight.',
+      frames: [['photo-1515165562839-978bbcf18277', 'An empty platform as the last train pulls in', 'Frame 14. Platform 3, 00:42.'],
+        ['photo-1517732306149-e8f829eb588a', 'Commuters crossing a wide street, long shadows', 'Frame 9. Station Road, 8:10.'],
+        ['photo-1474487548417-781cb71495f3', 'A freight locomotive under heavy cloud', 'Frame 22. The goods yard, 05:15.'],
+        ['photo-1449824913935-59a10b8d2000', 'A deep street between tall buildings at dawn', 'Frame 31. Union Street, first light.']],
+      body: ['The last train out of Central leaves at 00:42. For three winters I rode it to the end of the line and back, usually with the same driver, Ade, who has done the night shift for nineteen years.',
+        'Most of the passengers are going to work, not coming home from it. Cleaners, bakers, nurses at the end of a double. Almost nobody talks, and almost everybody said yes when I asked to take their picture.',
+        'The essay ran over eight pages in The Northern Ledger and became a small book with Tidewater in 2026.'] },
+    { slug: 'market-hall', no: '02', title: 'The Market Hall', years: '2022 to 2024', place: 'Aster Market, Wharf Street',
+      dek: 'The covered market in its last two years before the developers, from the 4 a.m. deliveries to the final lock-up.',
+      frames: [['photo-1533900298318-6b8da08a523e', 'Market stalls under an iron roof', 'Frame 3. The fruit aisle, 06:00.'],
+        ['photo-1488459716781-31db52582fe9', 'A packed produce stall', 'Frame 18. Leah\'s stall, Saturday.'],
+        ['photo-1488841714725-bb4c32d1ac94', 'Hands flicking through crates of records', 'Frame 26. The record stall.'],
+        ['photo-1491438590914-bc09fcaaf77a', 'Two women laughing close to the camera', 'Frame 7. Closing time.']],
+      body: ['Aster Market had 112 stalls when I started and 31 when it closed. I went every Saturday for two years and on most weekday mornings in the last six months.',
+        'The traders let me in early, before the lights were on, when the deliveries came by hand cart. By the end they were handing me the keys.',
+        'A set of twenty prints from this essay now hangs in the new building, at the traders\' request.'] },
+    { slug: 'wet-season', no: '03', title: 'Wet Season', years: '2024', place: 'The old town, October to December',
+      dek: 'It rained on 71 of 92 days that autumn. I went out on every one of them.',
+      frames: [['photo-1428592953211-077101b2021b', 'Rain falling on a dark surface', 'Frame 2. Harbour steps.'],
+        ['photo-1528360983277-13d401cdc186', 'A narrow alley lit by a single paper lantern', 'Frame 11. Lantern Lane, 23:30.'],
+        ['photo-1542051841857-5f90071e7989', 'A wet street at night full of lit signs', 'Frame 19. Ferry Road.'],
+        ['photo-1493976040374-85c8e12f0c0e', 'A figure walking up an old street in the rain', 'Frame 35. Temple Hill.']],
+      body: ['Rain makes the city honest. The light comes off every surface and people stop performing for the street.',
+        'I shot the whole season on one camera and one lens, and kept a notebook of where the water collected so I could go back the next night.',
+        'Wet Season was shown at the Aster Open in 2025 and shortlisted for the prize.'] },
+    { slug: 'saturday-dance', no: '04', title: 'Saturday Dance', years: '2019 to now', place: 'The Pavilion Ballroom',
+      dek: 'A ballroom that has held a dance every Saturday since 1958, and the regulars who keep it going.',
+      frames: [['photo-1504609813442-a8924e83f76e', 'Dancers seen from a balcony above', 'Frame 6. From the balcony.'],
+        ['photo-1517457373958-b7bdd4587205', 'A crowd under strings of lights', 'Frame 15. The interval.'],
+        ['photo-1531058020387-3be344556be6', 'A packed hall with high windows', 'Frame 24. Last dance.'],
+        ['photo-1506157786151-b8491531f063', 'Raised hands under stage lights', 'Frame 30. The band\'s last number.']],
+      body: ['The Pavilion opens at seven and the band starts at eight. The same forty or so people come every week, and some have come every week for fifty years.',
+        'I started going to dance, not to photograph. It was a year before I brought a camera and another before anyone stopped noticing it.',
+        'This one has no end date. I still go most Saturdays.'] },
+    { slug: 'heatwave', no: '05', title: 'Heatwave', years: 'July 2025', place: 'The estates north of the river',
+      dek: 'Nineteen days over thirty degrees, when the whole city moved outside.',
+      frames: [['photo-1489710437720-ebb67ec84dd2', 'A boy running through a sprinkler', 'Frame 12. Hollin Court.'],
+        ['photo-1511632765486-a01980e01a18', 'Friends with their arms around each other at sunset', 'Frame 20. The reservoir.'],
+        ['photo-1529156069898-49953e39b3ac', 'A row of people sitting together, seen from behind', 'Frame 27. Watching the fireworks.'],
+        ['photo-1506869640319-fe1a24fd76dc', 'Silhouettes jumping against the evening sky', 'Frame 33. Ten o\'clock, still 28 degrees.']],
+      body: ['Nobody on the estates has air conditioning, so in July everyone came outside and stayed there until two in the morning.',
+        'Somebody opened the fire hydrant on Hollin Court on the third day, and it was never quite shut again until the weather broke.',
+        'Heatwave ran as a twelve-page portfolio in Field Notes Quarterly.'] },
+  ];
+
+  const ring = '<svg class="grease ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 58C6 30 38 8 64 10c26 3 34 28 28 50-6 24-36 34-60 28C10 82 4 62 14 44c6-10 16-16 26-19"/></svg>';
+  const cross = '<svg class="grease x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" style="--d:900ms" d="M12 14 88 86"/><path pathLength="1" style="--d:1100ms" d="M86 12 14 88"/></svg>';
+  const crop = '<svg class="grease crop" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" style="--d:1300ms" d="M10 30V12h22M90 70v18H68"/></svg>';
+
+  // Hero contact sheet: 18 frames across three strips, with grease-pencil marks.
+  const POOL = WORK.flatMap((w) => w.frames.map((f) => ({ id: f[0], alt: f[1], slug: w.slug })));
+  const frames = [3, 6, 4, 10, 7, 14, 9, 0, 1, 11, 15, 2, 17, 5, 8, 19, 13, 16].map((i) => POOL[i]);
+  const MARK = { 2: cross, 7: crop, 8: ring + '<span class="note">print this one</span>', 13: cross };
+  const strip = (list, start, marks = {}, sizes = '(max-width:640px) 33vw, 16vw') => `<div class="strip">${list.map((f, i) => `
+    <a class="fr" href="#/work/${f.slug}"><div class="ph">${pic(f.id, f.alt, '', sizes)}</div>
+      <span class="no" data-a="${start + i}A">${start + i}</span>${marks[i] || ''}</a>`).join('')}</div>`;
+  document.getElementById('strips').innerHTML = [0, 6, 12].map((s) => strip(frames.slice(s, s + 6), s + 1,
+    Object.fromEntries(Object.entries(MARK).filter(([k]) => k >= s && k < s + 6).map(([k, v]) => [k - s, v])))).join('');
+
+  document.getElementById('essay-list').innerHTML = WORK.map((w) => `
+    <a class="essay rv" href="#/work/${w.slug}">
+      <span class="ty muted">No. ${w.no}</span>
+      <div><h3>${w.title}</h3><p>${w.dek}</p><span class="ty muted">${w.place} · ${w.years}</span></div>
+      <div class="thumbs">${w.frames.slice(0, 3).map((f) => `<div class="ph">${pic(f[0], f[1], '', '12vw')}</div>`).join('')}</div>
+    </a>`).join('');
+
+  const PRINTS = [[0, 1], [2, 1], [4, 0], [3, 0]].map(([w, f]) => ({ title: WORK[w].frames[f][2].replace(/^Frame \d+\. /, '').replace(/\.$/, ''), essay: WORK[w].title, id: WORK[w].frames[f][0], alt: WORK[w].frames[f][1] }));
+  document.getElementById('print-grid').innerHTML = PRINTS.map((p) => `
+    <div class="print rv">
+      <div class="mat"><div class="ph">${pic(p.id, p.alt, '', '(max-width:640px) 100vw, 25vw')}</div></div>
+      <h3>${p.title}</h3><span class="ty muted">From “${p.essay}” · from £180</span>
+      <a class="btn out" href="#/order" data-print="${p.title}">Buy a print</a>
+    </div>`).join('');
+  const sel = document.getElementById('o-print');
+  sel.insertAdjacentHTML('beforeend', PRINTS.map((p) => `<option>${p.title}</option>`).join(''));
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-print]'); if (b) sel.value = b.dataset.print; });
+
+  const fig = (f, cls = '', sizes = '100vw') => `<figure class="ep-fig ${cls} rv"><div class="ph">${pic(f[0], f[1], '', sizes)}</div><figcaption class="ty muted">${f[2]}</figcaption></figure>`;
+  window.renderWork = (w, next) => `
+    <div class="ep-head">
+      <a class="ty" href="#/essays" style="text-decoration:none">← All essays</a>
+      <h1>${w.title}</h1>
+      <p class="dek">${w.dek}</p>
+      <p class="ty muted" style="margin-top:18px">Essay ${w.no} · ${w.place} · ${w.years}</p>
+    </div>
+    ${fig(w.frames[0], 'bleed')}
+    <div class="ep-text"><p>${w.body[0]}</p><p>${w.body[1]}</p></div>
+    <div class="ep-pair" style="padding:0 var(--pad)">${fig(w.frames[1], 'pair', '50vw')}${fig(w.frames[2], 'pair', '50vw')}</div>
+    <div class="ep-text"><p>${w.body[2]}</p></div>
+    ${fig(w.frames[3])}
+    <div class="ep-roll"><span class="ty muted">From the roll</span>${strip(w.frames.map((f) => ({ id: f[0], alt: f[1], slug: w.slug })), 1, { 0: ring }, '25vw')}</div>
+    <div class="ep-acts"><a class="btn" href="#/order">Buy a print</a><a class="btn out" href="#/commission">Commission an assignment</a></div>
+    <a class="next" href="#/work/${next.slug}"><span class="ty muted">Next essay · No. ${next.no}</span><b>${next.title} →</b></a>`;
+</script>
+</body>
+</html>

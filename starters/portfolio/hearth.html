@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nell Calder Interiors · Interior design in Bath and the South West</title>
+<meta name="description" content="Nell Calder designs warm, lived-in rooms for old houses in Bath, Bristol and the South West. Consultations, room design and whole-house projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --ink: #2e2823;
+    --muted: #776c61;
+    --line: #ddd3c6;
+    --clay: #8c4f32;
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'Instrument Sans', system-ui, sans-serif;
+    --pad: clamp(20px, 4.5vw, 72px);
+    --sec: clamp(100px, 13vw, 180px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1.5px solid var(--clay); outline-offset: 4px; }
+  .lab { font: 500 11px/1.5 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  .ph { overflow: hidden; background: var(--line); }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px var(--pad); }
+  .name { font: 400 22px/1 var(--serif); text-decoration: none; letter-spacing: -0.01em; }
+  header nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 34px); }
+  header nav a:not(.btn) { font: 500 11px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; }
+  header nav a:not(.btn):hover { color: var(--clay); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border: 1px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font: 500 11px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease); }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn.solid { background: var(--ink); color: var(--bg); }
+  .btn.solid:hover { background: var(--clay); border-color: var(--clay); }
+  .btn:active { transform: scale(0.97); }
+
+  /* Hero: a wide room, then one sentence */
+  .hero .ph { margin: 0 var(--pad); aspect-ratio: 21 / 9; }
+  .lede { max-width: 900px; margin: 0 auto; padding: clamp(64px, 9vw, 128px) var(--pad) 0; text-align: center; }
+  .lede h1 { margin: 0; font: 300 clamp(36px, 5.2vw, 76px)/1.08 var(--serif); letter-spacing: -0.02em; }
+  .lede h1 em { font-style: italic; }
+  .lede p { max-width: 44ch; margin: 24px auto 0; color: var(--muted); }
+  .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: clamp(28px, 4vw, 48px); }
+  .head h2 { margin: 0; font: 300 clamp(34px, 4vw, 56px)/1 var(--serif); letter-spacing: -0.02em; }
+
+  /* Projects: two columns, location captions */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 6vw, 88px) clamp(20px, 3vw, 44px); }
+  .proj { display: block; text-decoration: none; }
+  .proj:nth-child(even) { margin-top: clamp(0px, 8vw, 120px); }
+  .proj .ph { aspect-ratio: 4 / 3; }
+  .proj img { transition: transform 1400ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .proj:hover img { transform: scale(1.025); } }
+  .proj .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 16px; }
+  .proj h3 { margin: 0; font: 400 clamp(22px, 2vw, 28px)/1.2 var(--serif); }
+
+  /* Services: three hairline columns */
+  .svc { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .svc > div { padding: 32px 32px 32px 0; }
+  .svc > div + div { padding-left: 32px; border-left: 1px solid var(--line); }
+  .svc h3 { margin: 12px 0 6px; font: 400 28px/1.15 var(--serif); }
+  .svc .from { margin: 0 0 18px; font: italic 300 19px/1.3 var(--serif); color: var(--clay); }
+  .svc p { margin: 0; font-size: 16px; color: var(--muted); }
+
+  /* Studio */
+  .studio { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 6vw, 96px); align-items: center; }
+  .studio .ph { aspect-ratio: 4 / 5; max-width: 480px; }
+  .studio h2 { margin: 14px 0 20px; font: 300 clamp(30px, 3.4vw, 48px)/1.1 var(--serif); letter-spacing: -0.015em; }
+  .studio p { max-width: 46ch; margin: 0 0 14px; }
+
+  .quote { max-width: 760px; margin: 0 auto; text-align: center; }
+  .quote blockquote { margin: 0 0 22px; font: italic 300 clamp(26px, 3vw, 42px)/1.25 var(--serif); }
+
+  /* Booking */
+  .book { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(24px, 6vw, 96px); padding-top: 28px; border-top: 1px solid var(--line); }
+  .book h2 { margin: 0 0 18px; font: 300 clamp(36px, 4.4vw, 64px)/1.02 var(--serif); letter-spacing: -0.02em; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label { color: var(--muted); }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 8px 0 10px; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232e2823' stroke-width='1.2'/%3E%3C/svg%3E") right 2px center no-repeat; }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  [data-done] { display: none; grid-column: 1 / -1; }
+  [data-done] p { margin: 0; font: 300 clamp(26px, 3vw, 38px)/1.2 var(--serif); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer { margin-top: var(--sec); padding: 32px var(--pad) 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { text-decoration: none; }
+
+  /* Project page */
+  .pp-head { padding: clamp(28px, 5vw, 72px) var(--pad) 0; text-align: center; }
+  .pp-head a { text-decoration: none; }
+  .pp-head h1 { margin: 22px 0 10px; font: 300 clamp(48px, 8vw, 120px)/1 var(--serif); letter-spacing: -0.025em; }
+  .pp-lead { margin: clamp(40px, 5vw, 72px) var(--pad) 0; aspect-ratio: 16 / 9; }
+  .pp-body { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(24px, 6vw, 96px); padding: clamp(64px, 9vw, 128px) var(--pad) 0; }
+  .pp-body dl { margin: 0; display: grid; gap: 14px; align-content: start; }
+  .pp-body dd { margin: 2px 0 0; font: 400 19px/1.3 var(--serif); }
+  .pp-body .big { margin: 0 0 18px; font: 300 clamp(24px, 2.6vw, 34px)/1.3 var(--serif); }
+  .pp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 32px); padding: clamp(64px, 9vw, 128px) var(--pad) 0; }
+  .pp-pair .ph { aspect-ratio: 4 / 5; }
+  .next { display: block; margin: var(--sec) var(--pad) 0; padding-top: 24px; border-top: 1px solid var(--line); text-align: center; text-decoration: none; }
+  .next b { display: block; margin-top: 10px; font: 300 clamp(36px, 6vw, 88px)/1 var(--serif); letter-spacing: -0.02em; transition: color 200ms ease; }
+  .next:hover b { color: var(--clay); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(18px); transition: opacity 1000ms var(--ease), transform 1000ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 900px) {
+    .svc, .studio, .book, .pp-body { grid-template-columns: 1fr; }
+    .svc > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .hero .ph { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 640px) {
+    .grid, form, .pp-pair { grid-template-columns: 1fr; }
+    .proj:nth-child(even) { margin-top: 0; }
+    header nav a.hide-sm { display: none; }
+    .btn { padding: 12px 16px; }
+  }
+</style>
+</head>
+<body data-site="Nell Calder Interiors" data-title="Nell Calder Interiors · Interior design in Bath and the South West">
+
+<header class="top">
+  <a class="name" href="#/">Nell Calder</a>
+  <nav aria-label="Main">
+    <a href="#/projects">Projects</a>
+    <a class="hide-sm" href="#/services">Services</a>
+    <a class="hide-sm" href="#/studio">Studio</a>
+    <a class="btn" href="#/book">Book a consultation</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero rv">
+    <div class="ph"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=2200&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1080&q=80&auto=format&fit=crop 1080w, https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=2200&q=80&auto=format&fit=crop 2200w" sizes="100vw" alt="Long living room with a grey sofa, leather chairs and a wall of windows onto trees" fetchpriority="high"></div>
+  </div>
+  <div class="lede">
+    <h1>Warm, lived-in rooms for houses <em>with a past.</em></h1>
+    <p>Nell Calder Interiors is a small design studio in Bath, working on homes across Somerset, Wiltshire and Bristol.</p>
+    <div class="acts"><a class="btn solid" href="#/book">Book a consultation</a><a class="btn" href="#/projects">See projects</a></div>
+  </div>
+
+  <section id="projects" aria-labelledby="proj-h">
+    <div class="head"><h2 id="proj-h">Projects</h2><span class="lab muted">Six homes, 2023 to 2026</span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="services" aria-labelledby="svc-h">
+    <div class="head"><h2 id="svc-h">Services</h2><span class="lab muted">Fees include VAT</span></div>
+    <div class="svc">
+      <div class="rv"><span class="lab muted">01</span><h3>Consultation</h3><p class="from">£350, two hours at home</p>
+        <p>A walk round the house, a plan for each room and a written list of what to buy and where.</p></div>
+      <div class="rv"><span class="lab muted">02</span><h3>Room design</h3><p class="from">from £2,400 a room</p>
+        <p>Layout, colour, lighting and furniture, drawn up as a scheme you can order from or hand to us.</p></div>
+      <div class="rv"><span class="lab muted">03</span><h3>Whole house</h3><p class="from">quoted after a visit</p>
+        <p>Full design and project management, from builders to the last cushion. Usually four to nine months.</p></div>
+    </div>
+  </section>
+
+  <section id="studio" aria-labelledby="studio-h">
+    <div class="studio">
+      <div class="ph rv"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=1000&q=80&auto=format&fit=crop" alt="Portrait of Nell Calder smiling, in a white t-shirt" loading="lazy"></div>
+      <div class="rv">
+        <span class="lab muted">The studio</span>
+        <h2 id="studio-h">I design rooms that look better after ten years of use.</h2>
+        <p>I trained as a furniture maker before moving into interiors, and spent seven years at a London practice working on Georgian and Victorian houses.</p>
+        <p>The studio is two of us, above a framer's on Walcot Street. We take on six projects a year so each one gets our full attention.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Client words">
+    <figure class="quote rv" style="margin:0 auto"><blockquote>“Nell kept the bones of the house and somehow made it feel like ours for the first time.”</blockquote><figcaption class="lab muted">Hannah and Tom Pryce · The Old Rectory, Wells</figcaption></figure>
+  </section>
+
+  <section id="book" aria-labelledby="book-h">
+    <div class="book">
+      <div><h2 id="book-h">Book a consultation</h2><p class="muted">Tell us a little about the house. We'll reply within two working days with dates for a first visit.</p><p><a href="mailto:hello@example.com">hello@example.com</a></p></div>
+      <form data-enquire novalidate aria-label="Consultation request">
+        <div class="f"><label class="lab" for="h-name">Name</label><input id="h-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label class="lab" for="h-email">Email</label><input id="h-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label class="lab" for="h-town">Town</label><input id="h-town" name="town" autocomplete="address-level2" required></div>
+        <div class="f"><label class="lab" for="h-scope">What you need</label>
+          <select id="h-scope" name="scope" required><option value="">Choose one</option><option>Consultation</option><option>One or two rooms</option><option>Whole house</option></select></div>
+        <div class="f full"><label class="lab" for="h-msg">About the house</label><textarea id="h-msg" name="message" placeholder="Age of the house, which rooms, and any timings."></textarea></div>
+        <div class="form-foot"><button class="btn solid" type="submit">Request a visit</button></div>
+        <div data-done tabindex="-1" role="status"><p>Thank you, <span data-name></span>. We'll be in touch with dates this week.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer class="lab muted">
+  <span>© 2026 Nell Calder Interiors · 14 Walcot Street, Bath</span>
+  <span><a href="#">Instagram</a> · <a href="mailto:hello@example.com">Email</a></span>
+  <span>Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'orchard-lane', title: 'Orchard Lane', place: 'Bradford-on-Avon, Wiltshire', year: 2026, scope: 'Whole house', img: 'photo-1615529182904-14819c35db37', alt: 'Living room with a grey sofa, rattan pendant lamps and a faded rug',
+      line: 'A stone cottage that had been dark for fifty years, opened up and filled with things that soften with age.',
+      body: 'We took out two partition walls, lime-washed every room and brought in rattan, wool and old wood. Nothing in the house is precious; all of it is meant to be sat on.',
+      pair: [['photo-1616486338812-3dadae4b4ace', 'Sitting room with a pale corner sofa and a gallery wall'], ['photo-1513694203232-719a280e022f', 'Black sofa and a painted chest of drawers by a white wall']], photo: 'Eve Marlow' },
+    { slug: 'the-old-rectory', title: 'The Old Rectory', place: 'Wells, Somerset', year: 2025, scope: 'Ground floor', img: 'photo-1617806118233-18e1de247200', alt: 'Dining room with green velvet chairs around a white table and a round mirror',
+      line: 'A family dining room built around a table that seats twelve and a fireplace that finally works.',
+      body: 'Green velvet chairs, a round mirror to throw the garden light back in, and a sideboard made by a joiner in Frome. The family eat here every night now, not just at Christmas.',
+      pair: [['photo-1484101403633-562f891dc89a', 'Open kitchen and dining room with a red armchair'], ['photo-1586023492125-27b2c045efd7', 'Yellow armchair beside a brass floor lamp']], photo: 'Eve Marlow' },
+    { slug: 'quay-street', title: 'Quay Street Kitchen', place: 'Bristol', year: 2025, scope: 'Kitchen', img: 'photo-1556912173-3bb406ef7e77', alt: 'White kitchen with hexagon tiles, open shelves, a marble island and a range cooker',
+      line: 'A cook’s kitchen in a narrow terrace, with everything in reach and nothing on show that shouldn’t be.',
+      body: 'Marble island, hexagon tiles to the ceiling and copper handles that will darken with use. The range was the one thing the client would not compromise on.',
+      pair: [['photo-1484101403633-562f891dc89a', 'Kitchen leading into a sitting room'], ['photo-1617806118233-18e1de247200', 'Dining table set for dinner']], photo: 'Sam Okoro' },
+    { slug: 'crescent-flat', title: 'Crescent Flat', place: 'Bath', year: 2024, scope: 'Whole flat', img: 'photo-1600210492486-724fe5c67fb0', alt: 'Bright living room with a tan leather sofa, white armchairs and a grid of framed photographs',
+      line: 'A top-floor flat with tall windows, furnished for a photographer and her archive.',
+      body: 'The grid of prints changes every season. Everything else is calm on purpose: pale floors, leather that will crease, and plants that like the light up here.',
+      pair: [['photo-1493809842364-78817add7ffb', 'Blue sofa and herringbone floor in a bright flat'], ['photo-1502672260266-1c1ef2d93688', 'Grey sofa and bookshelves with trailing plants']], photo: 'Sam Okoro' },
+    { slug: 'long-barn', title: 'Long Barn', place: 'Castle Combe, Wiltshire', year: 2024, scope: 'Bedrooms', img: 'photo-1615874959474-d609969a20ed', alt: 'Bedroom with sage walls, orange cushions, a woven pendant and hanging plants',
+      line: 'Four guest bedrooms in a converted barn, each one a different shade of the garden.',
+      body: 'Sage, moss, rust and straw. Linen bedding, woven lights and plenty of places to put a book down. Guests keep asking where the lamps are from.',
+      pair: [['photo-1618221195710-dd6b41faaea6', 'Barn living room with a wall of windows'], ['photo-1616486338812-3dadae4b4ace', 'Sitting room with pale sofa']], photo: 'Eve Marlow' },
+    { slug: 'garden-room', title: 'The Garden Room', place: 'Lansdown, Bath', year: 2023, scope: 'One room', img: 'photo-1586023492125-27b2c045efd7', alt: 'Mustard armchair, brass reading lamp and a framed print against a pale wall',
+      line: 'A single reading room at the back of a Victorian villa, designed around one very good chair.',
+      body: 'A small project and one of our favourites: one chair, one lamp, one print, and a wall colour we mixed four times before it was right.',
+      pair: [['photo-1513694203232-719a280e022f', 'Low black sofa and painted chest'], ['photo-1502672260266-1c1ef2d93688', 'Bookshelves and plants in a calm room']], photo: 'Sam Okoro' },
+  ];
+
+  document.getElementById('grid').innerHTML = WORK.map((w) => `
+    <a class="proj rv" href="#/work/${w.slug}">
+      <div class="ph">${pic(w.img, w.alt, '', '(max-width:640px) 100vw, 50vw')}</div>
+      <div class="cap"><h3>${w.title}</h3><span class="lab muted">${w.place}</span></div>
+    </a>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="pp-head">
+      <a class="lab muted" href="#/projects">← All projects</a>
+      <h1>${w.title}</h1>
+      <span class="lab muted">${w.place} · ${w.year}</span>
+    </div>
+    <div class="pp-lead ph">${pic(w.img, w.alt)}</div>
+    <div class="pp-body">
+      <dl><div><dt class="lab muted">Location</dt><dd>${w.place}</dd></div><div><dt class="lab muted">Scope</dt><dd>${w.scope}</dd></div>
+        <div><dt class="lab muted">Completed</dt><dd>${w.year}</dd></div><div><dt class="lab muted">Photography</dt><dd>${w.photo}</dd></div></dl>
+      <div><p class="big">${w.line}</p><p>${w.body}</p><p style="margin-top:28px"><a class="btn solid" href="#/book">Book a consultation</a></p></div>
+    </div>
+    <div class="pp-pair">${w.pair.map(([id, alt]) => `<div class="ph rv">${pic(id, alt, '', '(max-width:640px) 100vw, 50vw')}</div>`).join('')}</div>
+    <a class="next" href="#/work/${next.slug}"><span class="lab muted">Next project · ${next.place}</span><b>${next.title}</b></a>`;
+</script>
+</body>
+</html>

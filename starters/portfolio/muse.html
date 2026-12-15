@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adele Rivas · Portrait photographer and art director</title>
+<meta name="description" content="Adele Rivas makes portraits and art directs shoots for people, small brands and magazines. Based in Lisbon. Book me.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4e1da;
+    --field: #dfe5cc;
+    --ink: #1f3a2c;
+    --soft: rgba(31, 58, 44, 0.66);
+    --line: rgba(31, 58, 44, 0.22);
+    --serif: 'Bodoni Moda', 'Didot', Georgia, serif;
+    --sans: 'Jost', system-ui, sans-serif;
+    --pad: clamp(18px, 4vw, 56px);
+    --sec: clamp(100px, 13vw, 184px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1.5px solid var(--ink); outline-offset: 4px; }
+  .lab { font: 500 12px/1.5 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; }
+  .soft { color: var(--soft); }
+  .ph { overflow: hidden; background: var(--field); }
+  .arch { border-radius: 999px 999px 0 0; }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px var(--pad); }
+  header nav { display: flex; gap: clamp(14px, 2.8vw, 34px); }
+  header a { text-decoration: none; }
+  header nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; font: 500 12px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 200ms ease, color 200ms ease; }
+  .btn:hover, .btn.fill { background: var(--ink); color: var(--bg); }
+  .btn.fill:hover { background: transparent; color: var(--ink); }
+
+  /* The one idea: a stacked Didone name beside an arched portrait on a single colour field */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: min(88vh, 900px); }
+  .hero-txt { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: clamp(32px, 5vw, 72px) var(--pad); }
+  .hero h1 { margin: 0; font: 400 clamp(64px, 10.5vw, 196px)/0.88 var(--serif); letter-spacing: -0.02em; }
+  .hero h1 i { display: block; padding-left: 0.5em; }
+  .hero p { margin: 0 0 24px; max-width: 30ch; font-size: clamp(18px, 1.5vw, 20px); }
+  .field { display: grid; place-items: center; padding: clamp(32px, 6vw, 96px) var(--pad); background: var(--field); }
+  .field .ph { width: min(100%, 440px); aspect-ratio: 3 / 4.2; background: var(--bg); }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 16px; margin-bottom: clamp(28px, 4vw, 56px); border-bottom: 1px solid var(--line); }
+  h2 { margin: 0; font: 400 clamp(38px, 5vw, 76px)/1 var(--serif); letter-spacing: -0.01em; }
+  h2 i, h3 i { font-style: italic; }
+
+  /* Work: two arches per row, staggered */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(40px, 6vw, 88px) clamp(20px, 4vw, 64px); }
+  .grid a { text-decoration: none; }
+  .grid a:nth-child(even) { margin-top: clamp(0px, 10vw, 160px); }
+  .grid .ph { aspect-ratio: 4 / 5; }
+  .grid h3 { margin: 18px 0 4px; font: 400 clamp(28px, 2.8vw, 40px)/1.1 var(--serif); }
+  .grid img { transition: transform 900ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .grid a:hover img { transform: scale(1.03); } }
+
+  /* Services */
+  .svc { border-top: 1px solid var(--line); }
+  .svc > div { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: clamp(14px, 4vw, 56px); align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .svc h3 { margin: 0; font: 400 30px/1.1 var(--serif); }
+  .svc p { margin: 0; color: var(--soft); max-width: 46ch; }
+
+  .quote { max-width: 980px; margin: 0 auto; text-align: center; }
+  .quote blockquote { margin: 0 0 20px; font: italic 400 clamp(28px, 3.4vw, 48px)/1.2 var(--serif); }
+
+  .about { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(24px, 6vw, 96px); align-items: center; }
+  .about .ph { aspect-ratio: 4 / 5; max-width: 460px; }
+  .about p { margin: 0 0 16px; max-width: 44ch; }
+
+  /* One slow marquee */
+  .marquee { display: block; margin-top: var(--sec); padding: clamp(18px, 2.4vw, 30px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; text-decoration: none; white-space: nowrap; }
+  .marquee span { display: inline-block; padding-right: 0.6em; font: italic 400 clamp(48px, 8vw, 128px)/1 var(--serif); }
+  .marquee .track { display: inline-block; }
+
+  /* Book */
+  .book { display: grid; grid-template-columns: 4fr 6fr; gap: clamp(24px, 6vw, 96px); }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 500 11px/1.5 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--soft); }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid rgba(31, 58, 44, 0.4); border-radius: 0; padding: 8px 0 10px; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231f3a2c' stroke-width='1.2'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  textarea { min-height: 100px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+  .form-foot { grid-column: 1 / -1; margin-top: 8px; }
+  [data-done] { display: none; grid-column: 1 / -1; }
+  [data-done] p { margin: 0; font: italic 400 clamp(28px, 3vw, 40px)/1.2 var(--serif); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer { margin-top: var(--sec); padding: 28px var(--pad) 36px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { text-decoration: none; }
+
+  /* Project page */
+  .pp-hero { display: grid; grid-template-columns: 1fr 1fr; }
+  .pp-hero .hero-txt h1 { margin: 24px 0 0; font: 400 clamp(52px, 7.6vw, 132px)/0.92 var(--serif); }
+  .pp-hero dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; margin: 0; padding-top: 16px; border-top: 1px solid var(--line); }
+  .pp-hero dd { margin: 0; }
+  .pp-line { max-width: 24ch; margin: 0 auto; text-align: center; font: 400 clamp(30px, 3.8vw, 54px)/1.15 var(--serif); }
+  .pp-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 3vw, 40px); }
+  .pp-two .ph { aspect-ratio: 4 / 5; }
+  .next { display: block; margin: var(--sec) var(--pad) 0; padding-top: 18px; border-top: 1px solid var(--line); text-decoration: none; }
+  .next b { display: block; margin-top: 10px; font: 400 clamp(44px, 7vw, 112px)/1 var(--serif); }
+  .next:hover b { font-style: italic; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(16px); transition: opacity 1000ms var(--ease), transform 1000ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+    .marquee .track { animation: drift 48s linear infinite; }
+    .marquee:hover .track { animation-play-state: paused; }
+    @keyframes drift { to { transform: translateX(-50%); } }
+  }
+  @media (max-width: 900px) {
+    .hero, .pp-hero, .about, .book { grid-template-columns: 1fr; }
+    .hero { min-height: 0; }
+    .svc > div { grid-template-columns: 1fr; gap: 6px; }
+  }
+  @media (max-width: 560px) {
+    .grid, form, .pp-two { grid-template-columns: 1fr; }
+    .grid a:nth-child(even) { margin-top: 0; }
+    header nav a.hide-sm { display: none; }
+  }
+</style>
+</head>
+<body data-site="Adele Rivas" data-title="Adele Rivas · Portrait photographer and art director">
+
+<header class="top lab">
+  <a href="#/">Adele Rivas</a>
+  <nav aria-label="Main">
+    <a href="#/work">Work</a>
+    <a class="hide-sm" href="#/services">Services</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a href="#/book">Book me</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero">
+    <div class="hero-txt">
+      <h1>Adele <i>Rivas</i></h1>
+      <div>
+        <p>Portraits and art direction from Lisbon. For people, small brands and the magazines that love them.</p>
+        <a class="btn fill" href="#/book">Book me</a>
+      </div>
+    </div>
+    <div class="field">
+      <div class="ph arch"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=1200&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=1200&q=80&auto=format&fit=crop 1200w" sizes="(max-width:900px) 90vw, 440px" alt="Portrait of a young woman with her dark hair in a loose bun against a dusty pink wall" fetchpriority="high"></div>
+    </div>
+  </div>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="head"><h2 id="work-h">Selected <i>work</i></h2><span class="lab soft">2024 to 2026</span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="services" aria-labelledby="svc-h">
+    <div class="head"><h2 id="svc-h">Services</h2><span class="lab soft">Studio, home or location</span></div>
+    <div class="svc">
+      <div class="rv"><h3>Portrait sitting</h3><p>Ninety minutes, two looks, a slow start with coffee. Ten edited portraits.</p><span class="lab">From €420</span></div>
+      <div class="rv"><h3>Brand portraits</h3><p>Founders and teams photographed for web, press and launch. Half or full day.</p><span class="lab">From €1,200</span></div>
+      <div class="rv"><h3>Art direction</h3><p>Concept, casting, styling and set for your own photographer or mine.</p><span class="lab">From €900 a day</span></div>
+    </div>
+  </section>
+
+  <section aria-label="Testimonial">
+    <figure class="quote rv" style="margin:0 auto">
+      <blockquote>I hate having my picture taken. Adele made it the nicest morning of the month, and I finally have a photo my mother likes.</blockquote>
+      <figcaption class="lab soft">Inês Faria · Founder, Casa Faria Bakery</figcaption>
+    </figure>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div class="ph arch rv"><img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?w=1200&q=80&auto=format&fit=crop" alt="Adele's hands raising a camera against a bright sky" loading="lazy"></div>
+      <div>
+        <span class="lab soft">About</span>
+        <h2 id="about-h" style="margin:12px 0 24px">Slow portraits, <i>kind</i> light.</h2>
+        <p>I spent eight years art directing for magazines before stepping behind the camera myself. I still plan every shoot like a page: one idea, one colour, nothing extra.</p>
+        <p>I work from a small studio in Graça and travel for the right story.</p>
+      </div>
+    </div>
+  </section>
+
+  <a class="marquee" href="#/book" aria-label="Let's work together. Book me.">
+    <span class="track" aria-hidden="true"><span>Let's work together ·</span><span>Let's work together ·</span><span>Let's work together ·</span><span>Let's work together ·</span></span>
+  </a>
+
+  <section id="book" aria-labelledby="book-h">
+    <div class="book">
+      <div><h2 id="book-h">Book <i>me</i></h2><p class="soft" style="max-width:30ch">Tell me who it's for and when. I reply within two days with dates and a plan.</p></div>
+      <form data-enquire novalidate>
+        <div class="f"><label for="m-name">Name</label><input id="m-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="m-email">Email</label><input id="m-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="m-type">Service</label>
+          <select id="m-type" name="type" required><option value="">Choose one</option><option>Portrait sitting</option><option>Brand portraits</option><option>Art direction</option></select></div>
+        <div class="f"><label for="m-when">Roughly when</label><input id="m-when" name="when" type="month"></div>
+        <div class="f full"><label for="m-msg">Tell me a little</label><textarea id="m-msg" name="message" required></textarea></div>
+        <div class="form-foot"><button class="btn fill" type="submit">Book me</button></div>
+        <div data-done tabindex="-1" role="status"><p>Thank you, <span data-name></span>. I'll write back within two days.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer class="lab">
+  <span>© 2026 Adele Rivas</span>
+  <span><a href="#">Instagram</a> · <a href="mailto:ola@example.com">ola@example.com</a></span>
+  <span class="soft">Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'pink-room', title: 'The Pink Room', kind: 'Portrait series', client: 'Personal work', year: 2026, img: 'photo-1488426862026-3ee34a7d66df',
+      alt: 'Portrait of a woman with dark hair in a denim jacket against a blush pink wall',
+      line: 'Fourteen friends, one pink wall and a morning each. A series about being looked at kindly.',
+      stills: [['photo-1544005313-94ddf0286df2', 'Portrait of a woman in a striped shirt at golden hour'], ['photo-1438761681033-6461ffad8d80', 'Portrait of a woman with a red bob in front of a misty lake']],
+      credits: [['Shown at', 'Galeria Pátio, 2026'], ['Sitters', '14'], ['Format', 'Medium format film']] },
+    { slug: 'wild-summer', title: 'Wild Summer', kind: 'Editorial', client: 'Maré Magazine', year: 2025, img: 'photo-1581044777550-4cfa60707c03',
+      alt: 'Model in a ruffled pink dress holding sunglasses in a golden field',
+      line: 'Art direction and photography for a ten-page summer story shot in the dry fields outside Évora.',
+      stills: [['photo-1551803091-e20673f15770', 'Model in a purple lace dress among agave plants'], ['photo-1508214751196-bcfd4ca60f91', 'Smiling woman with fair hair outdoors at sunset']],
+      credits: [['Art direction', 'Adele Rivas'], ['Styling', 'Beatriz Lobo'], ['Pages', '10']] },
+    { slug: 'casa-faria', title: 'Casa Faria', kind: 'Brand portraits', client: 'Casa Faria Bakery', year: 2025, img: 'photo-1520813792240-56fc4a3765a7',
+      alt: 'Smiling woman with a fringe in a rust jumper against a warm stone wall',
+      line: 'Portraits of the family and the night shift behind a neighbourhood bakery, for its new shop and packaging.',
+      stills: [['photo-1500648767791-00dcc994a43e', 'Portrait of a man in a grey jumper against a pale grey backdrop'], ['photo-1494790108377-be9c29b29330', 'Laughing woman with dark hair in a red top']],
+      credits: [['People', '9'], ['Used on', 'Shopfront, boxes, web'], ['Shot in', 'One day']] },
+    { slug: 'blue-hour', title: 'Blue Hour', kind: 'Art direction', client: 'Linha Studio', year: 2024, img: 'photo-1534528741775-53994a69daeb',
+      alt: 'Portrait of a woman with slicked hair lit in cool blue and violet light',
+      line: 'A lookbook for a knitwear label, lit as if every portrait were taken in the minutes after sunset.',
+      stills: [['photo-1502823403499-6ccfcf4fb453', 'Woman with braided violet hair in profile'], ['photo-1506794778202-cad84cf45f1d', 'Bearded man in a knitted jumper against black']],
+      credits: [['Photography', 'Tomás Reis'], ['Art direction', 'Adele Rivas'], ['Looks', '12']] },
+  ];
+
+  document.getElementById('grid').innerHTML = WORK.map((w) => `
+    <a class="rv" href="#/work/${w.slug}">
+      <div class="ph arch">${pic(w.img, w.alt, '', '(max-width:560px) 100vw, 45vw')}</div>
+      <h3>${w.title}</h3><span class="lab soft">${w.kind} · ${w.year}</span>
+    </a>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="pp-hero">
+      <div class="hero-txt">
+        <div><a class="lab" href="#/work" style="text-decoration:none">← All work</a><h1>${w.title}</h1></div>
+        <dl class="lab"><dt class="soft">Client</dt><dd>${w.client}</dd><dt class="soft">Type</dt><dd>${w.kind}</dd><dt class="soft">Year</dt><dd>${w.year}</dd>
+          ${w.credits.map(([k, v]) => `<dt class="soft">${k}</dt><dd>${v}</dd>`).join('')}</dl>
+      </div>
+      <div class="field"><div class="ph arch">${pic(w.img, w.alt, '', '(max-width:900px) 90vw, 440px')}</div></div>
+    </div>
+    <section><p class="pp-line rv">${w.line}</p></section>
+    <section><div class="pp-two">${w.stills.map((s) => `<div class="ph rv">${pic(s[0], s[1], '', '(max-width:560px) 100vw, 50vw')}</div>`).join('')}</div>
+      <p style="text-align:center;margin-top:clamp(48px,6vw,80px)"><a class="btn fill" href="#/book">Book me</a></p></section>
+    <a class="next" href="#/work/${next.slug}"><span class="lab soft">Next story</span><b>${next.title}</b></a>`;
+</script>
+</body>
+</html>

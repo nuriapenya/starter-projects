@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juno Pell · Illustration</title>
+<meta name="description" content="Juno Pell draws for magazines, book covers and brands. Editorial and commercial illustration from a studio in Bristol.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #141414;
+    --muted: #7d7b77;
+    --line: #e7e5e0;
+    --pop: #ff5a36;
+    --display: 'Fraunces', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --pad: clamp(20px, 4.4vw, 72px);
+    --sec: clamp(100px, 13vw, 190px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; }
+  .lab { font: 500 12px/1.5 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  .ph { overflow: hidden; background: #f3f1ec; }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px var(--pad); }
+  .name { font: 500 20px/1 var(--display); text-decoration: none; }
+  .name span, h1 span { color: var(--pop); }
+  header nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 32px); }
+  header nav a:not(.btn) { font: 500 12px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color 150ms ease; }
+  header nav a:not(.btn):hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border: 1px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font: 500 12px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 160ms var(--ease); }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn.fill { background: var(--ink); color: var(--bg); }
+  .btn.fill:hover { background: var(--pop); border-color: var(--pop); color: var(--ink); }
+  .btn:active { transform: scale(0.97); }
+
+  /* Hero: giant wordmark over one wall of prints */
+  .hero { padding: clamp(16px, 3vw, 40px) var(--pad) 0; }
+  .hero h1 { margin: 0; font: 300 clamp(76px, 19vw, 320px)/0.82 var(--display); letter-spacing: -0.045em; }
+  .hero-row { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 20px; margin: clamp(24px, 3vw, 40px) 0 clamp(24px, 3vw, 40px); }
+  .hero-row p { margin: 0; max-width: 36ch; font: 400 clamp(19px, 1.7vw, 23px)/1.4 var(--sans); }
+  .hero .ph { aspect-ratio: 16 / 8; }
+
+  .clients { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 32px; margin: clamp(48px, 6vw, 80px) var(--pad) 0; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .clients span { font: 400 italic 20px/1.2 var(--display); color: var(--muted); }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: clamp(32px, 4vw, 56px); }
+  .head h2 { margin: 0; font: 300 clamp(44px, 6vw, 96px)/0.95 var(--display); letter-spacing: -0.03em; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filters button { padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: 500 12px/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: border-color 150ms ease; }
+  .filters button:hover { border-color: var(--ink); }
+  .filters button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+
+  /* Work grid */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(40px, 5vw, 72px) clamp(20px, 2.6vw, 40px); }
+  .card { display: block; text-decoration: none; }
+  .card[hidden] { display: none; }
+  .card .ph { aspect-ratio: 4 / 5; }
+  .card img { transition: transform 900ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .card:hover img { transform: scale(1.03); } .card:hover h3 { color: var(--pop); } }
+  .card h3 { margin: 16px 0 2px; font: 400 26px/1.15 var(--display); letter-spacing: -0.01em; transition: color 150ms ease; }
+
+  /* Services */
+  .svc { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .svc li { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: clamp(16px, 4vw, 64px); padding: clamp(24px, 3vw, 36px) 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .svc h3 { margin: 0; font: 400 clamp(28px, 3vw, 42px)/1.05 var(--display); letter-spacing: -0.02em; }
+  .svc p { margin: 0; max-width: 46ch; color: #4b4a47; }
+  .svc b { font: 400 22px/1 var(--display); white-space: nowrap; }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 120px); align-items: center; }
+  .about .ph { aspect-ratio: 4 / 5; }
+  .about h2 { margin: 10px 0 24px; font: 300 clamp(40px, 5vw, 72px)/1 var(--display); letter-spacing: -0.03em; }
+  .about p { max-width: 46ch; margin: 0 0 16px; color: #4b4a47; }
+  .about blockquote { margin: 40px 0 0; padding-top: 28px; border-top: 1px solid var(--line); font: 300 italic clamp(24px, 2.4vw, 34px)/1.3 var(--display); }
+  .about blockquote footer { margin-top: 14px; font: 500 12px/1.5 var(--sans); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+  /* Commission */
+  .com { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(32px, 7vw, 120px); }
+  .com h2 { margin: 0 0 18px; font: 300 clamp(48px, 6.4vw, 104px)/0.92 var(--display); letter-spacing: -0.035em; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .f { display: grid; gap: 4px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 500 12px/1.5 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #cfccc6; border-radius: 0; padding: 8px 0 10px; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23141414' stroke-width='1.3'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 6px; }
+  [data-done] { display: none; grid-column: 1 / -1; }
+  [data-done] p { margin: 0; font: 300 clamp(28px, 3vw, 42px)/1.2 var(--display); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  body > footer { margin-top: var(--sec); padding: 32px var(--pad) 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+  body > footer a { text-decoration: none; }
+  body > footer a:hover { color: var(--pop); }
+
+  /* Project page */
+  .pp { padding: clamp(16px, 3vw, 40px) var(--pad) 0; }
+  .pp h1 { margin: 24px 0 0; font: 300 clamp(60px, 11vw, 190px)/0.86 var(--display); letter-spacing: -0.045em; }
+  .pp-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: clamp(28px, 4vw, 48px) 0; padding-top: 14px; border-top: 1px solid var(--line); }
+  .pp-meta dd { margin: 4px 0 0; }
+  .pp-lead { aspect-ratio: 16 / 9; }
+  .pp-body { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(32px, 7vw, 120px); padding: clamp(56px, 8vw, 120px) 0; }
+  .pp-body .big { margin: 0 0 18px; font: 300 clamp(26px, 2.8vw, 38px)/1.3 var(--display); }
+  .pp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.6vw, 40px); }
+  .pp-pair .ph { aspect-ratio: 4 / 5; }
+  .next { display: block; margin-top: var(--sec); padding-top: 18px; border-top: 1px solid var(--line); text-decoration: none; }
+  .next b { display: block; margin-top: 8px; font: 300 clamp(48px, 8vw, 130px)/0.9 var(--display); letter-spacing: -0.04em; transition: color 150ms ease; }
+  .next:hover b { color: var(--pop); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(16px); transition: opacity 800ms var(--ease), transform 800ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .about, .com, .pp-body { grid-template-columns: 1fr; }
+    .svc li { grid-template-columns: 1fr auto; }
+    .svc p { grid-column: 1 / -1; grid-row: 2; }
+    .pp-meta { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    header nav a.hide-sm { display: none; }
+    .grid, form, .pp-pair { grid-template-columns: 1fr; }
+    .hero .ph { aspect-ratio: 4 / 3; }
+    .clients { justify-content: flex-start; }
+    .btn { padding: 12px 16px; }
+  }
+</style>
+</head>
+<body data-site="Juno Pell" data-title="Juno Pell · Illustration">
+
+<header class="top">
+  <a class="name" href="#/">Juno Pell<span>.</span></a>
+  <nav aria-label="Main">
+    <a href="#/work">Work</a>
+    <a class="hide-sm" href="#/services">Services</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a class="btn" href="#/commission">Commission</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero">
+    <h1>Juno Pell<span>.</span></h1>
+    <div class="hero-row">
+      <p>Illustration for magazines, book covers and brands that like a bit of wit. Drawn by hand in Bristol.</p>
+      <a class="btn fill" href="#/commission">Commission work →</a>
+    </div>
+    <div class="ph"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=2000&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=1080&q=80&auto=format&fit=crop 1080w, https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=2000&q=80&auto=format&fit=crop 2000w" sizes="100vw" alt="A white wall hung with framed prints of birds, leaves and colour studies above small shelves" fetchpriority="high"></div>
+  </div>
+
+  <div class="clients" aria-label="Selected clients">
+    <span>The Weekend Reader</span><span>Hollis Books</span><span>Larkspur Tea</span><span>The Fernway Hotel</span><span>Northline Rail</span>
+  </div>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="head">
+      <h2 id="work-h">Selected work</h2>
+      <div class="filters" role="group" aria-label="Filter work">
+        <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="Editorial" aria-pressed="false">Editorial</button><button type="button" data-f="Commercial" aria-pressed="false">Commercial</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="services" aria-labelledby="svc-h">
+    <div class="head"><h2 id="svc-h">Services</h2><span class="lab muted">Booking from February 2027</span></div>
+    <ul class="svc">
+      <li class="rv"><h3>Editorial</h3><p>Spot drawings, openers and covers for magazines and newspapers. Sketches in two days, finals in five.</p><b>from £450</b></li>
+      <li class="rv"><h3>Book covers</h3><p>Front, spine and back, with hand lettering if you want it. Three rough ideas, two rounds of changes.</p><b>from £1,400</b></li>
+      <li class="rv"><h3>Brand and packaging</h3><p>Patterns, labels and artwork for shops and products, with a licence that fits how far it will travel.</p><b>from £2,800</b></li>
+    </ul>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div class="ph rv"><img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=1200&q=80&auto=format&fit=crop" alt="A drawing tablet showing a hand-drawn letter A, next to a red sketchbook on the desk" loading="lazy"></div>
+      <div>
+        <span class="lab muted">About</span>
+        <h2 id="about-h">Pencil first, always.</h2>
+        <p>I studied printmaking, worked in a picture library for four years, and have drawn for a living since 2018. Everything starts on paper in pencil and ink, then gets coloured on screen.</p>
+        <p>I like briefs with a joke hidden in them and clients who let me find it.</p>
+        <blockquote>Juno read a 3,000-word essay on tax and came back with a drawing that made our whole team laugh. Then she hit the deadline a day early.<footer>Priya Lal · Art director, The Weekend Reader</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="commission" aria-labelledby="com-h">
+    <div class="com">
+      <div>
+        <h2 id="com-h">Commission work</h2>
+        <p class="muted" style="max-width:34ch">Tell me what it's for, where it will run and when you need it. I reply within two working days with a quote.</p>
+      </div>
+      <form data-enquire novalidate>
+        <div class="f"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="c-type">Type of work</label>
+          <select id="c-type" name="type" required><option value="">Choose one</option><option>Editorial</option><option>Book cover</option><option>Brand or packaging</option><option>Something else</option></select></div>
+        <div class="f"><label for="c-when">Deadline</label><input id="c-when" name="deadline" type="date"></div>
+        <div class="f full"><label for="c-msg">The brief</label><textarea id="c-msg" name="message" required placeholder="What it is, who it's for, and where it will be seen."></textarea></div>
+        <div class="form-foot"><button class="btn fill" type="submit">Send brief →</button><span class="lab muted">Reply within 2 working days</span></div>
+        <div data-done tabindex="-1" role="status"><p>Thanks, <span data-name></span><span style="color:var(--pop)">.</span> I'll read the brief properly and come back with a quote.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer>
+  <span class="lab">Juno Pell · Illustration</span>
+  <span class="lab muted"><a href="mailto:studio@example.com">studio@example.com</a> · <a href="#">Instagram</a></span>
+  <span class="lab muted">© 2026 · Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'garden-birds', title: 'Garden Birds', kind: 'Editorial', client: 'The Weekend Reader', year: 2026, img: 'photo-1579965342575-16428a7c8881',
+      alt: 'A watercolour illustration of two small birds among green leaves and red berries',
+      line: 'Twelve birds for a year-long nature column, one a month.',
+      body: 'Each one is drawn from life in a notebook first, then painted in watercolour at actual size. The series ran on the back page and was reprinted as a calendar.',
+      credits: [['Art direction', 'Priya Lal'], ['Format', '12 spot illustrations']],
+      pair: [['photo-1579762715118-a6f1d4b934f1', 'A printed illustration of a songbird on a flowering branch'], ['photo-1513542789411-b6a5d4f31634', 'A row of coloured pencils standing on end']] },
+    { slug: 'the-quiet-house', title: 'The Quiet House', kind: 'Editorial', client: 'Hollis Books', year: 2025, img: 'photo-1582201942988-13e60e4556ee',
+      alt: 'A fine ink drawing of a woman in a full ruffled dress asleep against a doorway',
+      line: 'A cover and twelve chapter drawings for a Victorian ghost novel.',
+      body: 'Drawn with a dip pen in the style of old engravings, so the book feels found rather than made. The cover uses one drawing and a lot of empty paper.',
+      credits: [['Publisher', 'Hollis Books'], ['Format', 'Cover and 12 chapter heads']],
+      pair: [['photo-1569091791842-7cfb64e04797', 'Loose black ink brush marks on white paper'], ['photo-1611532736597-de2d4265fba3', 'A drawing tablet and a red sketchbook on a desk']] },
+    { slug: 'larkspur-tea', title: 'Larkspur Tea', kind: 'Commercial', client: 'Larkspur Tea', year: 2025, img: 'photo-1550537687-c91072c4792d',
+      alt: 'A repeating pattern of soft scalloped shapes in lilac and peach',
+      line: 'A scalloped pattern that runs across six tins and their boxes.',
+      body: 'One repeat, recoloured for each blend. The scallops are hand-cut paper, scanned and tidied, so the edges still wobble a little.',
+      credits: [['Client', 'Larkspur Tea'], ['Format', 'Pattern and six colourways']],
+      pair: [['photo-1561070791-2526d30994b5', 'Colour swatches and printed colour studies laid out on a desk'], ['photo-1513542789411-b6a5d4f31634', 'Coloured pencils lined up on a white table']] },
+    { slug: 'fernway-rooms', title: 'Rooms at the Fernway', kind: 'Commercial', client: 'The Fernway Hotel', year: 2024, img: 'photo-1586023492125-27b2c045efd7',
+      alt: 'A framed black and white print on a pale wall above a yellow armchair',
+      line: 'Forty framed prints for forty hotel rooms, no two the same.',
+      body: 'Each room got a drawing of something within a mile of the hotel: a bench, a bridge, a dog who lives at the pub. Guests can buy the print on checkout.',
+      credits: [['Client', 'The Fernway Hotel'], ['Format', '40 giclée prints']],
+      pair: [['photo-1594026112284-02bb6f3352fe', 'A framed print on a warm wall above floating shelves'], ['photo-1544457070-4cd773b4d71e', 'Framed pencil sketches hung above a small dining table']] },
+    { slug: 'platform-four', title: 'Platform Four', kind: 'Commercial', client: 'Northline Rail', year: 2024, img: 'photo-1574634534894-89d7576c8259',
+      alt: 'A person walking past a large colourful geometric mural on a station wall',
+      line: 'A 20-metre wall for a station that people mostly run through.',
+      body: 'Blown up from an A4 drawing, then painted by a team of three over four nights while the trains were off.',
+      credits: [['Client', 'Northline Rail'], ['Format', 'Wall, 20 × 3 m']],
+      pair: [['photo-1525909002-1b05e0c869d8', 'Paint rollers laying down stripes of green, red and orange'], ['photo-1561070791-2526d30994b5', 'Printed colour studies on the studio desk']] },
+    { slug: 'weather-column', title: 'Weather Report', kind: 'Editorial', client: 'The Weekend Reader', year: 2024, img: 'photo-1569091791842-7cfb64e04797',
+      alt: 'A loose black ink brush drawing on white paper, all wind and scribble',
+      line: 'A small ink drawing every Saturday for a column about the weather.',
+      body: 'Fifty-two drawings in a year, each made in under an hour with a brush and a pot of ink. The rule was one bottle of ink for the whole year.',
+      credits: [['Art direction', 'Priya Lal'], ['Format', '52 weekly spots']],
+      pair: [['photo-1582201942988-13e60e4556ee', 'A fine ink drawing of a sleeping woman in a ruffled dress'], ['photo-1513542789411-b6a5d4f31634', 'Coloured pencils standing in a row']] },
+  ];
+
+  const grid = document.getElementById('grid');
+  grid.innerHTML = WORK.map((w) => `
+    <a class="card rv" href="#/work/${w.slug}" data-kind="${w.kind}">
+      <div class="ph">${pic(w.img, w.alt, '', '(max-width:600px) 100vw, (max-width:900px) 50vw, 33vw')}</div>
+      <h3>${w.title}</h3><span class="lab muted">${w.kind} · ${w.client}</span>
+    </a>`).join('');
+
+  document.querySelectorAll('.filters button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    grid.querySelectorAll('.card').forEach((c) => { c.hidden = b.dataset.f !== 'all' && c.dataset.kind !== b.dataset.f; c.classList.add('in'); });
+  }));
+
+  window.renderWork = (w, next) => `
+    <div class="pp">
+      <a class="lab muted" href="#/work" style="text-decoration:none">← All work</a>
+      <h1>${w.title}<span>.</span></h1>
+      <dl class="pp-meta"><div><dt class="lab muted">Client</dt><dd>${w.client}</dd></div><div><dt class="lab muted">Year</dt><dd>${w.year}</dd></div>${w.credits.map(([k, v]) => `<div><dt class="lab muted">${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <div class="pp-lead ph">${pic(w.img, w.alt)}</div>
+      <div class="pp-body"><span class="lab muted">${w.kind} · ${w.year}</span>
+        <div><p class="big">${w.line}</p><p style="color:#4b4a47;max-width:52ch">${w.body}</p>
+          <p style="margin-top:30px"><a class="btn fill" href="#/commission">Commission work like this →</a></p></div></div>
+      <div class="pp-pair">${w.pair.map((p) => `<div class="ph rv">${pic(p[0], p[1], '', '(max-width:600px) 100vw, 50vw')}</div>`).join('')}</div>
+      <a class="next" href="#/work/${next.slug}"><span class="lab muted">Next project</span><b>${next.title} →</b></a>
+    </div>`;
+</script>
+</body>
+</html>

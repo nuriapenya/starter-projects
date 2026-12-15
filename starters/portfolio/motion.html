@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theo Marsh · Films for brands, bands and weddings</title>
+<meta name="description" content="Theo Marsh is a Bristol-based videographer and filmmaker. Brand films, music videos, wedding films and short documentaries, shot and cut in-house.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0c;
+    --text: #ecebe5;
+    --muted: #8b8a84;
+    --line: #2a2a27;
+    --font: 'Archivo', system-ui, sans-serif;
+    --pad: clamp(20px, 5vw, 72px);
+    --sec: clamp(96px, 13vw, 180px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1px solid var(--text); outline-offset: 4px; }
+  .lab { font: 500 11px/1.5 var(--font); letter-spacing: 0.2em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+
+  header.top { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px var(--pad); background: rgba(13,13,12,0.9); backdrop-filter: blur(10px); }
+  .mark { font: 600 13px/1 var(--font); font-stretch: 125%; letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+  header nav { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 36px); }
+  header nav a:not(.btn) { font: 500 11px/1 var(--font); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color 160ms ease; }
+  header nav a:not(.btn):hover { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; background: transparent; color: var(--text); border: 1px solid #55544f; font: 500 11px/1 var(--font); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; }
+  .btn:hover { border-color: var(--text); }
+  .btn.fill { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn.fill:hover { background: transparent; color: var(--text); }
+
+  /* Hero: one full-bleed still with a tiny caption */
+  .hero { position: relative; height: min(86svh, 940px); min-height: 460px; overflow: hidden; }
+  .hero .cap { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(18px, 3vw, 32px); display: flex; justify-content: space-between; gap: 16px; text-shadow: 0 1px 12px rgba(0,0,0,0.5); }
+  .play { text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+  .play i { display: inline-grid; place-items: center; width: 26px; height: 26px; border: 1px solid currentColor; border-radius: 50%; font-style: normal; font-size: 8px; padding-left: 2px; }
+  .play:hover i { background: var(--text); color: var(--bg); }
+  .intro { padding: var(--sec) var(--pad) 0; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
+  .intro h1 { margin: 0; max-width: 18ch; font: 300 clamp(36px, 5.4vw, 84px)/1.04 var(--font); font-stretch: 112%; letter-spacing: -0.02em; }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .sh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .sh h2 { margin: 0; font: 500 11px/1.5 var(--font); letter-spacing: 0.2em; text-transform: uppercase; }
+
+  /* Project list */
+  .proj { display: grid; grid-template-columns: minmax(180px, 32%) 1fr auto; gap: clamp(18px, 3vw, 48px); align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .proj .ph { aspect-ratio: 16 / 9; overflow: hidden; background: #1a1a18; }
+  .proj img { transition: transform 1200ms var(--ease), opacity 400ms ease; opacity: 0.88; }
+  .proj h3 { margin: 0 0 6px; font: 400 clamp(26px, 3.2vw, 46px)/1.05 var(--font); font-stretch: 112%; letter-spacing: -0.015em; }
+  .proj .rt { font: 400 clamp(20px, 2vw, 28px)/1 var(--font); font-variant-numeric: tabular-nums; color: var(--muted); transition: color 160ms ease; }
+  @media (hover: hover) and (pointer: fine) { .proj:hover img { transform: scale(1.03); opacity: 1; } .proj:hover .rt { color: var(--text); } }
+
+  .alone { padding: var(--sec) var(--pad) 0; }
+  .alone .ph { aspect-ratio: 21 / 9; overflow: hidden; }
+  .alone p { margin: 14px 0 0; }
+
+  /* Packages */
+  .pk { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .pk > div { padding: 28px 24px 8px 0; display: flex; flex-direction: column; gap: 10px; }
+  .pk > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .pk h3 { margin: 0; font: 400 24px/1.15 var(--font); font-stretch: 112%; }
+  .pk .from { margin: 0; font: 300 clamp(30px, 3vw, 42px)/1 var(--font); }
+  .pk .from small { display: block; margin-bottom: 6px; color: var(--muted); font: 500 11px/1 var(--font); letter-spacing: 0.2em; text-transform: uppercase; }
+  .pk ul { margin: 6px 0 14px; padding: 0; list-style: none; color: #bdbcb5; font-size: 15px; }
+  .pk li { padding: 7px 0; border-top: 1px solid var(--line); }
+  .pk a { margin-top: auto; text-decoration: none; }
+  .pk a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  blockquote.q { margin: 0 auto; max-width: 30ch; text-align: center; font: 300 clamp(28px, 3.4vw, 48px)/1.2 var(--font); font-stretch: 112%; letter-spacing: -0.015em; }
+  .q-by { display: block; margin-top: 24px; text-align: center; }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: center; }
+  .about .ph { aspect-ratio: 4 / 5; overflow: hidden; }
+  .about p { max-width: 46ch; margin: 0 0 16px; color: #c9c8c1; }
+  .about p.big { color: var(--text); font: 300 clamp(24px, 2.4vw, 32px)/1.3 var(--font); }
+
+  /* Booking */
+  .book { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(28px, 6vw, 96px); padding-top: 40px; }
+  .book h3 { margin: 0 0 16px; font: 300 clamp(32px, 4vw, 56px)/1.05 var(--font); font-stretch: 112%; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 500 11px/1.5 var(--font); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--font); color: var(--text); background: transparent; border: 0; border-bottom: 1px solid #3c3b37; border-radius: 0; padding: 8px 0 10px; color-scheme: dark; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ecebe5' stroke-width='1.2'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  select option { background: var(--bg); }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--text); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  [data-done] { display: none; grid-column: 1 / -1; }
+  [data-done] p { margin: 0; font: 300 clamp(24px, 2.6vw, 34px)/1.25 var(--font); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer { margin-top: var(--sec); padding: 32px var(--pad) 44px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+  footer a { text-decoration: none; }
+  footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Project page */
+  .wp { padding: clamp(32px, 5vw, 72px) var(--pad) 0; }
+  .wp h1 { margin: 26px 0 0; font: 300 clamp(48px, 9vw, 150px)/0.95 var(--font); font-stretch: 112%; letter-spacing: -0.03em; }
+  .wp-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: clamp(28px, 4vw, 48px) 0; padding-top: 16px; border-top: 1px solid var(--line); }
+  .wp-meta dd { margin: 4px 0 0; }
+  .lead { aspect-ratio: 16 / 9; overflow: hidden; }
+  .wp-body { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(28px, 6vw, 96px); padding: clamp(64px, 9vw, 128px) 0; }
+  .wp-body p.big { margin: 0 0 18px; font: 300 clamp(24px, 2.4vw, 32px)/1.3 var(--font); }
+  .wp-body dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; align-content: start; }
+  .wp-body dd { margin: 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pair .ph { aspect-ratio: 4 / 3; overflow: hidden; }
+  .next { display: block; margin-top: var(--sec); padding-top: 18px; border-top: 1px solid var(--line); text-decoration: none; }
+  .next b { display: block; margin-top: 10px; font: 300 clamp(40px, 7vw, 110px)/1 var(--font); font-stretch: 112%; letter-spacing: -0.03em; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(16px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 900px) {
+    .pk { grid-template-columns: 1fr 1fr; }
+    .pk > div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .about, .book, .wp-body, .intro { grid-template-columns: 1fr; }
+    .wp-meta { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .pk, form, .pair { grid-template-columns: 1fr; }
+    .pk > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .proj { grid-template-columns: 1fr auto; }
+    .proj .ph { grid-column: 1 / -1; }
+    header nav a.hide-sm, .hero .cap span { display: none; }
+    .btn { padding: 12px 14px; letter-spacing: 0.14em; }
+  }
+</style>
+</head>
+<body data-site="Theo Marsh" data-title="Theo Marsh · Films for brands, bands and weddings">
+
+<header class="top">
+  <a class="mark" href="#/">Theo Marsh</a>
+  <nav aria-label="Main">
+    <a href="#/films">Films</a>
+    <a class="hide-sm" href="#/packages">Packages</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a class="btn" href="#/book">Book a film</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=2200&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1080&q=80&auto=format&fit=crop 1080w, https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1600&q=80&auto=format&fit=crop 1600w, https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=2400&q=80&auto=format&fit=crop 2400w" sizes="100vw" alt="Still from High Ground: a lone walker on a rock above a wide green valley at golden hour" fetchpriority="high">
+    <div class="cap lab">
+      <a class="play" href="#/work/high-ground"><i aria-hidden="true">▶</i>Watch High Ground · 2:40</a>
+      <span>Still from High Ground · Brecon Beacons, 2026</span>
+    </div>
+  </div>
+
+  <div class="intro">
+    <h1 class="rv">Bristol-based films for brands, bands and people getting married.</h1>
+    <a class="btn fill rv" href="#/book">Book a film →</a>
+  </div>
+
+  <section id="films" aria-labelledby="films-h">
+    <div class="sh"><h2 id="films-h">Selected films</h2><span class="lab muted">Runtime</span></div>
+    <div id="proj-list"></div>
+  </section>
+
+  <div class="alone">
+    <div class="ph rv"><img src="https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?w=2000&q=80&auto=format&fit=crop" alt="Camera operator filming a dancer against a blue lit backdrop with light tubes" loading="lazy"></div>
+    <p class="lab muted">On set for After Hours, Bristol</p>
+  </div>
+
+  <section id="packages" aria-labelledby="pk-h">
+    <div class="sh"><h2 id="pk-h">Packages</h2><span class="lab muted">All prices exclude VAT</span></div>
+    <div class="pk">
+      <div class="rv"><h3>Brand film</h3><p class="from"><small>From</small>£6,500</p>
+        <ul><li>One to two shoot days</li><li>A 2 minute hero film</li><li>Three cut-downs for social</li></ul><a class="lab" href="#/book">Book this →</a></div>
+      <div class="rv"><h3>Wedding film</h3><p class="from"><small>From</small>£3,200</p>
+        <ul><li>Ceremony to first dance</li><li>A 6 minute film, full speeches</li><li>Delivered in eight weeks</li></ul><a class="lab" href="#/book">Book this →</a></div>
+      <div class="rv"><h3>Music video</h3><p class="from"><small>From</small>£4,000</p>
+        <ul><li>Treatment in a page</li><li>One shoot day, small crew</li><li>Vertical cut included</li></ul><a class="lab" href="#/book">Book this →</a></div>
+      <div class="rv"><h3>Short documentary</h3><p class="from"><small>From</small>£9,000</p>
+        <ul><li>Research and interviews</li><li>8 to 15 minutes</li><li>Festival-ready master</li></ul><a class="lab" href="#/book">Book this →</a></div>
+    </div>
+  </section>
+
+  <section aria-label="What clients say">
+    <blockquote class="q rv">Theo turned two days in the hills into the best two minutes we have ever put our name to.</blockquote>
+    <span class="q-by lab muted">Fern Abbott · Kettle &amp; Pine Outfitters</span>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div class="ph rv"><img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1400&q=80&auto=format&fit=crop" alt="Theo Marsh with a camera on a rocky summit above the clouds" loading="lazy"></div>
+      <div>
+        <h2 id="about-h" class="lab muted" style="margin:0 0 20px">About</h2>
+        <p class="big">I shoot, light and edit every film myself, with a sound recordist and one assistant when the job needs them.</p>
+        <p>Ten years in, I still prefer real places, natural light and people who aren't actors. Most of my clients come back, and most of my couples found me through someone else's wedding.</p>
+        <p>Based in Bristol. Travelling across the UK and Europe.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" aria-labelledby="book-h">
+    <div class="sh"><h2 id="book-h">Book a film</h2><span class="lab muted">Reply within two working days</span></div>
+    <div class="book">
+      <div><h3>Tell me about the film.</h3><p class="muted" style="margin:0">A date, a place and a budget range is plenty to start. I'll come back with ideas and a quote.</p></div>
+      <form data-enquire novalidate aria-label="Booking enquiry">
+        <div class="f"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="b-kind">Kind of film</label>
+          <select id="b-kind" name="kind" required><option value="">Choose one</option><option>Brand film</option><option>Wedding film</option><option>Music video</option><option>Short documentary</option></select></div>
+        <div class="f"><label for="b-date">Shoot date</label><input id="b-date" name="date" type="date"></div>
+        <div class="f full"><label for="b-msg">The idea, the place and the budget</label><textarea id="b-msg" name="message" required></textarea></div>
+        <div class="form-foot"><button class="btn fill" type="submit">Book a film →</button></div>
+        <div data-done tabindex="-1" role="status"><p>Thanks, <span data-name></span>. I'll reply with ideas and a quote within two working days.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer>
+  <span class="lab">© 2026 Theo Marsh Films</span>
+  <span class="lab"><a href="mailto:hello@example.com">hello@example.com</a> · <a href="#">Vimeo</a> · <a href="#">Instagram</a></span>
+  <span class="lab muted">Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'high-ground', title: 'High Ground', kind: 'Brand film', client: 'Kettle & Pine Outfitters', runtime: '2:40', year: 2026, img: 'photo-1469474968028-56623f02e42e', alt: 'A lone walker on a rock above a green valley',
+      line: 'A brand film about walking somewhere slowly, for a maker of wool outdoor clothing.',
+      body: 'Two days in the Brecon Beacons with three walkers and no script. We waited for the light at both ends of the day and let the wind do the sound design.',
+      pair: [['photo-1484402628941-0bb40fc029e7', 'Fog lifting off a pine forest at dawn'], ['photo-1491824989090-cc2d0b57eb0d', 'Mist lying between soft green hills']],
+      credits: [['Director, camera, edit', 'Theo Marsh'], ['Sound', 'Priya Lund'], ['Colour', 'Owen Fry']] },
+    { slug: 'after-hours', title: 'After Hours', kind: 'Music video', client: 'Juno Vale', runtime: '3:52', year: 2025, img: 'photo-1519608487953-e999c86e7455', alt: 'An empty city street at night lit in purple and teal neon',
+      line: 'One night, one empty high street, and a singer walking home past every shop that is closed.',
+      body: 'Shot between midnight and 4am with the council’s blessing and a borrowed generator. The dance sequence was filmed the next day in a studio lit by four tubes.',
+      pair: [['photo-1601506521937-0121a7fc2a6b', 'Filming a dancer against a blue backdrop'], ['photo-1516450360452-9312f5e86fc7', 'Crowd with raised hands under stage lights']],
+      credits: [['Director, camera', 'Theo Marsh'], ['Artist', 'Juno Vale'], ['Choreography', 'Sade Kirwan']] },
+    { slug: 'ana-and-tomas', title: 'Ana and Tomás', kind: 'Wedding film', client: 'Private', runtime: '6:15', year: 2025, img: 'photo-1511285560929-80b456fea0bc', alt: 'A bride and groom by a pool decorated with red and white balloons',
+      line: 'A summer wedding in a garden in Somerset, two languages and one very long first dance.',
+      body: 'I filmed the whole day with one camera and one lens, so it feels like you were standing next to them. The speeches are kept in full on a separate film.',
+      pair: [['photo-1519741497674-611481863552', 'A bride holding a bouquet in warm backlight'], ['photo-1465495976277-4387d4b0b4c6', 'Two hands with wedding rings over a bouquet']],
+      credits: [['Film', 'Theo Marsh'], ['Second camera', 'Lea Mortimer']] },
+    { slug: 'the-ferry', title: 'The Ferry', kind: 'Short documentary', client: 'Saltwater Arts Fund', runtime: '12:30', year: 2024, img: 'photo-1470770841072-f978cf4d019e', alt: 'A wooden boathouse on a still lake below mountains',
+      line: 'The last ferryman on a mountain lake, in his final season before the bridge opens.',
+      body: 'Four trips over one year, one for each season. Most of the film is shot from the boat, at the speed he rows.',
+      pair: [['photo-1486707471592-8e7eb7e36f78', 'Pine-covered hills disappearing into fog'], ['photo-1598690594129-f79eee68761f', 'A house above a lake valley under a pale sky']],
+      credits: [['Director, camera, edit', 'Theo Marsh'], ['Producer', 'Hanna Brook'], ['Music', 'Marit Lowe']] },
+    { slug: 'the-long-way', title: 'The Long Way', kind: 'Brand film', client: 'Atlas Road Trips', runtime: '1:30', year: 2024, img: 'photo-1500530855697-b586d89ba3ee', alt: 'A desert road between red rock walls',
+      line: 'A travel campaign cut from three weeks of driving, with no drone shots allowed.',
+      body: 'We drove four thousand miles with two cameras in the back seat and filmed only what we passed. The 90 second film became six shorter ones for social.',
+      pair: [['photo-1507525428034-b723cf961d3e', 'A calm beach at sunrise'], ['photo-1519681393784-d120267933ba', 'Snowy mountains under a starry sky']],
+      credits: [['Director, camera', 'Theo Marsh'], ['Agency', 'Northfold'], ['Edit', 'Theo Marsh']] },
+  ];
+
+  document.getElementById('proj-list').innerHTML = WORK.map((w) => `
+    <a class="proj rv" href="#/work/${w.slug}">
+      <div class="ph">${pic(w.img, w.alt, '', '(max-width:560px) 100vw, 32vw')}</div>
+      <div><h3>${w.title}</h3><span class="lab muted">${w.kind} · ${w.client} · ${w.year}</span></div>
+      <span class="rt">${w.runtime}</span>
+    </a>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="wp">
+      <a class="lab muted" href="#/films" style="text-decoration:none">← All films</a>
+      <h1>${w.title}</h1>
+      <dl class="wp-meta lab"><div><dt class="muted">Film</dt><dd>${w.kind}</dd></div><div><dt class="muted">Client</dt><dd>${w.client}</dd></div>
+        <div><dt class="muted">Runtime</dt><dd>${w.runtime}</dd></div><div><dt class="muted">Year</dt><dd>${w.year}</dd></div></dl>
+      <div class="lead">${pic(w.img, `Still from ${w.title}: ${w.alt.toLowerCase()}`)}</div>
+      <div class="wp-body">
+        <dl class="lab">${w.credits.map(([k, v]) => `<dt class="muted">${k}</dt><dd>${v}</dd>`).join('')}</dl>
+        <div><p class="big">${w.line}</p><p class="muted">${w.body}</p><p style="margin-top:28px"><a class="btn fill" href="#/book">Book a film like this →</a></p></div>
+      </div>
+      <div class="pair">${w.pair.map(([id, alt]) => `<div class="ph rv">${pic(id, `${w.title}: ${alt.toLowerCase()}`, '', '(max-width:560px) 100vw, 50vw')}</div>`).join('')}</div>
+      <a class="next" href="#/work/${next.slug}"><span class="lab muted">Next film · ${next.runtime}</span><b>${next.title} →</b></a>
+    </div>`;
+</script>
+</body>
+</html>

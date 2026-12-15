@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maren Holt · Food photographer and stylist</title>
+<meta name="description" content="Maren Holt photographs and styles food for restaurants, cookbooks and magazines. Based in Copenhagen, booking across Europe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e6;
+    --ink: #2b2723;
+    --muted: #7d746a;
+    --line: #ddd4c5;
+    --accent: #9a4f32;
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+    --pad: clamp(20px, 5vw, 72px);
+    --sec: clamp(88px, 12vw, 176px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
+  .lab { font: 500 11px/1.5 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  .ph { overflow: hidden; background: var(--line); }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 26px var(--pad); }
+  .name { font: 500 12px/1 var(--sans); letter-spacing: 0.28em; text-transform: uppercase; text-decoration: none; }
+  header nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 34px); }
+  header nav a { font: 500 11px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; }
+  header nav a:not(.btn):hover { color: var(--accent); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 0; font: 500 11px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease); }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn:active { transform: scale(0.98); }
+  .btn.fill { background: var(--ink); color: var(--bg); }
+  .btn.fill:hover { background: var(--accent); border-color: var(--accent); }
+
+  .intro { padding: clamp(56px, 9vw, 140px) var(--pad) clamp(56px, 8vw, 120px); text-align: center; }
+  .intro h1 { margin: 18px auto 0; max-width: 20ch; font: 400 clamp(34px, 4.6vw, 64px)/1.12 var(--serif); letter-spacing: -0.01em; }
+  .intro h1 em { font-style: italic; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 36px) clamp(16px, 2.4vw, 36px); padding: 0 var(--pad); }
+  .tile { display: block; text-decoration: none; }
+  .tile .ph { aspect-ratio: 4 / 5; }
+  .tile img { transition: transform 1200ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .tile:hover img { transform: scale(1.025); } }
+  .tile p { display: flex; justify-content: space-between; gap: 12px; margin: 14px 0 0; }
+  .tile b { font: 400 19px/1.3 var(--serif); }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .head { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(20px, 4vw, 64px); }
+  .head h2 { margin: 0; font: 400 clamp(30px, 3.4vw, 46px)/1.1 var(--serif); }
+
+  .clients { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(20px, 4vw, 56px); }
+  .clients ul { list-style: none; margin: 0; padding: 0; }
+  .clients li { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); font: 400 19px/1.35 var(--serif); }
+  .clients li span { font: 400 14px/1.6 var(--sans); color: var(--muted); }
+
+  .rates { list-style: none; margin: 0; padding: 0; }
+  .rates li { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 24px; align-items: baseline; padding: 26px 0; border-top: 1px solid var(--line); }
+  .rates li:last-child { border-bottom: 1px solid var(--line); }
+  .rates h3 { margin: 0; font: 400 24px/1.2 var(--serif); }
+  .rates p { margin: 0; color: var(--muted); font-size: 15px; max-width: 44ch; }
+  .rates .pr { font: 400 22px/1.2 var(--serif); white-space: nowrap; }
+  .rates .pr small { display: block; font: 500 10px/1.6 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); text-align: right; }
+
+  .about { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 6vw, 110px); align-items: center; }
+  .about .ph { aspect-ratio: 4 / 5; max-width: 460px; }
+  .about p { margin: 0 0 16px; max-width: 46ch; }
+  .about blockquote { margin: 36px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font: italic 400 clamp(22px, 2.2vw, 28px)/1.35 var(--serif); }
+  .about figcaption { margin-top: 12px; }
+
+  .book { text-align: center; }
+  .book h2 { margin: 14px 0 12px; font: 400 clamp(40px, 6vw, 84px)/1.02 var(--serif); }
+  .book > p { margin: 0 auto 48px; max-width: 46ch; color: var(--muted); }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 28px; max-width: 760px; margin: 0 auto; text-align: left; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 500 11px/1.5 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #bfb4a3; border-radius: 0; padding: 8px 0 10px; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232b2723' stroke-width='1.2'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-top: 8px; }
+  [data-done] { display: none; grid-column: 1 / -1; text-align: center; }
+  [data-done] p { margin: 0; font: italic 400 clamp(24px, 2.6vw, 34px)/1.3 var(--serif); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer { margin-top: var(--sec); padding: 32px var(--pad) 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  /* Project page */
+  .wp { padding: clamp(32px, 5vw, 72px) var(--pad) 0; }
+  .wp-head { text-align: center; padding: clamp(28px, 5vw, 64px) 0 clamp(40px, 6vw, 80px); }
+  .wp-head h1 { margin: 16px 0 10px; font: 400 clamp(44px, 7vw, 104px)/1 var(--serif); letter-spacing: -0.015em; }
+  .wp-lead { aspect-ratio: 3 / 2; max-width: 1200px; margin: 0 auto; }
+  .wp-body { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(24px, 6vw, 96px); max-width: 1200px; margin: 0 auto; padding: clamp(56px, 8vw, 120px) 0; }
+  .wp-body dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 22px; margin: 0; align-content: start; }
+  .wp-body dd { margin: 0; }
+  .wp-body .big { margin: 0 0 18px; font: 400 clamp(24px, 2.4vw, 32px)/1.35 var(--serif); }
+  .wp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 36px); max-width: 1200px; margin: 0 auto; }
+  .wp-pair .ph { aspect-ratio: 4 / 5; }
+  .next { display: block; max-width: 1200px; margin: clamp(80px, 10vw, 160px) auto 0; padding-top: 22px; border-top: 1px solid var(--line); text-align: center; text-decoration: none; }
+  .next b { display: block; margin-top: 10px; font: 400 clamp(36px, 5.6vw, 80px)/1.05 var(--serif); transition: color 200ms ease; }
+  .next:hover b { color: var(--accent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(16px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .head, .about, .wp-body { grid-template-columns: 1fr; }
+    .rates li { grid-template-columns: 1fr auto; }
+    .rates p { grid-column: 1 / -1; grid-row: 2; }
+  }
+  @media (max-width: 560px) {
+    .grid, .clients, form, .wp-pair { grid-template-columns: 1fr; }
+    header nav a.hide-sm { display: none; }
+    .btn { padding: 12px 14px; letter-spacing: 0.14em; }
+  }
+</style>
+</head>
+<body data-site="Maren Holt" data-title="Maren Holt · Food photographer and stylist">
+
+<header class="top">
+  <a class="name" href="#/">Maren Holt</a>
+  <nav aria-label="Main">
+    <a href="#/work">Work</a>
+    <a class="hide-sm" href="#/rates">Rates</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a class="btn" href="#/book">Book a shoot</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="intro">
+    <span class="lab muted">Food photographer and stylist · Copenhagen</span>
+    <h1>Food photographed the way it tastes, for <em>restaurants and cookbooks</em>.</h1>
+  </div>
+
+  <div class="grid" id="work" aria-label="Selected work"></div>
+
+  <section id="clients" aria-labelledby="clients-h">
+    <div class="head">
+      <h2 id="clients-h">Cooked for</h2>
+      <div class="clients">
+        <ul><li>Harbour Table <span>Restaurant</span></li><li>Fennick &amp; Rye <span>Bakery</span></li><li>Ostre Kro <span>Restaurant</span></li><li>Little Lark <span>Café</span></li></ul>
+        <ul><li>Slow Bread <span>Cookbook, 2026</span></li><li>Garden Kitchen <span>Cookbook, 2025</span></li><li>Supper Quarterly <span>Magazine</span></li><li>Northmeal <span>Cookbook, 2024</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="rates" aria-labelledby="rates-h">
+    <div class="head">
+      <h2 id="rates-h">Day rates</h2>
+      <ul class="rates">
+        <li class="rv"><h3>Photography</h3><p>Up to 12 finished dishes. Lighting, retouching and a web set included.</p><span class="pr"><small>From</small>€1,600 a day</span></li>
+        <li class="rv"><h3>Photography and styling</h3><p>I shop, prop and plate as well as shoot. Props from my own studio library.</p><span class="pr"><small>From</small>€2,300 a day</span></li>
+        <li class="rv"><h3>Cookbooks</h3><p>Every recipe plus chapter openers, shot in blocks of five to ten days.</p><span class="pr"><small>From</small>€14,000</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div class="ph rv"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=1000&q=80&auto=format&fit=crop" alt="Portrait of Maren Holt smiling against a pale wall" loading="lazy"></div>
+      <div>
+        <span class="lab muted" id="about-h">About</span>
+        <p style="margin-top:18px;font:400 clamp(22px,2.2vw,28px)/1.4 var(--serif)">I trained as a pastry cook before I picked up a camera, so I know when a sauce has ten seconds left.</p>
+        <p>I work from a daylight studio in Nørrebro with a kitchen, a prop room and a very long table. Most shoots are small: me, a chef and one assistant.</p>
+        <figure style="margin:0"><blockquote>She plated our tasting menu better than we do, then made it look like we did it.</blockquote><figcaption class="lab muted">Jonas Brink · Head chef, Harbour Table</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="book" aria-labelledby="book-h">
+    <span class="lab muted">Booking spring 2027</span>
+    <h2 id="book-h">Book a shoot</h2>
+    <p>Tell me the menu or the book, and roughly when. I reply within two working days with dates and a quote.</p>
+    <form data-enquire novalidate>
+      <div class="f"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="b-kind">Type of shoot</label>
+        <select id="b-kind" name="kind" required><option value="">Choose one</option><option>Restaurant menu</option><option>Cookbook</option><option>Magazine or editorial</option><option>Brand or packaging</option></select></div>
+      <div class="f"><label for="b-when">Roughly when</label><input id="b-when" name="when" type="month"></div>
+      <div class="f full"><label for="b-msg">What are we cooking?</label><textarea id="b-msg" name="message" required></textarea></div>
+      <div class="form-foot"><button class="btn fill" type="submit">Book a shoot</button></div>
+      <div data-done tabindex="-1" role="status"><p>Thank you, <span data-name></span>. I'll write back with dates this week.</p></div>
+    </form>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer>
+  <span class="lab">Maren Holt</span>
+  <span class="lab muted"><a href="mailto:studio@example.com">studio@example.com</a> · <a href="#">Instagram</a></span>
+  <span class="lab muted">© 2026 · Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'harbour-table', title: 'Harbour Table', client: 'Harbour Table', kind: 'Restaurant menu', year: 2026, img: 'photo-1414235077428-338989a2e8c0', alt: 'A plated dish on a set restaurant table with wine glasses',
+      line: 'A new tasting menu, shot during service so nothing had to be cooked twice.',
+      body: 'Eleven courses over two evenings. We set up by the pass with one light and shot each plate within a minute of it leaving the kitchen.',
+      pair: [['photo-1504674900247-0877df9cc836', 'Three plates of food on a grey wooden table, seen from above'], ['photo-1551218808-94e220e084d2', 'Hands chopping herbs on a white board']],
+      credits: [['Chef', 'Jonas Brink'], ['Styling', 'Maren Holt'], ['Assistant', 'Ida Krogh']] },
+    { slug: 'slow-bread', title: 'Slow Bread', client: 'Tallow Books', kind: 'Cookbook', year: 2026, img: 'photo-1509440159596-0249088772ff', alt: 'Three loaves of dark seeded bread with ears of wheat',
+      line: 'A baking book with sixty loaves and no stand mixer in sight.',
+      body: 'Shot over eight days in the author\'s own kitchen, by the window, at the hour the bread came out of the oven.',
+      pair: [['photo-1466637574441-749b8f19452f', 'A wooden board with eggs, mushrooms, tomatoes and spring onions'], ['photo-1490645935967-10de6ba17061', 'A rustic table with bowls of vegetables and blossom']],
+      credits: [['Author', 'Agnes Fennick'], ['Publisher', 'Tallow Books'], ['Design', 'Studio Hvid']] },
+    { slug: 'morning-plates', title: 'Morning Plates', client: 'Little Lark', kind: 'Café campaign', year: 2025, img: 'photo-1482049016688-2d3e1b311543', alt: 'Toast with avocado, spinach and halved boiled eggs on a dark plate',
+      line: 'Breakfast for a small chain of cafés, made to look like it was yours.',
+      body: 'Dark plates, low light and real crumbs. The set runs on menus, in windows and on a few buses.',
+      pair: [['photo-1484723091739-30a097e8f929', 'French toast stacked with banana and blueberries'], ['photo-1543353071-873f17a7a088', 'Bowls of salad and lemons on a pale blue table']],
+      credits: [['Client', 'Little Lark'], ['Art direction', 'Pell Agency'], ['Styling', 'Maren Holt']] },
+    { slug: 'garden-kitchen', title: 'Garden Kitchen', client: 'Brookline Press', kind: 'Cookbook', year: 2025, img: 'photo-1540189549336-e6e99c3679fe', alt: 'A salad of leaves, onion and feta on a black plate',
+      line: 'Vegetables from one allotment, cooked through one year.',
+      body: 'We shot each chapter in its season, so the book took twelve months and the tomatoes are real.',
+      pair: [['photo-1512621776951-a57141f2eefd', 'A bowl of chickpeas, avocado, tomatoes and sweet potato'], ['photo-1547592180-85f173990554', 'A grain bowl on a wooden board with herbs']],
+      credits: [['Author', 'Ruth Calder'], ['Publisher', 'Brookline Press'], ['Food styling', 'Maren Holt']] },
+    { slug: 'the-pass', title: 'The Pass', client: 'Supper Quarterly', kind: 'Editorial', year: 2024, img: 'photo-1622021142947-da7dedc7c39a', alt: 'A chef plating food in a busy restaurant kitchen',
+      line: 'A twelve-page story about the last ten minutes before service.',
+      body: 'No styling at all. Just the cooks, the steam and whatever was on the board.',
+      pair: [['photo-1551218808-94e220e084d2', 'Knife work on a chopping board'], ['photo-1414235077428-338989a2e8c0', 'A finished dish on a set table']],
+      credits: [['Publication', 'Supper Quarterly'], ['Words', 'Ola Brandt'], ['Restaurant', 'Ostre Kro']] },
+    { slug: 'cold-desserts', title: 'Cold Desserts', client: 'Fennick & Rye', kind: 'Seasonal menu', year: 2024, img: 'photo-1488477181946-6428a0291777', alt: 'Small glasses of panna cotta topped with strawberries',
+      line: 'A summer dessert menu, shot before anything could melt.',
+      body: 'Everything set in the fridge until the last second. We kept the light white and the props to two.',
+      pair: [['photo-1484723091739-30a097e8f929', 'French toast with banana and blueberries'], ['photo-1504674900247-0877df9cc836', 'Plates of food on a grey table']],
+      credits: [['Client', 'Fennick & Rye'], ['Pastry', 'Lise Aagaard'], ['Styling', 'Maren Holt']] },
+  ];
+
+  document.getElementById('work').innerHTML = WORK.map((w) => `
+    <a class="tile rv" href="#/work/${w.slug}">
+      <div class="ph">${pic(w.img, w.alt, '', '(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw')}</div>
+      <p><b>${w.title}</b><span class="lab muted">${w.kind}</span></p>
+    </a>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="wp">
+      <a class="lab muted" href="#/work" style="text-decoration:none">← All work</a>
+      <div class="wp-head"><span class="lab muted">${w.kind} · ${w.year}</span><h1>${w.title}</h1></div>
+      <div class="ph wp-lead">${pic(w.img, w.alt)}</div>
+      <div class="wp-body">
+        <dl class="lab"><dt class="muted">Client</dt><dd>${w.client}</dd>${w.credits.map(([k, v]) => `<dt class="muted">${k}</dt><dd>${v}</dd>`).join('')}</dl>
+        <div><p class="big">${w.line}</p><p class="muted" style="max-width:52ch">${w.body}</p>
+          <p style="margin-top:32px"><a class="btn" href="#/book">Book a shoot</a></p></div>
+      </div>
+      <div class="wp-pair">${w.pair.map(([id, alt]) => `<div class="ph rv">${pic(id, alt, '', '(max-width:560px) 100vw, 50vw')}</div>`).join('')}</div>
+      <a class="next" href="#/work/${next.slug}"><span class="lab muted">Next project</span><b>${next.title}</b></a>
+    </div>`;
+</script>
+</body>
+</html>

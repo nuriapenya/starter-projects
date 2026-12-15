@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosa Kalnins · Choreographer and dancer</title>
+<meta name="description" content="Rosa Kalnins makes dance for stages, car parks and cameras. Based in Glasgow, touring Europe. Dates, workshops and commissions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..900&family=Hanken+Grotesk:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f2ede3;
+    --ink: #2323c4;
+    --deep: #15157a;
+    --coral: #ff6a4d;
+    --line: rgba(35, 35, 196, 0.28);
+    --display: 'Unbounded', system-ui, sans-serif;
+    --sans: 'Hanken Grotesk', system-ui, sans-serif;
+    --pad: clamp(18px, 4vw, 56px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+  .lab { font: 600 12px/1.4 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; }
+  .soft { opacity: 0.72; }
+
+  header.top { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px var(--pad); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); }
+  .name { font: 700 16px/1 var(--display); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
+  header nav { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 28px); }
+  header nav a:not(.btn) { text-decoration: none; font-weight: 600; font-size: 15px; }
+  header nav a:not(.btn):hover { color: var(--coral); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; background: var(--ink); color: var(--bg); border: 0; border-radius: 999px; font: 600 15px/1 var(--sans); text-decoration: none; cursor: pointer; transition: transform 160ms var(--ease), background-color 160ms ease; }
+  .btn:hover { background: var(--coral); color: var(--deep); }
+  .btn:active { transform: scale(0.97); }
+  .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .btn.line:hover { background: var(--ink); color: var(--bg); }
+
+  /* Kinetic type: --p runs 0 to 1 as an element crosses the viewport */
+  [data-k] { --p: 0.5; }
+  .kin { display: block; white-space: nowrap; will-change: transform; transform: translateX(calc((var(--p) - 0.5) * var(--dir, 1) * 24vw)); }
+  .hero { padding: clamp(24px, 4vw, 56px) 0 0; overflow: hidden; }
+  .pp-head { overflow: hidden; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hero h1 { margin: 0; font: 900 clamp(40px, 14.5vw, 260px)/0.86 var(--display); letter-spacing: -0.05em; text-transform: uppercase; }
+  .hero h1 .kin:first-child { padding-left: var(--pad); }
+  .hero h1 .kin:last-child { text-align: right; padding-right: var(--pad); color: var(--coral); }
+  .hero-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: end; padding: clamp(24px, 4vw, 48px) var(--pad) 0; }
+  .hero-row p { margin: 0; max-width: 34ch; font: 500 clamp(20px, 2vw, 27px)/1.3 var(--sans); }
+  .hero-row .acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+
+  section { padding: clamp(64px, 9vw, 128px) var(--pad) 0; }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 20px; }
+  .sec-head h2 { margin: 0; font: 800 clamp(28px, 5.6vw, 88px)/0.9 var(--display); letter-spacing: -0.04em; text-transform: uppercase; }
+
+  /* Dates */
+  .dates { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .dates li { display: grid; grid-template-columns: 150px 1.2fr 1.4fr auto; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .dates .d { font: 700 clamp(22px, 2.4vw, 32px)/1 var(--display); letter-spacing: -0.03em; }
+  .dates .d small { display: block; margin-top: 6px; font: 600 12px/1 var(--sans); letter-spacing: 0.12em; }
+  .dates b { font: 700 19px/1.2 var(--sans); }
+  .status { justify-self: end; font-size: 14px; padding: 10px 16px; }
+  .status.out { box-shadow: none; text-decoration: line-through; opacity: 0.55; pointer-events: none; }
+  .status.free { background: var(--coral); color: var(--deep); }
+
+  /* Pieces */
+  .pieces { border-top: 2px solid var(--ink); }
+  .pc { display: grid; grid-template-columns: 60px 1fr minmax(180px, 30%); gap: clamp(14px, 3vw, 40px); align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .pc h3 { margin: 0; font: 800 clamp(30px, 5vw, 76px)/0.92 var(--display); letter-spacing: -0.045em; text-transform: uppercase; transition: color 160ms ease; }
+  .pc:hover h3 { color: var(--coral); }
+  .pc p { margin: 10px 0 0; max-width: 46ch; }
+  .duo { background: var(--ink); overflow: hidden; }
+  .duo img { filter: grayscale(1) contrast(1.15); mix-blend-mode: screen; transition: transform 800ms var(--ease), filter 300ms ease; }
+  .pc .duo { aspect-ratio: 4 / 3; border-radius: 4px; }
+  @media (hover: hover) and (pointer: fine) { .pc:hover .duo img { transform: scale(1.04); } }
+
+  /* Band of moving words */
+  .band { margin-top: clamp(64px, 9vw, 128px); padding: 18px 0; background: var(--ink); color: var(--bg); overflow: hidden; }
+  .band .kin { font: 800 clamp(48px, 9vw, 150px)/1 var(--display); font-weight: calc(300 + var(--p) * 600); letter-spacing: -0.04em; text-transform: uppercase; }
+  .band .kin:nth-child(2) { color: var(--coral); }
+
+  /* Press */
+  .press { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 3vw, 44px); }
+  .press figure { margin: 0; padding-top: 16px; border-top: 2px solid var(--ink); }
+  .press blockquote { margin: 0 0 16px; font: 500 clamp(21px, 2vw, 28px)/1.25 var(--sans); letter-spacing: -0.01em; }
+  .press .stars { color: var(--coral); letter-spacing: 0.1em; }
+
+  /* Workshops and commissions */
+  .offer { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(24px, 5vw, 72px); align-items: start; }
+  .offer .duo { aspect-ratio: 4 / 5; border-radius: 4px; position: sticky; top: 90px; }
+  .ofs { list-style: none; margin: 0; padding: 0; }
+  .ofs li { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .ofs li:first-child { border-top: 2px solid var(--ink); }
+  .ofs h3 { margin: 0; font: 700 clamp(20px, 2vw, 26px)/1.1 var(--display); letter-spacing: -0.03em; }
+  .ofs .pr { font: 700 clamp(20px, 2vw, 26px)/1.1 var(--display); color: var(--coral); text-align: right; }
+  .ofs p { grid-column: 1 / -1; margin: 0; max-width: 52ch; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(24px, 5vw, 72px); }
+  .about .big { margin: 0; font: 500 clamp(24px, 2.8vw, 40px)/1.2 var(--sans); letter-spacing: -0.02em; }
+  .about ul { list-style: none; margin: 0; padding: 0; }
+  .about li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+
+  /* Book */
+  .book { background: var(--ink); color: var(--bg); margin: clamp(64px, 9vw, 128px) 0 0; padding: clamp(40px, 6vw, 88px) var(--pad); display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(24px, 5vw, 80px); }
+  .book h2 { margin: 0 0 18px; font: 900 clamp(40px, 6vw, 96px)/0.9 var(--display); letter-spacing: -0.045em; text-transform: uppercase; }
+  .book .btn { background: var(--coral); color: var(--deep); }
+  .book .btn:hover { background: var(--bg); }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 600 12px/1.4 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--bg); background: transparent; border: 0; border-bottom: 1.5px solid rgba(242, 237, 227, 0.5); border-radius: 0; padding: 8px 0 10px; color-scheme: dark; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f2ede3' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  select option { color: #111; }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--coral); }
+  .book :focus-visible { outline-color: var(--coral); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  [data-done] { display: none; grid-column: 1 / -1; }
+  [data-done] p { margin: 0; font: 700 clamp(24px, 3vw, 40px)/1.1 var(--display); letter-spacing: -0.03em; }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer { padding: 26px var(--pad) 34px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; font-weight: 600; font-size: 15px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--coral); }
+
+  /* Piece page */
+  .pp-head { padding: clamp(24px, 4vw, 56px) 0 0; }
+  .pp-head .lab { padding: 0 var(--pad); }
+  .pp-head h1 { margin: 16px 0 0; font: 900 clamp(56px, 13vw, 230px)/0.86 var(--display); letter-spacing: -0.055em; text-transform: uppercase; }
+  .pp-head h1 .kin { padding-left: var(--pad); }
+  .pp-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: clamp(24px, 4vw, 44px) var(--pad) 0; padding-top: 14px; border-top: 2px solid var(--ink); }
+  .pp-meta dd { margin: 4px 0 0; font-weight: 600; }
+  .pp-lead { margin: clamp(24px, 4vw, 44px) var(--pad) 0; aspect-ratio: 16 / 9; }
+  .pp-body { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(24px, 5vw, 72px); padding: clamp(40px, 6vw, 88px) var(--pad) 0; }
+  .pp-body .big { margin: 0 0 16px; font: 500 clamp(22px, 2.4vw, 32px)/1.25 var(--sans); letter-spacing: -0.015em; }
+  .pp-seq { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; padding: clamp(40px, 6vw, 72px) var(--pad) 0; }
+  .pp-seq .duo { aspect-ratio: 3 / 4; }
+  .next { display: block; margin: clamp(64px, 9vw, 120px) var(--pad) 0; padding-top: 16px; border-top: 2px solid var(--ink); text-decoration: none; }
+  .next b { display: block; margin-top: 8px; font: 900 clamp(40px, 8vw, 128px)/0.9 var(--display); letter-spacing: -0.05em; text-transform: uppercase; transition: color 160ms ease; }
+  .next:hover b { color: var(--coral); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(18px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .kin { transform: none; } .band .kin { font-weight: 800; } }
+  @media (max-width: 900px) {
+    .hero-row, .offer, .about, .book, .pp-body { grid-template-columns: 1fr; }
+    .hero-row .acts { justify-content: flex-start; }
+    .dates li { grid-template-columns: 110px 1fr auto; }
+    .dates .venue { grid-column: 2; grid-row: 2; }
+    .status { grid-row: 1 / span 2; grid-column: 3; }
+    .press { grid-template-columns: 1fr; }
+    .offer .duo { position: static; aspect-ratio: 16 / 10; }
+    .pp-meta { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .pc { grid-template-columns: 1fr; }
+    .pc > .lab { display: none; }
+    .dates li { grid-template-columns: 1fr auto; }
+    .dates .d { grid-column: 1 / -1; }
+    .dates .venue { grid-column: 1; grid-row: auto; }
+    .status { grid-row: 2 / span 2; grid-column: 2; }
+    form, .pp-seq { grid-template-columns: 1fr; }
+    header nav a.hide-sm { display: none; }
+    .btn { padding: 11px 15px; }
+  }
+</style>
+</head>
+<body data-site="Rosa Kalnins" data-title="Rosa Kalnins · Choreographer and dancer">
+
+<header class="top">
+  <a class="name" href="#/">Rosa Kalnins</a>
+  <nav aria-label="Main">
+    <a href="#/dates">Dates</a>
+    <a class="hide-sm" href="#/work">Pieces</a>
+    <a class="hide-sm" href="#/workshops">Workshops</a>
+    <a class="btn" href="#/book">Book</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero" data-k>
+    <h1 aria-label="Rosa Kalnins"><span class="kin" style="--dir:-1" aria-hidden="true">Rosa</span><span class="kin" style="--dir:1" aria-hidden="true">Kalnins</span></h1>
+    <div class="hero-row">
+      <p>Choreographer and dancer. I make work for stages, car parks and cameras, usually about weight, falling and getting back up.</p>
+      <div class="acts"><a class="btn" href="#/dates">See upcoming dates</a><a class="btn line" href="#/book">Book a workshop or commission</a></div>
+    </div>
+  </div>
+
+  <section id="dates" aria-labelledby="dates-h">
+    <div class="sec-head"><h2 id="dates-h">On stage</h2><span class="lab soft">Spring 2027 · Times in local time</span></div>
+    <ol class="dates" id="date-list"></ol>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="sec-head"><h2 id="work-h">Pieces</h2><span class="lab soft">Five works, 2023 to 2026</span></div>
+    <div class="pieces" id="pieces"></div>
+  </section>
+
+  <div class="band" data-k aria-hidden="true">
+    <span class="kin" style="--dir:-1.4">Fall · Hold · Lift · Fall · Hold · Lift ·</span>
+    <span class="kin" style="--dir:1.4">Breathe · Run · Stop · Breathe · Run ·</span>
+  </div>
+
+  <section id="press" aria-labelledby="press-h">
+    <div class="sec-head"><h2 id="press-h">Said about it</h2></div>
+    <div class="press">
+      <figure class="rv"><span class="stars" aria-label="Five stars">★★★★★</span><blockquote>Undertow is fifty-five minutes of bodies refusing to land. I forgot to breathe twice.</blockquote><figcaption class="lab soft">The Northern Review</figcaption></figure>
+      <figure class="rv"><span class="stars" aria-label="Four stars">★★★★</span><blockquote>Kalnins makes falling look like a decision. The solo is the best hour of dance in Porto this year.</blockquote><figcaption class="lab soft">Palco Semanal</figcaption></figure>
+      <figure class="rv"><span class="stars" aria-hidden="true">&nbsp;</span><blockquote>Forty people from the town, three weeks of rehearsal, and not one of them looked like an amateur.</blockquote><figcaption class="lab soft">Bergen Kulturavis, on Swarm</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="workshops" aria-labelledby="ws-h">
+    <div class="offer">
+      <div class="duo rv"><img src="https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?w=1200&q=80&auto=format&fit=crop" alt="Group of dancers moving across a studio floor in a workshop" loading="lazy"></div>
+      <div>
+        <div class="sec-head"><h2 id="ws-h">Workshops and commissions</h2></div>
+        <ul class="ofs">
+          <li class="rv"><h3>Open workshop</h3><span class="pr">£35</span><p>Three hours on falling safely and getting up with intent. All levels, bare feet, Saltmarket Studios, Glasgow.</p></li>
+          <li class="rv"><h3>Company or school residency</h3><span class="pr">from £2,400 / wk</span><p>Up to 30 dancers, a week of daily sessions, ending in a short sharing for an audience.</p></li>
+          <li class="rv"><h3>New commission</h3><span class="pr">from £9,000</span><p>A new work of 10 to 40 minutes for a company, festival or site. Twelve weeks from first meeting to premiere.</p></li>
+          <li class="rv"><h3>Movement direction</h3><span class="pr">£550 / day</span><p>For theatre, music videos and film. I bring a notebook and leave the cast moving like themselves.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div><h2 id="about-h" class="lab soft" style="margin:0 0 16px">About</h2>
+        <p class="big">Born in Riga, trained in Rotterdam, based in Glasgow since 2016. I danced with two companies for eight years before making my own work.</p></div>
+      <ul>
+        <li><b>2026</b> · Associate artist, Ferry Street Hall</li>
+        <li><b>2025</b> · Edinburgh dance award, Small Hours</li>
+        <li><b>2024</b> · Residency, Halle Nord, Leipzig</li>
+        <li><b>2023</b> · Paper Hands, shortlisted for two film festivals</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="book" id="book">
+    <div>
+      <h2>Book a workshop or commission</h2>
+      <p>Tell me who is dancing, where, and roughly when. I reply within three working days with dates and a fee.</p>
+      <p><a href="mailto:rosa@example.com">rosa@example.com</a></p>
+    </div>
+    <form data-enquire novalidate aria-label="Booking enquiry">
+      <div class="f"><label for="r-name">Your name</label><input id="r-name" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="r-what">What for</label>
+        <select id="r-what" name="what" required><option value="">Choose one</option><option>Open workshop</option><option>Residency</option><option>New commission</option><option>Movement direction</option></select></div>
+      <div class="f"><label for="r-org">Organisation</label><input id="r-org" name="org" autocomplete="organization"></div>
+      <div class="f"><label for="r-when">Roughly when</label><input id="r-when" name="when" type="month"></div>
+      <div class="f"><label for="r-size">Group size</label><input id="r-size" name="size" type="number" min="1" max="200" placeholder="12"></div>
+      <div class="f full"><label for="r-msg">Tell me more</label><textarea id="r-msg" name="message" required placeholder="Who are the dancers, what is the space, and what should people leave with?"></textarea></div>
+      <div class="form-foot"><button class="btn" type="submit">Send enquiry</button><span class="soft" style="font-size:15px">Reply within 3 working days</span></div>
+      <div data-done tabindex="-1" role="status"><p>Thanks, <span data-name></span>. I'll be in touch this week with dates.</p></div>
+    </form>
+  </div>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer>
+  <span>© 2026 Rosa Kalnins</span>
+  <span><a href="#">Instagram</a> · <a href="#">Vimeo</a> · <a href="mailto:rosa@example.com">Email</a></span>
+  <span class="soft">Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'undertow', title: 'Undertow', year: 2026, cast: 'Six dancers', length: '55 min', img: 'photo-1547153760-18fc86324498', alt: 'Dancer leaning back with one arm raised on a grey stage',
+      line: 'Six dancers try to stay standing while the floor keeps changing its mind.',
+      body: 'Made over two years with the same cast. The piece runs on a tilted stage that shifts four degrees across the hour, so every lift is a negotiation. Music is a live cello and a recording of the Clyde at night.',
+      credits: 'Music Eilidh Rowan · Light Matteo Ferro', where: 'Ferry Street Hall, Glasgow',
+      seq: [['photo-1503095396549-807759245b35', 'Three dancers in silhouette against a red curtain'], ['photo-1508700929628-666bc8bd84ea', 'Dancer on one leg under red stage light'], ['photo-1516307365426-bea591f05011', 'Audience filling a gilded theatre before the show']] },
+    { slug: 'small-hours', title: 'Small Hours', year: 2025, cast: 'Solo', length: '40 min', img: 'photo-1508700929628-666bc8bd84ea', alt: 'Solo dancer balancing in red light on a dark stage',
+      line: 'A solo about the hour you wake at 4am and can’t get back to sleep.',
+      body: 'One lamp, one chair and a floor covered in flour that records every step. By the end the audience can read the whole night in the footprints.',
+      credits: 'Sound Ana Ferraz · Light Matteo Ferro', where: 'Teatro Alva, Porto',
+      seq: [['photo-1518834107812-67b0b7c58434', 'Dancer in a flowing dress mid-turn, black and white'], ['photo-1514306191717-452ec28c7814', 'Closed red theatre curtain'], ['photo-1547153760-18fc86324498', 'Dancer reaching back in grey light']] },
+    { slug: 'floor-work', title: 'Floor Work', year: 2024, cast: 'Four dancers', length: '30 min', img: 'photo-1502519144081-acca18599776', alt: 'Dancer jumping with legs split in a bright white space',
+      line: 'Performed on the top level of a multi-storey car park at sunset.',
+      body: 'Audiences parked, got out and stayed. The dancers used the ramps, the barriers and the car alarms. We ran it eleven times in Leipzig and it never looked the same twice.',
+      credits: 'Sound design Jonas Pohl', where: 'Halle Nord car park, Leipzig',
+      seq: [['photo-1535525153412-5a42439a210d', 'Dancer kicking high on a city street at night'], ['photo-1504609813442-a8924e83f76e', 'Dancers gathered in warm low light'], ['photo-1545959570-a94084071b5d', 'Group of performers on a lit stage']] },
+    { slug: 'swarm', title: 'Swarm', year: 2025, cast: '40 local dancers', length: '25 min', img: 'photo-1545959570-a94084071b5d', alt: 'Large group of performers on a stage under blue light',
+      line: 'A piece for forty people who had never danced on a stage.',
+      body: 'Three weeks of evening rehearsals with whoever signed up: a bus driver, two nurses, a 71-year-old swimmer. The choreography is a set of rules, not steps, so it belongs to them.',
+      credits: 'Rehearsal director Ingrid Solheim', where: 'Nordlys Scene, Bergen',
+      seq: [['photo-1524594152303-9fd13543fe6e', 'People in a bright studio learning a sequence'], ['photo-1504609813442-a8924e83f76e', 'Dancers gathered close together'], ['photo-1503095396549-807759245b35', 'Silhouettes against a red curtain']] },
+    { slug: 'paper-hands', title: 'Paper Hands', year: 2023, cast: 'Solo, on film', length: '12 min', img: 'photo-1518834107812-67b0b7c58434', alt: 'Black and white photo of a dancer in a white dress turning on pointe',
+      line: 'A dance film shot in one take inside an empty paper mill.',
+      body: 'Directed with Kofi Mensah. We rehearsed the camera as much as the dancing: the operator learned the whole solo so she could move with it.',
+      credits: 'Direction Kofi Mensah and Rosa Kalnins', where: 'Screened at two film festivals',
+      seq: [['photo-1508700929628-666bc8bd84ea', 'Dancer balancing in red light'], ['photo-1547153760-18fc86324498', 'Dancer leaning back, arm raised'], ['photo-1535525153412-5a42439a210d', 'Dancer kicking on a street at night']] },
+  ];
+  const DATES = [
+    ['06', 'Feb', 'Undertow', 'Ferry Street Hall, Glasgow', '19:30', 'Tickets'],
+    ['07', 'Feb', 'Undertow', 'Ferry Street Hall, Glasgow', '19:30', 'Sold out'],
+    ['20', 'Feb', 'Small Hours', 'Teatro Alva, Porto', '21:00', 'Tickets'],
+    ['13', 'Mar', 'Open workshop: falling well', 'Saltmarket Studios, Glasgow', '10:00', 'Book a place'],
+    ['02', 'Apr', 'Undertow', 'Halle Nord, Leipzig', '20:00', 'Tickets'],
+    ['24', 'Apr', 'Swarm, with 40 local dancers', 'Nordlys Scene, Bergen', '18:00', 'Free'],
+  ];
+  const slugOf = (t) => (WORK.find((w) => t.startsWith(w.title)) || {}).slug;
+
+  document.getElementById('date-list').innerHTML = DATES.map(([d, m, piece, venue, time, s]) => `
+    <li class="rv"><span class="d">${d} ${m}<small>${time}</small></span>
+      <b>${slugOf(piece) ? `<a href="#/work/${slugOf(piece)}">${piece}</a>` : piece}</b><span class="venue">${venue}</span>
+      <a class="btn ${s === 'Tickets' ? '' : 'line'} status ${s === 'Sold out' ? 'out' : ''} ${s === 'Free' ? 'free' : ''}" href="${s === 'Book a place' ? '#/book' : '#'}"${s === 'Sold out' ? ' aria-disabled="true" tabindex="-1"' : ''}>${s}${s === 'Tickets' || s === 'Free' ? `<span class="sr"> for ${piece}, ${d} ${m}</span>` : ''}</a></li>`).join('');
+
+  document.getElementById('pieces').innerHTML = WORK.map((w, i) => `
+    <a class="pc rv" href="#/work/${w.slug}">
+      <span class="lab soft">${String(i + 1).padStart(2, '0')}</span>
+      <div><span class="lab soft">${w.year} · ${w.cast} · ${w.length}</span><h3>${w.title}</h3><p>${w.line}</p></div>
+      <div class="duo">${pic(w.img, w.alt, '', '(max-width:560px) 100vw, 30vw')}</div>
+    </a>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="pp-head" data-k>
+      <a class="lab" href="#/work" style="text-decoration:none">← All pieces</a>
+      <h1><span class="kin" style="--dir:-1">${w.title}</span></h1>
+    </div>
+    <dl class="pp-meta"><div><dt class="lab soft">Year</dt><dd>${w.year}</dd></div><div><dt class="lab soft">Cast</dt><dd>${w.cast}</dd></div>
+      <div><dt class="lab soft">Length</dt><dd>${w.length}</dd></div><div><dt class="lab soft">Premiere</dt><dd>${w.where}</dd></div></dl>
+    <div class="pp-lead duo">${pic(w.img, w.alt)}</div>
+    <div class="pp-body"><span class="lab soft">${w.credits}</span>
+      <div><p class="big">${w.line}</p><p>${w.body}</p>
+        <p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px"><a class="btn" href="#/dates">See upcoming dates</a><a class="btn line" href="#/book">Bring it to your venue</a></p></div></div>
+    <div class="pp-seq">${w.seq.map((s) => `<div class="duo rv">${pic(s[0], s[1], '', '(max-width:560px) 100vw, 33vw')}</div>`).join('')}</div>
+    <a class="next" href="#/work/${next.slug}"><span class="lab soft">Next piece</span><b>${next.title} →</b></a>`;
+
+  // Kinetic type: each [data-k] block gets --p from its position in the viewport
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    const update = () => {
+      document.querySelectorAll('[data-k]').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+        el.style.setProperty('--p', p.toFixed(3));
+      });
+      ticking = false;
+    };
+    const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    addEventListener('hashchange', () => setTimeout(update, 0));
+    addEventListener('DOMContentLoaded', update);
+  }
+  document.querySelectorAll('.status[href="#"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); a.firstChild.textContent = 'Ticketing is off in this preview'; }));
+</script>
+</body>
+</html>

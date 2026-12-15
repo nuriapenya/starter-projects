@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ottilie Marsh · Limewash and decorative painting</title>
+<meta name="description" content="Ottilie Marsh paints limewash, lime plaster and decorative finishes for homes, shops and restaurants across Somerset, Bath and London.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e8e4de;
+    --bg2: #dfdad3;
+    --ink: #2a2723;
+    --muted: #7b756d;
+    --line: rgba(42, 39, 35, 0.16);
+    --clay: #b0553a;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Instrument Sans', system-ui, sans-serif;
+    --pad: clamp(20px, 5vw, 72px);
+    --sec: clamp(96px, 13vw, 176px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1.5px solid var(--ink); outline-offset: 4px; }
+  .lab { font: 500 11px/1.5 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  .ph { overflow: hidden; background: var(--bg2); }
+  .arch { border-radius: 999px 999px 0 0; }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 26px var(--pad); }
+  .name { font: 400 22px/1 var(--serif); text-decoration: none; }
+  header nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 34px); }
+  header nav a:not(.btn) { font: 500 11px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; transition: color 150ms ease; }
+  header nav a:not(.btn):hover { color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 0; font: 500 11px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease); }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn:active { transform: scale(0.97); }
+  .btn.fill { background: var(--clay); border-color: var(--clay); color: #fbf4ee; }
+  .btn.fill:hover { background: #96452d; border-color: #96452d; }
+
+  /* Hero: tall serif headline left, tall photo right, small arch below the words */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; padding: clamp(24px, 4vw, 56px) var(--pad) 0; }
+  .hero-l { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px; }
+  .hero h1 { margin: 0; font: 400 clamp(64px, 9.5vw, 156px)/0.9 var(--serif); letter-spacing: -0.02em; }
+  .hero h1 em { font-style: italic; }
+  .hero p { margin: 0; max-width: 34ch; }
+  .hero .small { width: clamp(120px, 13vw, 190px); aspect-ratio: 3 / 4; }
+  .hero .tall { aspect-ratio: 3 / 4.3; }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .sec-head h2 { margin: 0; font: 400 clamp(40px, 5vw, 72px)/1 var(--serif); letter-spacing: -0.01em; }
+
+  /* Statement */
+  .statement { max-width: 24ch; margin: 0 auto; text-align: center; font: 400 clamp(32px, 4vw, 58px)/1.12 var(--serif); }
+
+  /* Finishes */
+  .finish { display: grid; grid-template-columns: 1fr 1.4fr 110px; gap: clamp(16px, 4vw, 56px); padding: 26px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .finish h3 { margin: 0; font: 400 clamp(26px, 2.6vw, 36px)/1.1 var(--serif); }
+  .finish p { margin: 0; max-width: 46ch; color: #4f4a44; }
+  .finish .pr { text-align: right; white-space: nowrap; }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 6vw, 88px) clamp(20px, 4vw, 56px); margin-top: clamp(36px, 5vw, 64px); }
+  .proj { text-decoration: none; }
+  .proj:nth-child(even) { margin-top: clamp(48px, 8vw, 120px); }
+  .proj .ph { aspect-ratio: 4 / 5; margin-bottom: 18px; }
+  .proj .ph img { transition: transform 1200ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .proj:hover .ph img { transform: scale(1.03); } }
+  .proj h3 { margin: 6px 0 0; font: 400 clamp(26px, 2.6vw, 36px)/1.1 var(--serif); }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(28px, 7vw, 112px); align-items: center; }
+  .about .ph { aspect-ratio: 3 / 4; max-width: 380px; }
+  .about p { margin: 0 0 16px; max-width: 46ch; }
+  blockquote { margin: var(--sec) auto 0; max-width: 26ch; text-align: center; font: italic 400 clamp(28px, 3.2vw, 46px)/1.2 var(--serif); }
+  blockquote footer { margin-top: 22px; font-style: normal; }
+
+  /* Quote form */
+  .quote { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(28px, 6vw, 96px); }
+  .quote h2 { margin: 0 0 18px; font: 400 clamp(44px, 6vw, 88px)/0.95 var(--serif); }
+  .quote p { margin: 0 0 14px; max-width: 36ch; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 500 11px/1.5 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid rgba(42, 39, 35, 0.35); border-radius: 0; padding: 8px 0 10px; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232a2723' stroke-width='1.2'/%3E%3C/svg%3E") right 2px center no-repeat; }
+  textarea { min-height: 100px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 8px; }
+  [data-done] { display: none; grid-column: 1 / -1; padding: 24px 0; border-top: 1px solid var(--line); }
+  [data-done] p { margin: 0; font: italic 400 clamp(28px, 3vw, 40px)/1.2 var(--serif); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer.site { margin-top: var(--sec); padding: 32px var(--pad) 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer.site a { text-decoration: none; }
+  footer.site a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Project page */
+  .pp-head { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; padding: clamp(24px, 4vw, 56px) var(--pad) 0; }
+  .pp-head .txt { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .pp-head h1 { margin: 0; font: 400 clamp(56px, 8vw, 132px)/0.92 var(--serif); }
+  .pp-head p { margin: 0; max-width: 34ch; }
+  .pp-head .ph { aspect-ratio: 3 / 4; }
+  .pp-body { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(28px, 6vw, 96px); padding: var(--sec) var(--pad) 0; }
+  .pp-body dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; margin: 0; align-content: start; }
+  .pp-body dd { margin: 0; }
+  .pp-body p { margin: 0 0 16px; max-width: 54ch; }
+  .pp-pair { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(16px, 4vw, 64px); padding: clamp(64px, 9vw, 128px) var(--pad) 0; align-items: end; }
+  .pp-pair .ph:first-child { aspect-ratio: 4 / 3; }
+  .pp-pair .ph:last-child { aspect-ratio: 3 / 4; }
+  .next { display: block; margin: var(--sec) var(--pad) 0; padding-top: 22px; border-top: 1px solid var(--line); text-align: center; text-decoration: none; }
+  .next b { display: block; margin-top: 10px; font: 400 clamp(44px, 6vw, 96px)/1 var(--serif); }
+  .next:hover b { font-style: italic; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(14px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 860px) {
+    .hero, .about, .quote, .pp-head, .pp-body { grid-template-columns: 1fr; }
+    .hero .tall, .pp-head .ph { aspect-ratio: 4 / 5; }
+    .finish { grid-template-columns: 1fr auto; }
+    .finish p { grid-column: 1 / -1; grid-row: 2; }
+  }
+  @media (max-width: 600px) {
+    .projects, form, .pp-pair { grid-template-columns: 1fr; }
+    .proj:nth-child(even) { margin-top: 0; }
+    header nav a.hide-sm { display: none; }
+    .btn { padding: 12px 16px; }
+  }
+  @media (max-width: 400px) { header nav a:not(.btn) { display: none; } }
+</style>
+</head>
+<body data-site="Ottilie Marsh" data-title="Ottilie Marsh · Limewash and decorative painting">
+
+<header class="top">
+  <a class="name" href="#/">Ottilie Marsh</a>
+  <nav aria-label="Main">
+    <a href="#/projects">Projects</a>
+    <a class="hide-sm" href="#/finishes">Finishes</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a class="btn" href="#/quote">Request a quote</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero">
+    <div class="hero-l">
+      <h1>Walls with <em>weather</em> in them</h1>
+      <div class="ph arch small rv"><img src="https://images.unsplash.com/photo-1597218868981-1b68e15f0065?w=600&q=80&auto=format&fit=crop" alt="A study painted in warm ochre limewash, with a desk and plants" loading="lazy"></div>
+      <p>Limewash, lime plaster and decorative paint for homes, shops and restaurants. Somerset, Bath and London.</p>
+      <a class="btn fill" href="#/quote">Request a quote</a>
+    </div>
+    <div class="ph tall"><img src="https://images.unsplash.com/photo-1616627561950-9f746e330187?w=1400&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1616627561950-9f746e330187?w=800&q=80&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1616627561950-9f746e330187?w=1400&q=80&auto=format&fit=crop 1400w" sizes="(max-width:860px) 100vw, 50vw" alt="A bedroom wall in soft stone-coloured limewash behind a linen bed with striped cushions" fetchpriority="high"></div>
+  </div>
+
+  <section aria-label="Approach">
+    <p class="statement rv">Every wall is mixed by hand, for the light in that room, and gets softer as it ages.</p>
+  </section>
+
+  <section id="finishes" aria-labelledby="fin-h">
+    <div class="sec-head"><h2 id="fin-h">Finishes</h2><span class="lab muted">Prices include materials · per m²</span></div>
+    <div class="finish rv"><h3>Limewash</h3><p>Two to three brushed coats over a mineral primer. Soft, cloudy and breathable. Our most asked-for finish.</p><span class="lab pr">from £38</span></div>
+    <div class="finish rv"><h3>Lime plaster</h3><p>Hand-trowelled for a calm, chalky surface. Good for old houses and walls that need to breathe.</p><span class="lab pr">from £72</span></div>
+    <div class="finish rv"><h3>Polished plaster</h3><p>Burnished to a low sheen. For bathrooms, kitchens and anywhere that needs to wipe clean.</p><span class="lab pr">from £110</span></div>
+    <div class="finish rv"><h3>Colour consultation</h3><p>A visit, hand-painted sample boards from your own light, and a written colour plan for the house.</p><span class="lab pr">£240 flat</span></div>
+  </section>
+
+  <section id="projects" aria-labelledby="proj-h">
+    <div class="sec-head"><h2 id="proj-h">Projects</h2><span class="lab muted">Recent rooms, 2024 to 2026</span></div>
+    <div class="projects" id="project-list"></div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div class="ph arch rv"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=900&q=80&auto=format&fit=crop" alt="Portrait of Ottilie Marsh in a patterned shirt with a white collar" loading="lazy"></div>
+      <div>
+        <span class="lab muted">About</span>
+        <h2 id="about-h" style="margin:12px 0 18px;font:400 clamp(36px,4vw,56px)/1.05 var(--serif)">Trained as a restorer, happiest up a ladder.</h2>
+        <p>I spent eight years conserving lime walls in old churches and farmhouses before starting the studio in 2017. Now there are three of us, and a van that smells of wet chalk.</p>
+        <p>We work in lived-in houses, so we sheet everything, start on time and leave each room cleaner than we found it.</p>
+      </div>
+    </div>
+    <blockquote class="rv">The hallway used to be the room we hurried through. Now people stop in it.<footer class="lab muted">Clare and Tom Penrose · Frome</footer></blockquote>
+  </section>
+
+  <section id="quote" aria-labelledby="quote-h">
+    <div class="quote">
+      <div>
+        <h2 id="quote-h">Request a quote</h2>
+        <p>Tell me about the room and send a photo later if you have one. I reply within three working days, and most quotes include a visit.</p>
+        <p class="lab muted">Booking from March 2027</p>
+      </div>
+      <form data-enquire novalidate>
+        <div class="f"><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="q-finish">Finish</label><select id="q-finish" name="finish" required><option value="">Choose one</option><option>Limewash</option><option>Lime plaster</option><option>Polished plaster</option><option>Colour consultation</option><option>Not sure yet</option></select></div>
+        <div class="f"><label for="q-post">Postcode</label><input id="q-post" name="postcode" autocomplete="postal-code" required></div>
+        <div class="f full"><label for="q-msg">The room</label><textarea id="q-msg" name="message" required placeholder="Which rooms, roughly how big, and what the walls are like now."></textarea></div>
+        <div class="form-foot"><button class="btn fill" type="submit">Request a quote</button><span class="lab muted">Reply within 3 working days</span></div>
+        <div data-done tabindex="-1" role="status"><p>Thank you, <span data-name></span>. I'll be in touch this week to arrange a visit.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer class="site lab">
+  <span>© 2026 Ottilie Marsh Studio · Frome, Somerset</span>
+  <span><a href="#">Instagram</a> · <a href="mailto:studio@example.com">studio@example.com</a></span>
+  <span class="muted">Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'ochre-study', title: 'The Ochre Study', place: 'Hackney, London', finish: 'Limewash in raw ochre', year: 2026, img: 'photo-1597218868981-1b68e15f0065', alt: 'A study with one wall in warm ochre limewash, a desk and plants',
+      line: 'A dark north-facing study, warmed up with one colour.',
+      body: ['The client wanted the room to feel like late afternoon all day. We mixed six ochre samples on boards and lived with them for a week before choosing.', 'Three coats, brushed in crossing strokes so the wall moves a little as the light changes.'],
+      pair: [['photo-1618220179428-22790b461013', 'A cream limewashed wall above a low sideboard and an orange chair'], ['photo-1594026112284-02bb6f3352fe', 'A wall in soft peach paint with floating wooden shelves']], days: '4 days', area: '22 m²' },
+    { slug: 'arch-house', title: 'Arch House', place: 'Bruton, Somerset', finish: 'Lime plaster, natural white', year: 2025, img: 'photo-1600210491892-03d54c0aaf87', alt: 'A living room with white lime plaster walls, arched windows and dark timber beams',
+      line: 'A converted barn with tall arched windows and new walls that needed to look old.',
+      body: ['The builders left us smooth new plasterboard. We laid two coats of lime plaster over it so the walls would catch the light like the original stone.', 'We kept the colour almost white, warmed with a little raw umber so it never reads as cold.'],
+      pair: [['photo-1631679706909-1844bbd07221', 'A calm living room with warm white walls and round woven mirrors'], ['photo-1616627561950-9f746e330187', 'Stone-coloured limewash behind a linen bed']], days: '3 weeks', area: '180 m²' },
+    { slug: 'sage-hall', title: 'Sage Hall', place: 'Frome, Somerset', finish: 'Limewash in sage', year: 2025, img: 'photo-1616046229478-9901c5536a45', alt: 'A sage green limewashed wall with a round mirror above a wooden sideboard',
+      line: 'A narrow Georgian hallway that everyone used to hurry through.',
+      body: ['Green slows a hallway down. We matched it to the lichen on the garden wall outside the front door.', 'The stairwell is two storeys high, so we worked from a tower scaffold over four days.'],
+      pair: [['photo-1615873968403-89e068629265', 'A living room with a deep green wall and framed prints'], ['photo-1631679706909-1844bbd07221', 'A warm white room with woven mirrors']], days: '5 days', area: '64 m²' },
+    { slug: 'linen-room', title: 'The Linen Room', place: 'Bath', finish: 'Limewash in stone', year: 2024, img: 'photo-1616627561950-9f746e330187', alt: 'A bedroom wall in soft stone limewash behind a linen bed with striped cushions',
+      line: 'A main bedroom in one quiet colour, ceiling included.',
+      body: ['Painting the ceiling the same colour as the walls makes a small room feel like it has no corners.', 'We used a slightly thinner mix on the ceiling so it reads a shade lighter at night.'],
+      pair: [['photo-1595428774223-ef52624120d2', 'A blush plaster wall with a tall wooden cabinet'], ['photo-1618220179428-22790b461013', 'A cream wall above a low sideboard']], days: '3 days', area: '41 m²' },
+    { slug: 'blush-bath', title: 'Blush Bathroom', place: 'Clifton, Bristol', finish: 'Polished plaster in blush', year: 2024, img: 'photo-1595428774223-ef52624120d2', alt: 'A blush pink polished plaster wall with a tall wooden cabinet and a round rug',
+      line: 'A windowless bathroom given a warm, wipe-clean skin.',
+      body: ['Polished plaster is sealed with soap and wax, so it handles steam without a plastic finish.', 'We tinted it with the same pink as the hallway tiles so the two rooms belong together.'],
+      pair: [['photo-1594026112284-02bb6f3352fe', 'A wall in soft peach paint with wooden shelves'], ['photo-1460661419201-fd4cecdf8a8b', 'Worn brushes caked in paint']], days: '6 days', area: '28 m²' },
+  ];
+
+  document.getElementById('project-list').innerHTML = WORK.map((w) => `
+    <a class="proj rv" href="#/work/${w.slug}">
+      <div class="ph">${pic(w.img, w.alt, '', '(max-width:600px) 100vw, 50vw')}</div>
+      <span class="lab muted">${w.place} · ${w.finish}</span><h3>${w.title}</h3>
+    </a>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="pp-head">
+      <div class="txt">
+        <a class="lab muted" href="#/projects" style="text-decoration:none">← All projects</a>
+        <h1>${w.title}</h1><p>${w.line}</p>
+        <a class="btn fill" href="#/quote">Request a quote</a>
+      </div>
+      <div class="ph">${pic(w.img, w.alt, '', '(max-width:860px) 100vw, 50vw')}</div>
+    </div>
+    <div class="pp-body">
+      <dl class="lab"><dt class="muted">Place</dt><dd>${w.place}</dd><dt class="muted">Finish</dt><dd>${w.finish}</dd>
+        <dt class="muted">Area</dt><dd>${w.area}</dd><dt class="muted">On site</dt><dd>${w.days}</dd><dt class="muted">Year</dt><dd>${w.year}</dd></dl>
+      <div>${w.body.map((p) => `<p>${p}</p>`).join('')}</div>
+    </div>
+    <div class="pp-pair">${w.pair.map(([id, alt]) => `<div class="ph rv">${pic(id, alt, '', '(max-width:600px) 100vw, 50vw')}</div>`).join('')}</div>
+    <a class="next" href="#/work/${next.slug}"><span class="lab muted">Next project · ${next.place}</span><b>${next.title} →</b></a>`;
+</script>
+</body>
+</html>

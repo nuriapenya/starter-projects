@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oda Vell · Fashion and portrait photographer</title>
+<meta name="description" content="Oda Vell photographs fashion campaigns, editorials and portraits from a daylight studio in Copenhagen. Book a session.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f1eb;
+    --ink: #161513;
+    --muted: #77726a;
+    --line: #dcd7cd;
+    --sans: 'Inter Tight', system-ui, sans-serif;
+    --pad: clamp(18px, 4vw, 56px);
+    --sec: clamp(96px, 13vw, 184px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1.5px solid var(--ink); outline-offset: 4px; }
+  .lab { font: 500 12px/1.5 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  .ph { overflow: hidden; background: #e6e1d8; }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px var(--pad); }
+  header nav { display: flex; gap: clamp(16px, 3vw, 36px); }
+  header a { text-decoration: none; }
+  header nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 0; font: 500 12px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 200ms ease, color 200ms ease; }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn.fill { background: var(--ink); color: var(--bg); }
+  .btn.fill:hover { background: transparent; color: var(--ink); }
+
+  /* The one idea: a wordmark across the page, one photo offset left below it */
+  .mark { margin: 0; padding: 0 var(--pad); font: 700 clamp(56px, 19vw, 300px)/0.8 var(--sans); letter-spacing: -0.065em; text-transform: uppercase; white-space: nowrap; }
+  .hero { display: grid; grid-template-columns: 7fr 4fr; gap: clamp(24px, 6vw, 96px); align-items: end; padding: clamp(28px, 4vw, 56px) var(--pad) 0; }
+  .hero .ph { aspect-ratio: 4 / 5; max-height: 88vh; }
+  .hero p { margin: 0 0 24px; max-width: 26ch; font: 400 clamp(20px, 1.9vw, 26px)/1.35 var(--sans); letter-spacing: -0.01em; }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  h2 { margin: 0; font: 500 clamp(32px, 4vw, 56px)/1 var(--sans); letter-spacing: -0.035em; }
+
+  /* Work index: hairline rows */
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 5vw, 80px); padding: clamp(28px, 4vw, 48px) 0; border-bottom: 1px solid var(--line); text-decoration: none; align-items: center; }
+  .row .ph { aspect-ratio: 4 / 5; max-width: 420px; }
+  .row:nth-child(even) .ph { justify-self: end; order: 2; }
+  .row h3 { margin: 8px 0 10px; font: 500 clamp(28px, 3.4vw, 48px)/1.02 var(--sans); letter-spacing: -0.035em; }
+  .row p { margin: 0; max-width: 38ch; color: var(--muted); }
+  .row img { transition: transform 900ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .row:hover img { transform: scale(1.025); } }
+
+  /* Services */
+  .svc { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .svc > div { padding: 28px 28px 8px 0; }
+  .svc > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+  .svc h3 { margin: 0 0 4px; font: 500 24px/1.2 var(--sans); letter-spacing: -0.02em; }
+  .svc ul { margin: 18px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 16px; }
+  .svc li { padding: 8px 0; border-top: 1px solid var(--line); }
+
+  .quote { padding: var(--sec) var(--pad) 0; max-width: 1100px; margin: 0 auto; text-align: center; }
+  .quote blockquote { margin: 0 0 20px; font: 400 clamp(26px, 3.2vw, 44px)/1.2 var(--sans); letter-spacing: -0.03em; }
+
+  .about { display: grid; grid-template-columns: 4fr 6fr; gap: clamp(24px, 6vw, 96px); align-items: end; }
+  .about .ph { aspect-ratio: 3 / 4; }
+  .about p { margin: 0 0 16px; max-width: 46ch; }
+  .about p:first-of-type { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.4; letter-spacing: -0.01em; }
+
+  /* Booking */
+  .book { display: grid; grid-template-columns: 4fr 6fr; gap: clamp(24px, 6vw, 96px); padding-top: 32px; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 500 11px/1.5 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #bdb7ab; border-radius: 0; padding: 8px 0 10px; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23161513' stroke-width='1.2'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  textarea { min-height: 96px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 8px; }
+  [data-done] { display: none; grid-column: 1 / -1; }
+  [data-done] p { margin: 0; font: 400 clamp(24px, 2.6vw, 34px)/1.25 var(--sans); letter-spacing: -0.02em; }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer { margin-top: var(--sec); padding: 28px var(--pad) 36px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { text-decoration: none; }
+
+  /* Project page */
+  .pp { padding: clamp(24px, 4vw, 48px) var(--pad) 0; }
+  .pp h1 { margin: 28px 0 0; font: 700 clamp(48px, 11vw, 168px)/0.85 var(--sans); letter-spacing: -0.06em; text-transform: uppercase; }
+  .pp-lead { display: grid; grid-template-columns: 7fr 4fr; gap: clamp(24px, 6vw, 96px); align-items: end; margin-top: clamp(28px, 4vw, 56px); }
+  .pp-lead .ph { aspect-ratio: 4 / 5; }
+  .pp-lead p { margin: 0 0 24px; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.45; }
+  .pp dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; margin: 0 0 28px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .pp dd { margin: 0; }
+  .pp-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 24px); margin-top: var(--sec); }
+  .pp-two .ph { aspect-ratio: 4 / 5; }
+  .pp-two .ph:nth-child(2) { margin-top: 22%; }
+  .next { display: block; margin-top: var(--sec); padding-top: 18px; border-top: 1px solid var(--line); text-decoration: none; }
+  .next b { display: block; margin-top: 10px; font: 700 clamp(40px, 8vw, 120px)/0.88 var(--sans); letter-spacing: -0.06em; text-transform: uppercase; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(16px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 900px) {
+    .hero, .about, .book, .pp-lead { grid-template-columns: 1fr; }
+    .svc { grid-template-columns: 1fr; }
+    .svc > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 600px) {
+    .row { grid-template-columns: 1fr; }
+    .row:nth-child(even) .ph { order: 0; justify-self: start; }
+    form, .pp-two { grid-template-columns: 1fr; }
+    .pp-two .ph:nth-child(2) { margin-top: 0; }
+    header nav a.hide-sm { display: none; }
+  }
+</style>
+</head>
+<body data-site="Oda Vell" data-title="Oda Vell · Fashion and portrait photographer">
+
+<header class="top lab">
+  <a href="#/">Copenhagen</a>
+  <nav aria-label="Main">
+    <a href="#/work">Work</a>
+    <a class="hide-sm" href="#/services">Services</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a href="#/book">Book</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <h1 class="mark" aria-label="Oda Vell">Oda Vell</h1>
+  <div class="hero">
+    <div class="ph"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1600&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1080&q=80&auto=format&fit=crop 1080w, https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1600&q=80&auto=format&fit=crop 1600w" sizes="(max-width:900px) 100vw, 60vw" alt="Studio portrait of a young woman with long fair hair in a sheer black top against a charcoal backdrop" fetchpriority="high"></div>
+    <div>
+      <p>Fashion and portrait photography from a daylight studio in Copenhagen. Campaigns, editorials and people who'd rather not be photographed.</p>
+      <a class="btn fill" href="#/book">Book a session <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="head"><h2 id="work-h">Selected work</h2><span class="lab muted">2024 to 2026</span></div>
+    <div id="rows"></div>
+  </section>
+
+  <section id="services" aria-labelledby="svc-h">
+    <div class="head"><h2 id="svc-h">Services</h2><span class="lab muted">Studio or location</span></div>
+    <div class="svc">
+      <div class="rv"><span class="lab muted">Portrait</span><h3>Portrait session</h3><p class="lab">From DKK 3,800</p>
+        <ul><li>Two hours in the studio</li><li>Hair and make-up on request</li><li>Ten retouched images</li></ul></div>
+      <div class="rv"><span class="lab muted">Editorial</span><h3>Editorial day</h3><p class="lab">From DKK 14,000</p>
+        <ul><li>Full day, up to six looks</li><li>Moodboard and casting help</li><li>Editorial usage included</li></ul></div>
+      <div class="rv"><span class="lab muted">Campaign</span><h3>Brand campaign</h3><p class="lab">Quoted per project</p>
+        <ul><li>Concept through to delivery</li><li>Crew, studio and location booked</li><li>Usage priced by market</li></ul></div>
+    </div>
+  </section>
+
+  <figure class="quote rv">
+    <blockquote>Oda makes a set feel like the quietest room in the building. Our models stopped posing and started looking like themselves.</blockquote>
+    <figcaption class="lab muted">Signe Holm · Creative director, Fjordline Studio</figcaption>
+  </figure>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div class="ph rv"><img src="https://images.unsplash.com/photo-1554080353-a576cf803bda?w=1200&q=80&auto=format&fit=crop" alt="Oda Vell holding a camera to her eye on a city rooftop at dusk" loading="lazy"></div>
+      <div>
+        <h2 id="about-h" class="lab muted" style="font:inherit;margin:0 0 20px">About</h2>
+        <p>I started as a stylist's assistant and picked up the camera because I wanted to see the clothes the way I saw them on set.</p>
+        <p>Ten years on, I shoot for small labels, magazines and anyone who needs a portrait that looks like them on a good day. Most work happens in my north-light studio in Nørrebro.</p>
+        <a class="btn" href="#/book">Book a session</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" aria-labelledby="book-h">
+    <div class="head"><h2 id="book-h">Book a session</h2><span class="lab muted">Reply within two days</span></div>
+    <div class="book">
+      <p class="muted" style="margin:0;max-width:32ch">Tell me what it's for and roughly when. I'll come back with dates, a quote and a short list of questions.</p>
+      <form data-enquire novalidate>
+        <div class="f"><label for="b-name">Name</label><input id="b-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="b-type">Session</label>
+          <select id="b-type" name="type" required><option value="">Choose one</option><option>Portrait session</option><option>Editorial day</option><option>Brand campaign</option></select></div>
+        <div class="f"><label for="b-date">Preferred date</label><input id="b-date" name="date" type="date"></div>
+        <div class="f full"><label for="b-msg">About the shoot</label><textarea id="b-msg" name="message" required></textarea></div>
+        <div class="form-foot"><button class="btn fill" type="submit">Book a session <span aria-hidden="true">→</span></button></div>
+        <div data-done tabindex="-1" role="status"><p>Thank you, <span data-name></span>. I'll be in touch within two days.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer class="lab">
+  <span>© 2026 Oda Vell</span>
+  <span><a href="#">Instagram</a> · <a href="mailto:studio@example.com">studio@example.com</a></span>
+  <span class="muted">Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'lace-and-light', title: 'Lace and Light', kind: 'Campaign', client: 'Maren Atelier', year: 2026, img: 'photo-1551803091-e20673f15770',
+      alt: 'Model in a long purple lace dress standing among agave plants at dawn',
+      line: 'A resort collection shot over two dawns on a dry hillside, with nothing but the dresses and the light.',
+      stills: [['photo-1581044777550-4cfa60707c03', 'Model in a ruffled pink dress holding sunglasses in a golden field'], ['photo-1496747611176-843222e1e57c', 'Floral wrap dress caught by the wind on a seaside wall']],
+      credits: [['Styling', 'Ida Brask'], ['Hair and make-up', 'Lou Vinter'], ['Location', 'Southern Spain']] },
+    { slug: 'quiet-faces', title: 'Quiet Faces', kind: 'Portrait series', client: 'Personal work', year: 2025, img: 'photo-1534528741775-53994a69daeb',
+      alt: 'Close portrait of a woman with slicked-back hair lit in cool blue light',
+      line: 'Twelve people, one backdrop, one light. Each sitter chose the colour of the room.',
+      stills: [['photo-1506794778202-cad84cf45f1d', 'Portrait of a bearded man in a knitted jumper against black'], ['photo-1531123897727-8f129e1688ce', 'Portrait of a woman with short hair in a white collar against a red wall']],
+      credits: [['Shown at', 'Galleri Sølv, 2025'], ['Prints', 'Pigment on cotton rag'], ['Assistant', 'Malthe Ry']] },
+    { slug: 'winter-coats', title: 'Winter Coats', kind: 'Editorial', client: 'Nordfold Magazine', year: 2025, img: 'photo-1539109136881-3be0616acf4b',
+      alt: 'Model in a long pale blue coat striding through a city square with pigeons in flight',
+      line: 'Eight pages of outerwear shot on the street before the shops opened.',
+      stills: [['photo-1485968579580-b6d095142e6e', 'Woman in a checked coat walking down a shopping street'], ['photo-1509631179647-0177331693ae', 'Model in striped trousers leaning on a teal wall under a neon sign']],
+      credits: [['Fashion editor', 'Rikke Dahl'], ['Casting', 'Studio Fenn'], ['Pages', '8']] },
+    { slug: 'sunday-yellow', title: 'Sunday Yellow', kind: 'Lookbook', client: 'Halm Studio', year: 2024, img: 'photo-1515886657613-9f3515b0c78f',
+      alt: 'Model in a yellow tracksuit and white boots on a sunlit basketball court',
+      line: 'A loungewear lookbook built around one colour and an empty court in the afternoon.',
+      stills: [['photo-1503104834685-7205e8607eb9', 'Woman in a mustard playsuit standing on a quiet forest road'], ['photo-1488426862026-3ee34a7d66df', 'Portrait of a woman in a denim jacket against a blush wall']],
+      credits: [['Styling', 'Ida Brask'], ['Looks', '14'], ['Delivered', 'Web, print and social']] },
+  ];
+
+  document.getElementById('rows').innerHTML = WORK.map((w) => `
+    <a class="row rv" href="#/work/${w.slug}">
+      <div class="ph">${pic(w.img, w.alt, '', '(max-width:600px) 100vw, 420px')}</div>
+      <div><span class="lab muted">${w.kind} · ${w.client} · ${w.year}</span><h3>${w.title}</h3><p>${w.line}</p></div>
+    </a>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="pp">
+      <a class="lab" href="#/work" style="text-decoration:none">← All work</a>
+      <h1>${w.title}</h1>
+      <div class="pp-lead">
+        <div class="ph">${pic(w.img, w.alt, '', '(max-width:900px) 100vw, 60vw')}</div>
+        <div><p>${w.line}</p>
+          <dl class="lab"><dt class="muted">Client</dt><dd>${w.client}</dd><dt class="muted">Type</dt><dd>${w.kind}</dd><dt class="muted">Year</dt><dd>${w.year}</dd>
+            ${w.credits.map(([k, v]) => `<dt class="muted">${k}</dt><dd>${v}</dd>`).join('')}</dl>
+          <a class="btn fill" href="#/book">Book a session</a></div>
+      </div>
+      <div class="pp-two">${w.stills.map((s) => `<div class="ph rv">${pic(s[0], s[1], '', '(max-width:600px) 100vw, 50vw')}</div>`).join('')}</div>
+      <a class="next" href="#/work/${next.slug}"><span class="lab muted">Next project</span><b>${next.title} →</b></a>
+    </div>`;
+</script>
+</body>
+</html>

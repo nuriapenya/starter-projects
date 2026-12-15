@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tomas Reeve · Furniture maker</title>
+<meta name="description" content="Tomas Reeve makes solid wood tables, cabinets and desks to commission, one at a time, in a workshop in Hebden Bridge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #efe8dd;
+    --ink: #2c241d;
+    --muted: #7f7062;
+    --line: #d8ccbb;
+    --walnut: #7a4a2a;
+    --serif: 'Libre Caslon Text', Georgia, serif;
+    --sans: 'Work Sans', system-ui, sans-serif;
+    --pad: clamp(20px, 5vw, 72px);
+    --sec: clamp(88px, 12vw, 176px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1.5px solid var(--walnut); outline-offset: 4px; }
+  .lab { font: 500 11px/1.5 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  .ph { overflow: hidden; background: var(--line); }
+
+  header.top { position: absolute; top: 0; left: 0; right: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px var(--pad); color: #f6f1e9; }
+  header.top.solid { position: static; color: var(--ink); }
+  .name { font: 500 12px/1 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; text-decoration: none; }
+  header nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 34px); }
+  header nav a { font: 500 11px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 0; font: 500 11px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease); }
+  .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .btn:active { transform: scale(0.98); }
+  .btn.fill { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .btn.fill:hover { background: var(--walnut); border-color: var(--walnut); }
+
+  .hero { position: relative; height: min(100svh, 980px); min-height: 520px; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: rgba(28, 22, 16, 0.32); }
+  .hero .cap { position: absolute; z-index: 1; left: var(--pad); bottom: clamp(24px, 4vw, 48px); color: #f6f1e9; }
+  .hero .cap p { margin: 6px 0 0; font: italic 400 15px/1.4 var(--serif); }
+
+  .intro { padding: var(--sec) var(--pad) 0; display: grid; grid-template-columns: 1fr 2fr; gap: clamp(24px, 6vw, 96px); }
+  .intro h1 { margin: 0; font: 400 clamp(30px, 3.6vw, 52px)/1.2 var(--serif); letter-spacing: -0.01em; }
+  .intro p { margin: 26px 0 0; max-width: 48ch; color: var(--muted); }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-bottom: 18px; }
+  .sec-head h2 { margin: 0; font: 400 clamp(28px, 3vw, 40px)/1.1 var(--serif); }
+
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 6vw, 96px); align-items: center; padding: clamp(40px, 6vw, 80px) 0; border-top: 1px solid var(--line); text-decoration: none; }
+  .story:nth-child(even) .ph { order: 2; }
+  .story .ph { aspect-ratio: 4 / 5; }
+  .story img { transition: transform 1400ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .story:hover img { transform: scale(1.02); } .story:hover h3 { color: var(--walnut); } }
+  .story h3 { margin: 14px 0 16px; font: 400 clamp(30px, 3.4vw, 48px)/1.1 var(--serif); transition: color 200ms ease; }
+  .story p { margin: 0 0 20px; max-width: 42ch; color: var(--muted); }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); counter-reset: s; }
+  .steps li { counter-increment: s; padding: 28px 28px 0 0; }
+  .steps li + li { padding-left: 28px; border-left: 1px solid var(--line); }
+  .steps li::before { content: counter(s, decimal-leading-zero); display: block; font: italic 400 15px/1 var(--serif); color: var(--walnut); }
+  .steps h3 { margin: 16px 0 10px; font: 400 24px/1.2 var(--serif); }
+  .steps p { margin: 0; color: var(--muted); font-size: 15px; max-width: 32ch; }
+  .prices { display: flex; flex-wrap: wrap; gap: 10px 40px; margin-top: clamp(40px, 5vw, 64px); padding-top: 20px; border-top: 1px solid var(--line); }
+  .prices span b { font: 400 20px/1.3 var(--serif); margin-left: 8px; letter-spacing: 0; text-transform: none; color: var(--ink); }
+
+  .about { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(28px, 6vw, 96px); align-items: center; }
+  .about .ph { aspect-ratio: 4 / 5; max-width: 440px; }
+  .about p { max-width: 48ch; }
+  .about blockquote { margin: 32px 0 0; padding-top: 22px; border-top: 1px solid var(--line); font: italic 400 clamp(21px, 2.1vw, 27px)/1.4 var(--serif); }
+
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; max-width: 820px; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 500 11px/1.5 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #bba993; border-radius: 0; padding: 8px 0 10px; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232c241d' stroke-width='1.2'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  [data-done] { display: none; grid-column: 1 / -1; }
+  [data-done] p { margin: 0; font: italic 400 clamp(22px, 2.4vw, 30px)/1.35 var(--serif); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  body > footer { margin-top: var(--sec); padding: 32px var(--pad) 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+  body > footer a { text-decoration: none; }
+  body > footer a:hover { color: var(--walnut); }
+
+  /* Piece page */
+  .pp { padding: clamp(16px, 3vw, 40px) var(--pad) 0; }
+  .pp-head { padding: clamp(28px, 5vw, 64px) 0 clamp(32px, 5vw, 64px); max-width: 900px; }
+  .pp-head h1 { margin: 14px 0 0; font: 400 clamp(44px, 7vw, 104px)/1.02 var(--serif); letter-spacing: -0.015em; }
+  .pp-lead { aspect-ratio: 16 / 9; }
+  .pp-body { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(24px, 6vw, 96px); padding: clamp(56px, 8vw, 112px) 0; }
+  .pp-body dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 22px; margin: 0; align-content: start; }
+  .pp-body dd { margin: 0; }
+  .pp-body .big { margin: 0 0 18px; font: 400 clamp(22px, 2.3vw, 30px)/1.4 var(--serif); }
+  .pp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 28px); }
+  .pp-pair .ph { aspect-ratio: 4 / 5; }
+  .next { display: block; margin-top: clamp(80px, 10vw, 160px); padding-top: 22px; border-top: 1px solid var(--line); text-decoration: none; }
+  .next b { display: block; margin-top: 10px; font: 400 clamp(36px, 5.6vw, 80px)/1.05 var(--serif); transition: color 200ms ease; }
+  .next:hover b { color: var(--walnut); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(16px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 900px) {
+    .intro, .story, .about, .pp-body { grid-template-columns: 1fr; }
+    .story:nth-child(even) .ph { order: 0; }
+    .story .ph { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 700px) {
+    .steps { grid-template-columns: 1fr; }
+    .steps li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 28px; }
+  }
+  @media (max-width: 560px) {
+    form, .pp-pair { grid-template-columns: 1fr; }
+    header nav a.hide-sm { display: none; }
+    .btn { padding: 12px 14px; letter-spacing: 0.14em; }
+  }
+</style>
+</head>
+<body data-site="Tomas Reeve" data-title="Tomas Reeve · Furniture maker">
+
+<header class="top">
+  <a class="name" href="#/">Tomas Reeve</a>
+  <nav aria-label="Main">
+    <a href="#/pieces">Pieces</a>
+    <a class="hide-sm" href="#/process">Process</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a class="btn" href="#/commission">Commission a piece</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1426927308491-6380b6a9936f?w=2200&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1426927308491-6380b6a9936f?w=1080&q=80&auto=format&fit=crop 1080w, https://images.unsplash.com/photo-1426927308491-6380b6a9936f?w=2200&q=80&auto=format&fit=crop 2200w" sizes="100vw" alt="A workshop wall hung with saws, chisels and wooden hand planes" fetchpriority="high">
+    <div class="cap"><span class="lab">The workshop, Hebden Bridge</span><p>Every plane on this wall has been sharpened this week.</p></div>
+  </div>
+
+  <div class="intro">
+    <span class="lab muted">Furniture maker</span>
+    <div>
+      <h1>Solid wood tables, cabinets and desks, made one at a time to fit a room and the people in it.</h1>
+      <p>English oak, ash, walnut and elm from mills within sixty miles. Joined by hand, finished in oil, built to be handed down.</p>
+    </div>
+  </div>
+
+  <section id="pieces" aria-labelledby="pieces-h">
+    <div class="sec-head"><h2 id="pieces-h">Recent pieces</h2><span class="lab muted">Each one made to commission</span></div>
+    <div id="stories"></div>
+  </section>
+
+  <section id="process" aria-labelledby="process-h">
+    <div class="sec-head"><h2 id="process-h">How a commission works</h2><span class="lab muted">Twelve to sixteen weeks</span></div>
+    <ol class="steps">
+      <li class="rv"><h3>A visit</h3><p>I come and measure the room, or you come to the workshop. We talk about how the piece will be used.</p></li>
+      <li class="rv"><h3>Drawings and timber</h3><p>Pencil drawings, a fixed price and a choice of boards. A 30% deposit reserves the wood.</p></li>
+      <li class="rv"><h3>Making and delivery</h3><p>Photos from the bench as it comes together. I deliver and place it myself.</p></li>
+    </ol>
+    <div class="prices lab muted">
+      <span>Side tables<b>from £1,400</b></span><span>Desks<b>from £3,200</b></span><span>Dining tables<b>from £4,800</b></span><span>Cabinets<b>from £5,600</b></span>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div class="ph rv"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80&auto=format&fit=crop" alt="Portrait of Tomas Reeve smiling, in a white T-shirt" loading="lazy"></div>
+      <div>
+        <span class="lab muted" id="about-h">About</span>
+        <p style="margin-top:18px;font:400 clamp(22px,2.2vw,28px)/1.4 var(--serif)">I served my apprenticeship with a cabinetmaker in Ludlow and set up on my own in 2016.</p>
+        <p class="muted">The workshop is an old dye house by the canal. It's just me and, three days a week, an apprentice called Nell. We make about fourteen pieces a year.</p>
+        <blockquote>We eat at it every night and it still looks like the day it arrived. The drawer runs like silk.<footer class="lab muted" style="margin-top:12px;font-style:normal">Priya and Sam Holloway · Ash dining table, 2025</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="commission" aria-labelledby="com-h">
+    <div class="sec-head"><h2 id="com-h">Commission a piece</h2><span class="lab muted">Taking commissions for summer 2027</span></div>
+    <form data-enquire novalidate>
+      <div class="f"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="c-piece">What would you like made?</label>
+        <select id="c-piece" name="piece" required><option value="">Choose one</option><option>Dining table</option><option>Desk</option><option>Cabinet or wardrobe</option><option>Side or coffee table</option><option>Something else</option></select></div>
+      <div class="f"><label for="c-where">Town</label><input id="c-where" name="town" autocomplete="address-level2"></div>
+      <div class="f full"><label for="c-msg">The room and how you'll use it</label><textarea id="c-msg" name="message" required placeholder="Rough sizes, wood you like, a deadline if there is one."></textarea></div>
+      <div class="form-foot"><button class="btn fill" type="submit">Commission a piece</button><span class="lab muted">Reply within 3 working days</span></div>
+      <div data-done tabindex="-1" role="status"><p>Thank you, <span data-name></span>. I'll write back this week to arrange a visit.</p></div>
+    </form>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer>
+  <span class="lab">Tomas Reeve Furniture</span>
+  <span class="lab muted">Dye House, Canal Wharf, Hebden Bridge · <a href="mailto:bench@example.com">bench@example.com</a></span>
+  <span class="lab muted">© 2026 · Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'ash-dining-table', title: 'Ash dining table', wood: 'English ash, oiled', size: '240 × 95 cm', weeks: 14, year: 2025, img: 'photo-1604578762246-41134e37f9cc', alt: 'A long wooden dining table with chairs in a room opening onto a garden',
+      line: 'A table for a family of six who like to cook for twelve.',
+      body: 'Two boards from the same tree, book-matched down the middle. The legs are set in from the ends so nobody has to straddle one.',
+      pair: [['photo-1503387837-b154d5074bd2', 'A hand drawing a plan with a ruler on a wooden bench'], ['photo-1611021061285-16c871740efa', 'Wood shavings flying from a piece turning on a lathe']] },
+    { slug: 'walnut-wardrobe', title: 'Walnut wardrobe', wood: 'Black walnut, oiled', size: '190 × 100 × 58 cm', weeks: 16, year: 2025, img: 'photo-1558997519-83ea9252edf8', alt: 'A tall walnut wardrobe with two doors and two drawers on a herringbone floor',
+      line: 'Built for a bedroom with a sloping ceiling and no room for mistakes.',
+      body: 'Frame and panel doors with hand-cut dovetailed drawers. The handles are carved into the door edges, so there is nothing to catch on.',
+      pair: [['photo-1426927308491-6380b6a9936f', 'Hand tools hanging on the workshop wall'], ['photo-1503387837-b154d5074bd2', 'Drawing the plan at the bench']] },
+    { slug: 'elm-coffee-table', title: 'Elm coffee table', wood: 'Wych elm, waxed', size: '130 × 60 cm', weeks: 10, year: 2024, img: 'photo-1581428982868-e410dd047a90', alt: 'A thick live-edge elm coffee table on steel hairpin legs in front of a grey sofa',
+      line: 'One slab, left with its edge, on the lightest legs that would hold it.',
+      body: 'The elm came down in a storm two streets from the client\'s house. We dried it for three years before it came into the workshop.',
+      pair: [['photo-1611021061285-16c871740efa', 'Turning wood on the lathe'], ['photo-1426927308491-6380b6a9936f', 'The tool wall in the workshop']] },
+    { slug: 'oak-side-table', title: 'Side table with shelf', wood: 'Oak, oiled', size: '55 × 40 × 60 cm', weeks: 6, year: 2024, img: 'photo-1611486212557-88be5ff6f941', alt: 'A small wooden side table with a shelf of books, against a white wall',
+      line: 'A bedside table that slides over the bed for breakfast.',
+      body: 'Open on one side, with a slot for the books you are halfway through. Now one of the pieces I make most often.',
+      pair: [['photo-1530018607912-eff2daa1bac4', 'A slim wooden console with drawers and a small plant'], ['photo-1503387837-b154d5074bd2', 'Pencil drawing of the side table']] },
+    { slug: 'wall-desk', title: 'Wall desk and shelf', wood: 'Ash, white oil', size: '140 × 50 cm', weeks: 8, year: 2023, img: 'photo-1597072689227-8882273e8f6a', alt: 'A wooden desk and matching shelf fixed to a plaster wall, with a wooden chair',
+      line: 'A desk that floats, for a flat with no floor space to spare.',
+      body: 'Fixed into the wall on hidden steel brackets. The matching shelf sits exactly one arm\'s reach above it.',
+      pair: [['photo-1530018607912-eff2daa1bac4', 'A slim wooden console with drawers'], ['photo-1611021061285-16c871740efa', 'Shavings from the lathe']] },
+  ];
+
+  document.getElementById('stories').innerHTML = WORK.map((w) => `
+    <a class="story rv" href="#/work/${w.slug}">
+      <div class="ph">${pic(w.img, w.alt, '', '(max-width:900px) 100vw, 50vw')}</div>
+      <div><span class="lab muted">${w.year} · ${w.wood}</span><h3>${w.title}</h3><p>${w.line}</p><span class="lab">See the piece →</span></div>
+    </a>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="pp">
+      <a class="lab muted" href="#/pieces" style="text-decoration:none">← All pieces</a>
+      <div class="pp-head"><span class="lab muted">${w.year} · Made to commission</span><h1>${w.title}</h1></div>
+      <div class="ph pp-lead">${pic(w.img, w.alt)}</div>
+      <div class="pp-body">
+        <dl class="lab"><dt class="muted">Wood</dt><dd>${w.wood}</dd><dt class="muted">Size</dt><dd>${w.size}</dd><dt class="muted">Made in</dt><dd>${w.weeks} weeks</dd><dt class="muted">Maker</dt><dd>Tomas Reeve</dd></dl>
+        <div><p class="big">${w.line}</p><p class="muted" style="max-width:52ch">${w.body}</p>
+          <p style="margin-top:32px"><a class="btn fill" href="#/commission">Commission a piece</a></p></div>
+      </div>
+      <div class="pp-pair">${w.pair.map(([id, alt]) => `<div class="ph rv">${pic(id, alt, '', '(max-width:560px) 100vw, 50vw')}</div>`).join('')}</div>
+      <a class="next" href="#/work/${next.slug}"><span class="lab muted">Next piece</span><b>${next.title} →</b></a>
+    </div>`;
+
+  // Header sits over the hero photo on the home view only
+  const head = document.querySelector('header.top');
+  const sync = () => head.classList.toggle('solid', !document.querySelector('[data-view="work"]').hidden);
+  addEventListener('hashchange', () => setTimeout(sync, 0));
+  addEventListener('DOMContentLoaded', () => setTimeout(sync, 0));
+</script>
+</body>
+</html>

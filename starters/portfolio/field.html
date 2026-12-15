@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maren Holt · Landscape and travel photography</title>
+<meta name="description" content="Maren Holt photographs mountains, deserts and weather. Signed prints, image licensing and commissioned travel stories. Based in Tromsø.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300..600;1,300..400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #171716;
+    --muted: #8a8a85;
+    --line: #e6e6e2;
+    --sans: 'Inter Tight', system-ui, sans-serif;
+    --pad: clamp(20px, 5vw, 72px);
+    --sec: clamp(96px, 13vw, 184px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1.5px solid var(--ink); outline-offset: 4px; }
+  .lab { font: 500 11px/1.5 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  .ph { overflow: hidden; background: #f1f1ee; }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 26px var(--pad); }
+  .name { font: 500 13px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; }
+  header nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 34px); }
+  header nav a:not(.btn) { font: 400 12px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color 150ms ease; }
+  header nav a:not(.btn):hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; font: 500 11px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease); }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn:active { transform: scale(0.97); }
+  .btn.sm { padding: 10px 16px; }
+
+  /* Hero: one question, small photos scattered around it */
+  .scatter { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(12px, 2vw, 28px); padding: clamp(40px, 7vw, 96px) var(--pad) 0; align-items: start; }
+  .scatter h1 { grid-column: 3 / 11; grid-row: 2; margin: 0; padding: clamp(48px, 8vw, 120px) 0; text-align: center; font: 300 clamp(30px, 4.4vw, 62px)/1.12 var(--sans); letter-spacing: -0.025em; }
+  .scatter a { grid-column: var(--c); grid-row: var(--r); margin-top: var(--y, 0); text-decoration: none; }
+  .scatter .ph { aspect-ratio: var(--a, 4 / 5); }
+  .scatter .ph img { transition: transform 1200ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .scatter a:hover .ph img { transform: scale(1.03); } }
+  .scatter .lab { display: block; margin-top: 10px; }
+  .intro { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: var(--sec) var(--pad) 0; text-align: center; }
+  .intro p { margin: 0; max-width: 40ch; font-size: 19px; }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .sec-head h2 { margin: 0; font: 400 clamp(26px, 2.6vw, 36px)/1.1 var(--sans); letter-spacing: -0.02em; }
+
+  /* Series: hairline rows of text and photo */
+  .row { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(24px, 6vw, 96px); padding: clamp(36px, 5vw, 64px) 0; border-bottom: 1px solid var(--line); text-decoration: none; align-items: center; }
+  .row h3 { margin: 12px 0 10px; font: 400 clamp(26px, 2.8vw, 40px)/1.1 var(--sans); letter-spacing: -0.02em; }
+  .row p { margin: 0 0 20px; max-width: 38ch; color: #4d4d49; }
+  .row .ph { aspect-ratio: 3 / 2; }
+  .row .ph img { transition: transform 1200ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .row:hover .ph img { transform: scale(1.02); } }
+  .row .go { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+
+  /* Print shop */
+  .prints { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 4vw, 56px); margin-top: clamp(36px, 5vw, 64px); }
+  .print .ph { aspect-ratio: 4 / 5; margin-bottom: 16px; }
+  .print h3 { margin: 0 0 4px; font: 400 19px/1.3 var(--sans); }
+  .print p { margin: 0 0 16px; }
+  .sizes { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--line); }
+  .sizes div { padding: 18px 18px 0 0; }
+  .sizes div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+  .sizes b { display: block; margin-top: 6px; font: 400 26px/1.2 var(--sans); letter-spacing: -0.02em; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 7vw, 112px); align-items: center; }
+  .about .ph { aspect-ratio: 4 / 5; max-width: 420px; }
+  .about p { margin: 0 0 16px; max-width: 46ch; }
+  .services { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .services li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  blockquote { margin: var(--sec) auto 0; max-width: 30ch; text-align: center; font: 300 clamp(24px, 2.8vw, 38px)/1.3 var(--sans); letter-spacing: -0.02em; }
+  blockquote footer { margin-top: 20px; }
+
+  /* Order form */
+  .order { max-width: 760px; margin: 0 auto; }
+  .order .sec-head { justify-content: center; text-align: center; border: 0; flex-direction: column; align-items: center; gap: 8px; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; margin-top: 24px; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 500 11px/1.5 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #cfcfca; border-radius: 0; padding: 8px 0 10px; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23171716' stroke-width='1.2'/%3E%3C/svg%3E") right 2px center no-repeat; }
+  textarea { min-height: 90px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 10px; }
+  [data-done] { display: none; grid-column: 1 / -1; text-align: center; padding: 24px 0; }
+  [data-done] p { margin: 0; font: 300 clamp(24px, 2.6vw, 32px)/1.3 var(--sans); letter-spacing: -0.02em; }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer.site { margin-top: var(--sec); padding: 32px var(--pad) 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer.site a { text-decoration: none; }
+  footer.site a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Series page */
+  .sp-head { max-width: 900px; margin: 0 auto; padding: clamp(48px, 8vw, 120px) var(--pad) clamp(40px, 6vw, 80px); text-align: center; }
+  .sp-head h1 { margin: 16px 0 18px; font: 300 clamp(40px, 6vw, 88px)/1.02 var(--sans); letter-spacing: -0.035em; }
+  .sp-head p { margin: 0 auto; max-width: 44ch; font-size: 19px; color: #4d4d49; }
+  .sp-lead { padding: 0 var(--pad); }
+  .sp-lead .ph { aspect-ratio: 3 / 2; }
+  .sp-body { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(28px, 6vw, 96px); padding: clamp(64px, 9vw, 128px) var(--pad); }
+  .sp-body dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; margin: 0; align-content: start; }
+  .sp-body dd { margin: 0; }
+  .sp-body p { margin: 0 0 16px; max-width: 54ch; }
+  .sp-pair { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(16px, 4vw, 64px); padding: 0 var(--pad); align-items: end; }
+  .sp-pair .ph:first-child { aspect-ratio: 4 / 5; }
+  .sp-pair .ph:last-child { aspect-ratio: 3 / 2; margin-bottom: 12%; }
+  .next { display: block; margin: var(--sec) var(--pad) 0; padding-top: 22px; border-top: 1px solid var(--line); text-align: center; text-decoration: none; }
+  .next b { display: block; margin-top: 10px; font: 300 clamp(34px, 5vw, 72px)/1.05 var(--sans); letter-spacing: -0.03em; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(14px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 860px) {
+    .row, .about, .sp-body { grid-template-columns: 1fr; }
+    .row .ph { order: -1; }
+    .prints { grid-template-columns: 1fr 1fr; }
+    .prints .print:last-child { display: none; }
+  }
+  @media (max-width: 640px) {
+    .scatter h1 { grid-column: 1 / -1; padding: 40px 0; }
+    .scatter a { grid-column: span 5; grid-row: auto; margin-top: 0; }
+    .scatter a:nth-of-type(even) { grid-column: 8 / span 5; margin-top: 18vw; }
+    .scatter a:nth-of-type(n+3) { margin-bottom: 4vw; }
+    .prints, .sizes, form, .sp-pair { grid-template-columns: 1fr; }
+    .prints .print:last-child { display: block; }
+    .sizes div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); padding-bottom: 14px; }
+    header nav a.hide-sm { display: none; }
+  }
+</style>
+</head>
+<body data-site="Maren Holt" data-title="Maren Holt · Landscape and travel photography">
+
+<header class="top">
+  <a class="name" href="#/">Maren Holt</a>
+  <nav aria-label="Main">
+    <a href="#/series">Series</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a class="btn sm" href="#/prints">Buy a print</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="scatter" id="scatter">
+    <h1>Have you ever waited three days for one morning?</h1>
+  </div>
+
+  <div class="intro rv">
+    <p>I photograph mountains, deserts and weather, mostly far from the road. Signed prints, licensing and commissioned travel stories from Tromsø.</p>
+    <a class="btn" href="#/prints">Buy a print</a>
+  </div>
+
+  <section id="series" aria-labelledby="series-h">
+    <div class="sec-head"><h2 id="series-h">Series</h2><span class="lab muted">Five journeys, 2021 to 2026</span></div>
+    <div id="series-list"></div>
+  </section>
+
+  <section id="prints" aria-labelledby="prints-h">
+    <div class="sec-head"><h2 id="prints-h">Print shop</h2><span class="lab muted">Archival pigment on cotton rag · signed</span></div>
+    <div class="prints" id="print-grid"></div>
+    <div class="sizes lab">
+      <div><span class="muted">30 × 40 cm · open edition</span><b>€140</b></div>
+      <div><span class="muted">50 × 70 cm · edition of 30</span><b>€320</b></div>
+      <div><span class="muted">80 × 110 cm · edition of 8</span><b>€840</b></div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div class="ph rv"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=1000&q=80&auto=format&fit=crop" alt="Portrait of Maren Holt by a lake, mountains soft in the background" loading="lazy"></div>
+      <div>
+        <span class="lab muted">About</span>
+        <h2 id="about-h" style="margin:12px 0 18px;font:400 clamp(26px,2.6vw,36px)/1.15 var(--sans);letter-spacing:-0.02em">I go back to the same places until the weather says yes.</h2>
+        <p>Twelve years on the road, four continents, one camera bag that fits under a plane seat. I shoot slowly and print everything myself in a small studio above the harbour.</p>
+        <ul class="services lab">
+          <li><span>Image licensing</span><span class="muted">from €350</span></li>
+          <li><span>Commissioned travel story</span><span class="muted">from €1,200 a day</span></li>
+          <li><span>Print for interiors and hotels</span><span class="muted">quoted</span></li>
+        </ul>
+      </div>
+    </div>
+    <blockquote class="rv">The print arrived wrapped like a gift. It's the first thing people ask about when they walk in.<footer class="lab muted">Hanne Lund · Bought “Still Water, 6:40”</footer></blockquote>
+  </section>
+
+  <section id="order" aria-labelledby="order-h">
+    <div class="order">
+      <div class="sec-head"><span class="lab muted">Printed to order in 2 weeks</span><h2 id="order-h">Buy a print</h2></div>
+      <form data-enquire novalidate>
+        <div class="f"><label for="o-name">Name</label><input id="o-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="o-email">Email</label><input id="o-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="o-print">Print</label><select id="o-print" name="print" required><option value="">Choose a print</option></select></div>
+        <div class="f"><label for="o-size">Size</label><select id="o-size" name="size" required><option value="">Choose a size</option><option>30 × 40 cm · €140</option><option>50 × 70 cm · €320</option><option>80 × 110 cm · €840</option></select></div>
+        <div class="f full"><label for="o-ship">Ship to</label><input id="o-ship" name="country" autocomplete="country-name" placeholder="Country" required></div>
+        <div class="form-foot"><button class="btn" type="submit">Buy a print</button><span class="lab muted">I'll email a payment link</span></div>
+        <div data-done tabindex="-1" role="status"><p>Thank you, <span data-name></span>. Your payment link is on its way.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer class="site lab">
+  <span>© 2026 Maren Holt · Tromsø</span>
+  <span><a href="#">Instagram</a> · <a href="mailto:studio@example.com">studio@example.com</a></span>
+  <span class="muted">Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'still-water', title: 'Still Water', place: 'South Island, New Zealand', year: 2025, img: 'photo-1494500764479-0c8f2919a3d8', alt: 'A lone tree standing in a still lake under a violet dawn sky',
+      line: 'Nine dawns at the same lake, waiting for the wind to drop.',
+      body: ['The lake is famous, so I went in winter when nobody else does. For eight mornings the surface was broken by wind. On the ninth it went flat at 6:40 and stayed that way for four minutes.', 'The series is about patience more than place: one tree, one shoreline, the same tripod holes in the gravel every day.'],
+      pair: [['photo-1493246507139-91e8fad9978e', 'Red peaks reflected in a turquoise mountain lake'], ['photo-1483728642387-6c3bdd6c93e5', 'Snow peaks under a cold teal sky']], kit: 'Medium format, one lens', days: '9 days' },
+    { slug: 'high-passes', title: 'High Passes', place: 'Dolomites, Italy', year: 2024, img: 'photo-1476514525535-07fb3b4ae5f1', alt: 'A wooden rowing boat on a green alpine lake below grey mountains',
+      line: 'Hut to hut across the passes, with everything on my back.',
+      body: ['Eleven days walking between mountain huts, starting before light each morning to reach the ridge before the cloud came up.', 'I carried one camera and twelve rolls of film. The boat picture was taken on the rest day, the only one without a pass to climb.'],
+      pair: [['photo-1501785888041-af3ef285b470', 'A turquoise lake framed by steep wooded cliffs'], ['photo-1464822759023-fed622ff2c3b', 'A wide valley of pines below snow-streaked mountains']], kit: '35 mm film', days: '11 days' },
+    { slug: 'dry-country', title: 'Dry Country', place: 'Colorado Plateau, USA', year: 2023, img: 'photo-1509316785289-025f5b846b35', alt: 'Red sandstone buttes rising from a flat desert under a blue sky',
+      line: 'Two thousand miles of desert roads, photographed only at the edges of the day.',
+      body: ['Midday in the desert is flat and white, so I slept through it in the van and worked from four in the morning and again after six.', 'The colours here are the most requested prints in the shop. People say they make a cold room feel warmer.'],
+      pair: [['photo-1473580044384-7ba9967e16a0', 'Rippled sand dunes with footprints under a hazy sun'], ['photo-1500530855697-b586d89ba3ee', 'An empty desert highway between red rock walls']], kit: 'Medium format', days: '3 weeks' },
+    { slug: 'fog-weeks', title: 'Fog Weeks', place: 'Northern Norway', year: 2022, img: 'photo-1418065460487-3e41a6c84dc5', alt: 'Dark pine forest disappearing into thick white fog',
+      line: 'The autumn the fog came in and didn’t leave, a few hours from home.',
+      body: ['I had planned to travel that autumn. Then the fog arrived in September and I stayed, walking the same forest road every morning for five weeks.', 'This is the quietest series I have made, and the one I hang in my own house.'],
+      pair: [['photo-1469474968028-56623f02e42e', 'Sunlight breaking over misty hills and rocks'], ['photo-1500534314209-a25ddb2bd429', 'Layers of blue hills fading into a peach sky']], kit: 'Medium format', days: '5 weeks' },
+    { slug: 'above-cloud', title: 'Above the Cloud', place: 'Bernese Alps, Switzerland', year: 2021, img: 'photo-1506905925346-21bda4d32df4', alt: 'Snowy peaks rising above a sea of cloud at sunset',
+      line: 'A cloud inversion, a night in a bivouac, and a sunrise above all of it.',
+      body: ['The forecast gave a sixty per cent chance of an inversion. I carried a bivouac bag to the ridge and woke at four to a valley filled with cloud.', 'It cleared by nine. Everything in this series was made in those five hours.'],
+      pair: [['photo-1504893524553-b855bce32c67', 'A deep green canyon with a river at the bottom'], ['photo-1483728642387-6c3bdd6c93e5', 'Snow peaks under a teal sky']], kit: '35 mm digital', days: '2 days' },
+  ];
+
+  // Hero scatter: [grid columns, row, top offset, aspect]
+  const SCATTER = [['1 / 3', 1, '6vw', '4 / 5'], ['5 / 8', 1, '0', '3 / 2'], ['10 / 12', 1, '9vw', '4 / 5'], ['2 / 4', 3, '0', '3 / 2'], ['7 / 9', 3, '5vw', '4 / 5'], ['11 / 13', 3, '1vw', '1 / 1']];
+  const pool = [WORK[0], WORK[1], WORK[2], WORK[3], WORK[4], { ...WORK[3], img: 'photo-1500534314209-a25ddb2bd429', alt: 'Layers of blue hills fading into a peach sky' }];
+  document.getElementById('scatter').insertAdjacentHTML('beforeend', SCATTER.map(([c, r, y, a], n) => {
+    const w = pool[n];
+    return `<a class="rv" href="#/work/${w.slug}" style="--c:${c};--r:${r};--y:${y};--a:${a}"><div class="ph">${pic(w.img, w.alt, '', '(max-width:640px) 45vw, 20vw')}</div><span class="lab muted">${w.place}</span></a>`;
+  }).join(''));
+
+  document.getElementById('series-list').innerHTML = WORK.map((w, i) => `
+    <a class="row rv" href="#/work/${w.slug}">
+      <div><span class="lab muted">${String(i + 1).padStart(2, '0')} · ${w.place} · ${w.year}</span><h3>${w.title}</h3><p>${w.line}</p><span class="lab go">View series</span></div>
+      <div class="ph">${pic(w.img, w.alt, '', '(max-width:860px) 100vw, 55vw')}</div>
+    </a>`).join('');
+
+  const PRINTS = [[0, 'Still Water, 6:40'], [2, 'Dry Country, No. 4'], [3, 'Fog Weeks, Road']];
+  document.getElementById('print-grid').innerHTML = PRINTS.map(([i, t]) => `
+    <div class="print rv"><div class="ph">${pic(WORK[i].img, WORK[i].alt, '', '(max-width:640px) 100vw, 30vw')}</div>
+      <h3>${t}</h3><p class="lab muted">From €140</p><a class="btn sm" href="#/order" data-print="${t}">Buy a print</a></div>`).join('');
+  const sel = document.getElementById('o-print');
+  sel.insertAdjacentHTML('beforeend', PRINTS.map(([, t]) => `<option>${t}</option>`).join(''));
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-print]'); if (b) sel.value = b.dataset.print; });
+
+  window.renderWork = (w, next) => `
+    <div class="sp-head">
+      <a class="lab muted" href="#/series" style="text-decoration:none">← All series</a>
+      <h1>${w.title}</h1>
+      <p>${w.line}</p>
+    </div>
+    <div class="sp-lead"><div class="ph">${pic(w.img, w.alt)}</div></div>
+    <div class="sp-body">
+      <dl class="lab"><dt class="muted">Place</dt><dd>${w.place}</dd><dt class="muted">Year</dt><dd>${w.year}</dd>
+        <dt class="muted">Time there</dt><dd>${w.days}</dd><dt class="muted">Camera</dt><dd>${w.kit}</dd><dt class="muted">Prints</dt><dd>From €140</dd></dl>
+      <div>${w.body.map((p) => `<p>${p}</p>`).join('')}<p style="margin-top:28px"><a class="btn" href="#/order">Buy a print</a></p></div>
+    </div>
+    <div class="sp-pair">${w.pair.map(([id, alt]) => `<div class="ph rv">${pic(id, alt, '', '(max-width:640px) 100vw, 50vw')}</div>`).join('')}</div>
+    <a class="next" href="#/work/${next.slug}"><span class="lab muted">Next series · ${next.place}</span><b>${next.title} →</b></a>`;
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio starters · 30 directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light dark; --bg: #f7f6f3; --card: #fff; --text: #1c1b19; --muted: #74716b; --line: #e6e3dd; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161615; --card: #1e1e1c; --text: #eeece8; --muted: #9a968e; --line: #2e2d2a; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 15px/1.5 Inter, system-ui, sans-serif; }
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 32px clamp(16px, 3vw, 40px) 64px; }
+  h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .sub { margin: 4px 0 28px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: #ddd; }
+  .shot iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .meta { padding: 16px 18px 18px; display: grid; gap: 10px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .row h2 { margin: 0; font-size: 17px; font-weight: 600; }
+  .row span { color: var(--muted); }
+  dl { display: grid; grid-template-columns: 88px 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  .sw { display: flex; gap: 4px; }
+  .sw i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); }
+  .acts { display: flex; gap: 8px; }
+  .pill { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .pill:hover { border-color: var(--text); }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Portfolio starters: 30 directions</h1>
+  <p class="sub">One per sub-type. 1 to 3 are built as block themes. Each has a home page, a project page and a working enquiry form. Photos are Unsplash stand-ins.</p>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+  const S = [
+    {"file": "studio.html", "name": "Studio", "who": "Designer or small studio", "mood": "Bright, giant wordmark, case studies", "type": "Geist, Geist Mono, Instrument Serif italic", "sw": ["#fafaf7", "#111110", "#ff3b1f"], "verb": "Start a project", "work": "kilde"},
+    {"file": "darkroom.html", "name": "Darkroom", "who": "Photographer (portrait, wedding)", "mood": "Dark, cinematic, full-bleed", "type": "Archivo Condensed, IBM Plex Mono, Newsreader italic", "sw": ["#0d0d0c", "#ece9e2", "#e7b24c"], "verb": "Book a shoot", "work": "quiet-faces"},
+    {"file": "catalogue.html", "name": "Catalogue", "who": "Artist with a print shop", "mood": "Numbered works, label cards, riso colours", "type": "Bricolage Grotesque Condensed, DM Mono", "sw": ["#f2efe6", "#161514", "#ff4fa3", "#1f5fd1"], "verb": "Add to bag, Commission", "work": "harbour"},
+    {"file": "frame.html", "name": "Frame", "who": "Film director and cinematographer", "mood": "Widescreen, patient, end-credits quiet", "type": "Cormorant Garamond, Barlow Condensed", "sw": ["#050505", "#efe8dc", "#d8452b"], "verb": "Contact representation", "work": "salt-road"},
+    {"file": "contact-sheet.html", "name": "Contact sheet", "who": "Documentary and street photographer", "mood": "Black and white, archival, nocturnal", "type": "Libre Franklin, Courier Prime, Permanent Marker", "sw": ["#f2f1ec", "#0e0e0e", "#d32a1e"], "verb": "Buy a print", "work": "last-trains"},
+    {"file": "stage.html", "name": "Stage", "who": "Choreographer and dancer", "mood": "Kinetic, bold, riso-poster blue", "type": "Unbounded, Hanken Grotesk", "sw": ["#f2ede3", "#2323c4", "#ff6a4d"], "verb": "See upcoming dates", "work": "undertow"},
+    {"file": "mural.html", "name": "Mural", "who": "Muralist and street artist", "mood": "Loud, spray-paint, big walls", "type": "Bungee, Rubik", "sw": ["#121211", "#c8ff2e", "#ff3d8b"], "verb": "Commission a wall", "work": "the-listener"},
+    {"file": "atelier.html", "name": "Atelier", "who": "Fashion and portrait photographer", "mood": "Quiet, editorial, confident grotesk", "type": "Inter Tight", "sw": ["#f4f1eb", "#161513", "#dcd7cd"], "verb": "Book a session", "work": "lace-and-light"},
+    {"file": "still.html", "name": "Still", "who": "Still-life and product photographer", "mood": "Calm, warm, considered stone", "type": "Cormorant Garamond, Inter", "sw": ["#ece7df", "#2b2723", "#cec6b9"], "verb": "Inquire", "work": "halden-ceramics"},
+    {"file": "muse.html", "name": "Muse", "who": "Portrait photographer and art director", "mood": "Soft, romantic, poised Didone", "type": "Bodoni Moda, Jost", "sw": ["#f4e1da", "#1f3a2c", "#dfe5cc"], "verb": "Book me", "work": "pink-room"},
+    {"file": "field.html", "name": "Field", "who": "Landscape and travel photographer", "mood": "Airy, quiet, patient, white", "type": "Inter Tight", "sw": ["#ffffff", "#171716", "#8a8a85"], "verb": "Buy a print", "work": "still-water"},
+    {"file": "plaster.html", "name": "Plaster", "who": "Decorative painter and limewash specialist", "mood": "Warm, chalky, calm, crafted", "type": "Instrument Serif, Instrument Sans", "sw": ["#e8e4de", "#2a2723", "#b0553a"], "verb": "Request a quote", "work": "ochre-study"},
+    {"file": "noir.html", "name": "Noir", "who": "Fashion and music photographer", "mood": "Dark, cinematic, editorial, hushed", "type": "Archivo", "sw": ["#0a0a0a", "#ece9e4", "#1e1d1c"], "verb": "Contact", "work": "velvet-arcade"},
+    {"file": "editor.html", "name": "Editor", "who": "Fashion stylist", "mood": "Vivid, single-colour, editorial confidence", "type": "Bodoni Moda, Archivo", "sw": ["#ecebe8", "#c2320e", "#e3b3a5"], "verb": "Get in touch", "work": "hollis-mare-ss27"},
+    {"file": "hearth.html", "name": "Hearth", "who": "Interior designer", "mood": "Warm, calm, quietly elegant", "type": "Newsreader, Instrument Sans", "sw": ["#f5f0e8", "#2e2823", "#8c4f32"], "verb": "Book a consultation", "work": "orchard-lane"},
+    {"file": "form.html", "name": "Form", "who": "Architecture practice", "mood": "White, precise, monochrome restraint", "type": "Inter Tight", "sw": ["#ffffff", "#121212", "#7a7a78"], "verb": "Discuss a project", "work": "chapel-cloister"},
+    {"file": "index-studio.html", "name": "Index", "who": "Independent graphic designer", "mood": "Text-led, quiet, typographic, precise", "type": "Inter Tight", "sw": ["#f4f3ef", "#111111", "#ff4f1f"], "verb": "Start a project", "work": "oster-ferments"},
+    {"file": "north.html", "name": "North", "who": "Small branding agency", "mood": "Cool, confident, spacious, considered", "type": "Instrument Sans", "sw": ["#f5f6f7", "#10151b", "#48698a"], "verb": "Start a conversation", "work": "halden-skin"},
+    {"file": "vow.html", "name": "Vow", "who": "Wedding photographer", "mood": "Airy, soft, romantic, unhurried", "type": "Cormorant, Jost", "sw": ["#faf8f5", "#2b2725", "#b49678"], "verb": "Check availability", "work": "elin-and-tom"},
+    {"file": "plate.html", "name": "Plate", "who": "Food photographer and stylist", "mood": "Cream, calm, appetising, editorial", "type": "Newsreader, Inter", "sw": ["#f5f0e6", "#2b2723", "#9a4f32"], "verb": "Book a shoot", "work": "harbour-table"},
+    {"file": "clay.html", "name": "Clay", "who": "Ceramicist with an online shop", "mood": "Quiet, sandy, product-led, tactile", "type": "Manrope", "sw": ["#ede6da", "#3a332b", "#a4643f"], "verb": "Shop the collection", "work": "chalk"},
+    {"file": "bench.html", "name": "Bench", "who": "Furniture maker", "mood": "Warm wood, crafted, unhurried", "type": "Libre Caslon Text, Work Sans", "sw": ["#efe8dd", "#2c241d", "#7a4a2a"], "verb": "Commission a piece", "work": "ash-dining-table"},
+    {"file": "stem.html", "name": "Stem", "who": "Floral designer for events", "mood": "Deep green, soft, garden-romantic", "type": "Cormorant Garamond, Jost", "sw": ["#1e3a2f", "#efe9dc", "#2a4a3c"], "verb": "Inquire about your date", "work": "orchard-wedding"},
+    {"file": "canvas.html", "name": "Canvas", "who": "Painter and fine artist", "mood": "White gallery, quiet, wall-label precise", "type": "Instrument Serif, Inter", "sw": ["#ffffff", "#161616", "#c8322b"], "verb": "Enquire about a work", "work": "north-water"},
+    {"file": "line.html", "name": "Line", "who": "Illustrator", "mood": "Bright, witty, white-walled print room", "type": "Fraunces, DM Sans", "sw": ["#ffffff", "#141414", "#ff5a36"], "verb": "Commission work", "work": "garden-birds"},
+    {"file": "motion.html", "name": "Motion", "who": "Videographer and filmmaker", "mood": "Quiet, cinematic, golden-hour restraint", "type": "Archivo", "sw": ["#0d0d0c", "#ecebe5", "#8b8a84"], "verb": "Book a film", "work": "high-ground"},
+    {"file": "sound.html", "name": "Sound", "who": "Musician and composer", "mood": "Warm, dark, hushed and intimate", "type": "Instrument Serif, Instrument Sans", "sw": ["#15120f", "#efe4d2", "#d08a5c"], "verb": "Booking enquiries", "work": "low-weather"},
+    {"file": "face.html", "name": "Face", "who": "Model and actor", "mood": "Fine Didone comp card elegance", "type": "Bodoni Moda, Jost", "sw": ["#f4f1ec", "#1d1b19", "#8a8279"], "verb": "Contact my agent", "work": "lakeside"},
+    {"file": "author.html", "name": "Author", "who": "Novelist", "mood": "Quiet, literary, coastal paper warmth", "type": "Newsreader", "sw": ["#f5f0e8", "#1f1b17", "#7b2f24"], "verb": "Join the newsletter", "work": "the-salt-orchard"},
+    {"file": "salon.html", "name": "Salon", "who": "Hair and makeup artist", "mood": "Soft, polished, high-contrast elegance", "type": "Italiana, Jost", "sw": ["#f6f2ee", "#1d1a18", "#a35d4e"], "verb": "Book an appointment", "work": "garden-bride"},
+  ];
+  document.getElementById('grid').innerHTML = S.map((s, i) => `
+    <article class="card">
+      <div class="shot"><iframe src="${s.file}" title="${s.name} preview" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="meta">
+        <div class="row"><h2>${i + 1}. ${s.name}</h2><span>${s.who}</span></div>
+        <dl><dt>Mood</dt><dd>${s.mood}</dd><dt>Type</dt><dd>${s.type}</dd><dt>Main action</dt><dd>${s.verb}</dd>
+          <dt>Palette</dt><dd class="sw">${s.sw.map((c) => `<i style="background:${c}"></i>`).join('')}</dd></dl>
+        <div class="acts"><a class="pill" href="${s.file}">Open</a><a class="pill" href="${s.file}#/work/${s.work}">Project page</a></div>
+      </div>
+    </article>`).join('');
+  const fit = () => document.querySelectorAll('.shot').forEach((el) => {
+    el.querySelector('iframe').style.transform = `scale(${el.clientWidth / 1440})`;
+  });
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odette Vale · Hair and makeup</title>
+<meta name="description" content="Odette Vale is a hair and makeup artist in Lisbon for weddings, editorials and evenings out. Book an appointment at the studio or on location.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f2ee;
+    --ink: #1d1a18;
+    --muted: #7a716b;
+    --line: #ddd5ce;
+    --accent: #a35d4e;
+    --display: 'Italiana', 'Didot', serif;
+    --sans: 'Jost', system-ui, sans-serif;
+    --pad: clamp(20px, 5vw, 72px);
+    --sec: clamp(96px, 13vw, 180px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 300 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
+  .lab { font: 400 11px/1.4 var(--sans); letter-spacing: 0.24em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  .ph { overflow: hidden; background: var(--line); }
+
+  header.top { position: absolute; z-index: 5; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px var(--pad); color: #fff; }
+  .name { font: 400 12px/1 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; text-decoration: none; }
+  header nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 34px); }
+  header nav a:not(.btn) { font: 400 11px/1 var(--sans); letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none; opacity: 0.85; transition: opacity 150ms ease; }
+  header nav a:not(.btn):hover { opacity: 1; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 999px; font: 400 11px/1 var(--sans); letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease); }
+  .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .btn:active { transform: scale(0.98); }
+  .btn.fill { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .btn.fill:hover { background: var(--accent); border-color: var(--accent); }
+  header .btn { padding: 11px 18px; }
+  header .btn:hover { background: #fff; border-color: #fff; color: var(--ink); }
+
+  /* Hero: giant name over a full-width portrait */
+  .hero { position: relative; height: min(100svh, 980px); min-height: 520px; color: #fff; }
+  .hero img { filter: saturate(0.92); }
+  .hero::after { content: ''; position: absolute; inset: 0; background: rgba(20, 16, 14, 0.18); }
+  .hero h1 { position: absolute; z-index: 2; left: 0; right: 0; bottom: clamp(18px, 3vw, 40px); margin: 0; text-align: center; font: 400 clamp(56px, 16vw, 300px)/0.82 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
+  .intro { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: end; padding: clamp(40px, 6vw, 80px) var(--pad) 0; }
+  .intro p { margin: 0; max-width: 30ch; font: 400 clamp(26px, 3vw, 44px)/1.2 var(--display); }
+  .intro .acts { justify-self: end; display: flex; flex-wrap: wrap; gap: 12px; }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+  .sec-head h2 { margin: 0; font: 400 clamp(44px, 6vw, 96px)/1 var(--display); }
+
+  /* Portfolio */
+  .looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); }
+  .look { text-decoration: none; }
+  .look:nth-child(3n + 2) { margin-top: clamp(40px, 6vw, 96px); }
+  .look .ph { aspect-ratio: 4 / 5; }
+  .look img { transition: transform 1000ms var(--ease); }
+  .look h3 { margin: 16px 0 2px; font: 400 26px/1.1 var(--display); }
+  @media (hover: hover) and (pointer: fine) { .look:hover img { transform: scale(1.03); } }
+
+  /* Services menu */
+  .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 6vw, 100px); }
+  .menu h3 { margin: 0 0 8px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); font: 400 30px/1 var(--display); }
+  .menu ul { list-style: none; margin: 0 0 40px; padding: 0; }
+  .menu li { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .menu b { font-weight: 400; font-size: 18px; }
+  .menu .dur { color: var(--muted); font-size: 15px; }
+  .menu .pr { min-width: 64px; text-align: right; font-weight: 400; }
+  .menu li small { grid-column: 1 / -1; color: var(--muted); font-size: 15px; }
+  .menu-note { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .wide { margin: var(--sec) 0 0; aspect-ratio: 21 / 9; }
+  .praise { padding: var(--sec) var(--pad) 0; text-align: center; }
+  .praise blockquote { margin: 0 auto; max-width: 22ch; font: 400 clamp(32px, 4.4vw, 66px)/1.15 var(--display); }
+  .praise figcaption { margin-top: 26px; }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 110px); align-items: center; }
+  .about .ph { aspect-ratio: 4 / 5; }
+  .about h2 { margin: 0 0 22px; font: 400 clamp(40px, 4.6vw, 72px)/1.02 var(--display); }
+  .about p { max-width: 44ch; margin: 0 0 16px; }
+
+  /* Booking */
+  .book { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(28px, 6vw, 110px); padding-bottom: var(--sec); }
+  .book h2 { margin: 0 0 18px; font: 400 clamp(44px, 5.4vw, 88px)/1 var(--display); }
+  .book p { margin: 0 0 14px; max-width: 34ch; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; }
+  .f { display: grid; gap: 6px; } .f.full { grid-column: 1 / -1; }
+  label { font: 400 11px/1.5 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: 300 17px/1.4 var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #bdb2a9; border-radius: 0; padding: 8px 0 10px; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231d1a18' stroke-width='1.2'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  textarea { min-height: 100px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 6px; }
+  [data-done] { display: none; grid-column: 1 / -1; }
+  [data-done] p { margin: 0; font: 400 clamp(30px, 3.4vw, 46px)/1.15 var(--display); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer { padding: 36px var(--pad) 44px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+  footer a { text-decoration: none; } footer a:hover { color: var(--accent); }
+
+  /* Look page */
+  .lp-head { position: relative; height: min(92svh, 900px); min-height: 480px; color: #fff; }
+  .lp-head::after { content: ''; position: absolute; inset: 0; background: rgba(20, 16, 14, 0.2); }
+  .lp-head .t { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(24px, 4vw, 56px); }
+  .lp-head h1 { margin: 10px 0 0; font: 400 clamp(56px, 11vw, 180px)/0.9 var(--display); }
+  .lp-body { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(28px, 6vw, 110px); padding: var(--sec) var(--pad) 0; }
+  .lp-body dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 22px; margin: 0; align-content: start; }
+  .lp-body dd { margin: 0; }
+  .lp-body .big { margin: 0 0 20px; font: 400 clamp(28px, 2.8vw, 40px)/1.2 var(--display); }
+  .lp-body p { max-width: 52ch; }
+  .lp-pics { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 40px); padding: var(--sec) var(--pad) 0; }
+  .lp-pics .ph { aspect-ratio: 4 / 5; }
+  .next { display: block; margin: var(--sec) var(--pad) 0; padding-top: 22px; border-top: 1px solid var(--ink); text-decoration: none; text-align: center; }
+  .next b { display: block; margin-top: 10px; font: 400 clamp(44px, 8vw, 128px)/1 var(--display); transition: color 160ms ease; }
+  .next:hover b { color: var(--accent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(16px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+    .js .hero h1 { animation: rise 1400ms var(--ease) 200ms both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+  }
+  @media (max-width: 900px) {
+    .intro, .menu, .about, .book, .lp-body { grid-template-columns: 1fr; }
+    .intro .acts { justify-self: start; }
+    .looks { grid-template-columns: 1fr 1fr; }
+    .look:nth-child(3n + 2) { margin-top: 0; }
+    .look:nth-child(even) { margin-top: 48px; }
+    .wide { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 560px) {
+    header nav a.hide-sm { display: none; }
+    .looks, form, .lp-pics { grid-template-columns: 1fr; }
+    .look:nth-child(even) { margin-top: 0; }
+    .menu li { grid-template-columns: 1fr auto; }
+    .menu .dur { grid-column: 1; grid-row: 2; }
+    .menu .pr { grid-column: 2; grid-row: 1; }
+  }
+</style>
+</head>
+<body data-site="Odette Vale" data-title="Odette Vale · Hair and makeup">
+
+<header class="top">
+  <a class="name" href="#/">Odette Vale</a>
+  <nav aria-label="Main">
+    <a class="hide-sm" href="#/portfolio">Portfolio</a>
+    <a href="#/services">Services</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a class="btn" href="#/book">Book</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=2200&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1080&q=80&auto=format&fit=crop 1080w, https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1600&q=80&auto=format&fit=crop 1600w, https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=2400&q=80&auto=format&fit=crop 2400w" sizes="100vw" alt="Close-up of a woman's face as liner is drawn along her eyelid, with soft pink lips" fetchpriority="high">
+    <h1>Odette Vale</h1>
+  </div>
+
+  <div class="intro">
+    <p class="rv">Hair and makeup in Lisbon for weddings, editorials and evenings that deserve it.</p>
+    <div class="acts rv"><a class="btn fill" href="#/book">Book an appointment</a><a class="btn" href="#/services">View services</a></div>
+  </div>
+
+  <section id="portfolio" aria-labelledby="pf-h">
+    <div class="sec-head"><h2 id="pf-h">Portfolio</h2><span class="lab muted">Bridal · Editorial · Evening</span></div>
+    <div class="looks" id="looks"></div>
+  </section>
+
+  <section id="services" aria-labelledby="sv-h">
+    <div class="sec-head"><h2 id="sv-h">Services</h2><span class="lab muted">Studio in Príncipe Real or on location</span></div>
+    <div class="menu">
+      <div class="rv">
+        <h3>Hair</h3>
+        <ul>
+          <li><b>Blow-dry and style</b><span class="dur">45 min</span><span class="pr">€55</span></li>
+          <li><b>Cut and finish</b><span class="dur">1 h</span><span class="pr">€80</span></li>
+          <li><b>Event updo</b><span class="dur">1 h 15</span><span class="pr">€95</span><small>Braids, chignons and soft pinned waves.</small></li>
+          <li><b>Colour and gloss</b><span class="dur">2 h 30</span><span class="pr">from €160</span></li>
+        </ul>
+      </div>
+      <div class="rv">
+        <h3>Makeup</h3>
+        <ul>
+          <li><b>Day makeup</b><span class="dur">45 min</span><span class="pr">€70</span></li>
+          <li><b>Evening makeup</b><span class="dur">1 h</span><span class="pr">€90</span><small>Lashes included.</small></li>
+          <li><b>Makeup lesson</b><span class="dur">1 h 30</span><span class="pr">€120</span><small>Your own kit, your own face, a written routine to keep.</small></li>
+          <li><b>Bridal hair and makeup</b><span class="dur">3 h</span><span class="pr">from €420</span><small>Includes a trial and touch-ups until the first dance.</small></li>
+        </ul>
+      </div>
+    </div>
+    <p class="menu-note rv">On-location visits in Lisbon add €40. Bridal parties of four or more get the bride's trial free.</p>
+  </section>
+
+  <div class="ph wide rv"><img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=2200&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1080&q=80&auto=format&fit=crop 1080w, https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=2200&q=80&auto=format&fit=crop 2200w" sizes="100vw" alt="A bright salon with rose velvet chairs facing a long mirror" loading="lazy"></div>
+
+  <figure class="praise rv" style="margin:0">
+    <blockquote>“I cried twice on my wedding day and my makeup didn't move once.”</blockquote>
+    <figcaption class="lab muted">Marta S. · Bride, Sintra, June 2026</figcaption>
+  </figure>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div class="ph rv"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1400&q=80&auto=format&fit=crop" alt="Odette blow-drying a client's hair in a light-filled salon" loading="lazy"></div>
+      <div class="rv">
+        <span class="lab muted">About</span>
+        <h2 id="about-h">You, on a very good day.</h2>
+        <p>I trained in Paris, worked backstage at fashion weeks for six years, and opened my own small studio in Lisbon in 2021.</p>
+        <p>Most of my clients aren't models. They're brides, people with a big speech to give, and friends who want to feel brilliant for one night. I listen first, then I work quickly and quietly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" aria-labelledby="book-h">
+    <div class="book">
+      <div class="rv">
+        <h2 id="book-h">Book an appointment</h2>
+        <p>Tell me what you need and when. I'll confirm a time within one working day.</p>
+        <p class="lab muted">Tue to Sat · 9:00 to 19:00<br>Rua da Escola 14, Lisbon</p>
+      </div>
+      <form data-enquire novalidate aria-label="Appointment request">
+        <div class="f"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="b-svc">Service</label>
+          <select id="b-svc" name="service" required><option value="">Choose one</option><option>Blow-dry and style</option><option>Cut and finish</option><option>Event updo</option><option>Colour and gloss</option><option>Day makeup</option><option>Evening makeup</option><option>Makeup lesson</option><option>Bridal hair and makeup</option></select></div>
+        <div class="f"><label for="b-date">Preferred date</label><input id="b-date" name="date" type="date" required></div>
+        <div class="f full"><label for="b-msg">Anything I should know</label><textarea id="b-msg" name="message" placeholder="The occasion, your hair type, a photo you love, or allergies."></textarea></div>
+        <div class="form-foot"><button class="btn fill" type="submit">Request appointment</button><span class="lab muted">No payment needed now</span></div>
+        <div data-done tabindex="-1" role="status"><p>Thank you, <span data-name></span>. I'll confirm your time by tomorrow.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer class="lab">
+  <span>© 2026 Odette Vale</span>
+  <span><a href="#">Instagram</a> · <a href="mailto:hello@example.com">hello@example.com</a></span>
+  <span class="muted">Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'garden-bride', title: 'Garden Bride', kind: 'Bridal', year: 2026, img: 'photo-1531746020798-e6953c6e8e04', alt: 'Bride with a high soft bun, feathered brows and bare, dewy skin',
+      line: 'A high, loose bun and skin that looked like skin, for an outdoor wedding in thirty-degree heat.',
+      body: 'We did two trials to get the bun loose enough to look effortless and secure enough for dancing. Makeup was waterproof underneath and barely there on top.',
+      credits: [['Client', 'Inês R., bride'], ['Location', 'Quinta do Lago Verde'], ['Photography', 'Rui Amaral']],
+      pics: [['photo-1516975080664-ed2fc6a32937', 'Makeup brushes standing in a cup on a dressing table'], ['photo-1596462502278-27bfdc403348', 'Blush, brushes and a rose lipstick laid out on peach paper']] },
+    { slug: 'soft-volume', title: 'Soft Volume', kind: 'Editorial', year: 2026, img: 'photo-1519699047748-de8e457a634e', alt: 'Woman with full natural curls against a pink backdrop',
+      line: 'Natural texture, defined and lifted, for a spring beauty story.',
+      body: 'No heat at all. Curls were set with cream and diffused, then shaped by hand on set between every frame. Skin was kept glowing with one cream highlighter.',
+      credits: [['Magazine', 'Maré Quarterly'], ['Photography', 'Joana Prates'], ['Styling', 'Teo Marques']],
+      pics: [['photo-1515377905703-c4788e51af15', 'A hand holding a dropper of facial oil in low light'], ['photo-1522337360788-8b13dee7a37e', 'Long brown waves seen from behind against a pink wall']] },
+    { slug: 'blue-hour', title: 'Blue Hour', kind: 'Editorial', year: 2025, img: 'photo-1534528741775-53994a69daeb', alt: 'Woman with slicked-back hair and clean skin in cool blue light',
+      line: 'Slicked hair and almost nothing else, shot in cold coloured light.',
+      body: 'The brief was "no makeup that shows". That meant an hour on skin alone, then brows brushed up and lips blotted so the light could do the rest.',
+      credits: [['Client', 'Lumen Skincare campaign'], ['Photography', 'Ana Ferraz'], ['Hair and makeup', 'Odette Vale']],
+      pics: [['photo-1596462502278-27bfdc403348', 'Makeup laid out on peach paper'], ['photo-1516975080664-ed2fc6a32937', 'Brushes in a cup on a dressing table']] },
+    { slug: 'long-waves', title: 'Long Waves', kind: 'Hair', year: 2025, img: 'photo-1522337360788-8b13dee7a37e', alt: 'Long brown hair in loose waves, seen from behind against a pink wall',
+      line: 'A cut and gloss that grows out beautifully, with waves that last three days.',
+      body: 'Long layers cut dry so they fall where the hair wants to go, a clear gloss for shine, and a ten-minute lesson on setting the waves at home.',
+      credits: [['Client', 'Studio client'], ['Service', 'Cut, gloss and finish'], ['Photography', 'Odette Vale']],
+      pics: [['photo-1562322140-8baeececf3df', 'Hair being blow-dried in a bright salon'], ['photo-1521590832167-7bcbfaa6381f', 'Salon chairs facing a long mirror']] },
+    { slug: 'after-dark', title: 'After Dark', kind: 'Evening', year: 2024, img: 'photo-1524504388940-b1c1722653e1', alt: 'Woman with tousled hair and a soft smoky eye in a dark studio',
+      line: 'Undone hair and a soft smoky eye for a fortieth birthday party.',
+      body: 'She wanted to look like herself after a very good holiday. Bronze shadow smudged with a finger, tousled waves, and a lip she could reapply herself.',
+      credits: [['Client', 'Sara L.'], ['Occasion', 'Birthday dinner, Alfama'], ['Photography', 'Rui Amaral']],
+      pics: [['photo-1515377905703-c4788e51af15', 'A dropper of facial oil'], ['photo-1487412947147-5cebf100ffc2', 'Liner being drawn along an eyelid']] },
+  ];
+
+  document.getElementById('looks').innerHTML = WORK.map((w) => `
+    <a class="look rv" href="#/work/${w.slug}">
+      <div class="ph">${pic(w.img, w.alt, '', '(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw')}</div>
+      <h3>${w.title}</h3><span class="lab muted">${w.kind} · ${w.year}</span>
+    </a>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="lp-head">${pic(w.img, w.alt)}
+      <div class="t"><a class="lab" href="#/portfolio" style="text-decoration:none">← Portfolio</a><h1>${w.title}</h1><span class="lab">${w.kind} · ${w.year}</span></div>
+    </div>
+    <div class="lp-body">
+      <dl class="lab">${w.credits.map(([k, v]) => `<dt class="muted">${k}</dt><dd>${v}</dd>`).join('')}</dl>
+      <div><p class="big">${w.line}</p><p>${w.body}</p>
+        <p style="margin-top:30px"><a class="btn fill" href="#/book">Book an appointment</a></p></div>
+    </div>
+    <div class="lp-pics">${w.pics.map(([id, alt]) => `<div class="ph rv">${pic(id, alt, '', '(max-width:560px) 100vw, 50vw')}</div>`).join('')}</div>
+    <a class="next" href="#/work/${next.slug}"><span class="lab muted">Next look</span><b>${next.title} →</b></a>`;
+</script>
+</body>
+</html>

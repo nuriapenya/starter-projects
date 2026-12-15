@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romy Vasse · Fashion stylist and creative director</title>
+<meta name="description" content="Romy Vasse styles campaigns, editorials and lookbooks and art directs shoots for fashion labels. Based between Paris and London.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ecebe8;
+    --red: #c2320e;
+    --line: rgba(194, 50, 14, 0.28);
+    --serif: 'Bodoni Moda', Didot, Georgia, serif;
+    --sans: 'Archivo', system-ui, sans-serif;
+    --pad: clamp(20px, 4vw, 64px);
+    --sec: clamp(96px, 14vw, 190px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--red); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  ::selection { background: var(--red); color: var(--bg); }
+  :focus-visible { outline: 1px solid var(--red); outline-offset: 4px; }
+  .lab { font: 500 12px/1.5 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px var(--pad); }
+  .name { font: 500 13px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; }
+  header nav { display: flex; gap: clamp(14px, 2.6vw, 34px); }
+  header nav a { font: 500 12px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; }
+  header nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border: 1px solid var(--red); background: transparent; color: var(--red); font: 500 12px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease); }
+  .btn:hover, .btn.solid { background: var(--red); color: var(--bg); }
+  .btn.solid:hover { background: transparent; color: var(--red); }
+  .btn:active { transform: scale(0.97); }
+
+  /* Hero: one word, one portrait */
+  .hero { padding: clamp(12px, 3vw, 40px) var(--pad) 0; text-align: center; }
+  .word { margin: 0; font: 400 clamp(84px, 25vw, 320px)/0.8 var(--serif); letter-spacing: -0.02em; text-transform: uppercase; }
+  .portrait { width: min(440px, 72vw); aspect-ratio: 4 / 5; margin: clamp(28px, 4vw, 56px) auto 0; overflow: hidden; }
+  .hero p { max-width: 34ch; margin: 28px auto 0; font-size: 18px; }
+  .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 28px; }
+  .head h2 { margin: 0; }
+
+  /* Credits: the work index, set large */
+  .credits { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--red); }
+  .credits li { border-bottom: 1px solid var(--line); }
+  .credits a { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: baseline; padding: clamp(14px, 2vw, 22px) 0; text-decoration: none; transition: opacity 250ms ease; }
+  .credits b { font: 800 clamp(28px, 5vw, 68px)/1 var(--sans); letter-spacing: -0.035em; }
+  @media (hover: hover) and (pointer: fine) { .credits:hover a { opacity: 0.35; } .credits a:hover { opacity: 1; } }
+  .also { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 24px; margin-top: 28px; }
+
+  .alone { padding: var(--sec) var(--pad) 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 64px); align-items: end; }
+  .alone .ph { aspect-ratio: 4 / 5; overflow: hidden; }
+  .alone p { margin: 0; max-width: 30ch; font: 400 clamp(26px, 3vw, 42px)/1.15 var(--serif); }
+
+  /* Services */
+  .svc { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--red); }
+  .svc > div { padding: 26px 28px 8px 0; }
+  .svc > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+  .svc h3 { margin: 0 0 8px; font: 700 22px/1.2 var(--sans); letter-spacing: -0.01em; }
+  .svc .from { margin: 0 0 14px; font: italic 400 20px/1.3 var(--serif); }
+  .svc ul { margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .svc li { padding: 8px 0; border-top: 1px solid var(--line); }
+
+  .quote { max-width: 30ch; margin: 0 auto; text-align: center; }
+  .quote blockquote { margin: 0 0 20px; font: 400 clamp(28px, 3.6vw, 52px)/1.12 var(--serif); }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); border-top: 1px solid var(--line); padding-top: 28px; }
+  .about p { margin: 0 0 14px; max-width: 48ch; }
+
+  /* Contact */
+  .contact { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(24px, 5vw, 80px); }
+  .contact h2 { margin: 0 0 18px; font: 400 clamp(48px, 8vw, 112px)/0.9 var(--serif); text-transform: uppercase; letter-spacing: -0.02em; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--red); background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 8px 0 10px; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c2320e' stroke-width='1.2'/%3E%3C/svg%3E") right 2px center no-repeat; }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--red); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  [data-done] { display: none; grid-column: 1 / -1; }
+  [data-done] p { margin: 0; font: 400 clamp(26px, 3vw, 40px)/1.15 var(--serif); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer { margin-top: var(--sec); padding: 28px var(--pad) 36px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { text-decoration: none; }
+
+  /* Work page */
+  .wk { padding: clamp(16px, 3vw, 40px) var(--pad) 0; text-align: center; }
+  .wk .back { text-decoration: none; }
+  .wk .word { font-size: clamp(52px, 11vw, 168px); margin-top: clamp(28px, 4vw, 56px); }
+  .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 40px; margin: 28px 0 0; }
+  .meta dd { margin: 4px 0 0; font-weight: 700; }
+  .lead { width: min(620px, 100%); aspect-ratio: 4 / 5; margin: clamp(40px, 6vw, 88px) auto 0; overflow: hidden; }
+  .wk .big { max-width: 30ch; margin: clamp(48px, 7vw, 96px) auto 0; font: 400 clamp(24px, 2.8vw, 38px)/1.2 var(--serif); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 24px); margin-top: clamp(48px, 7vw, 96px); }
+  .pair .ph { aspect-ratio: 4 / 5; overflow: hidden; }
+  .team { max-width: 560px; margin: clamp(48px, 7vw, 96px) auto 0; padding: 0; list-style: none; text-align: left; border-top: 1px solid var(--red); }
+  .team li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .next { display: block; margin-top: var(--sec); padding-top: 22px; border-top: 1px solid var(--red); text-decoration: none; }
+  .next b { display: block; margin-top: 10px; font: 800 clamp(34px, 6vw, 84px)/1 var(--sans); letter-spacing: -0.035em; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(16px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 900px) {
+    .svc, .about, .contact, .alone { grid-template-columns: 1fr; }
+    .svc > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .also { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    header nav a.hide-sm { display: none; }
+    form, .also { grid-template-columns: 1fr; }
+    .credits a { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body data-site="Romy Vasse" data-title="Romy Vasse · Fashion stylist and creative director">
+
+<header class="top">
+  <a class="name" href="#/">Romy Vasse</a>
+  <nav aria-label="Main">
+    <a href="#/works">Works</a>
+    <a class="hide-sm" href="#/services">Services</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a href="#/contact">Contact</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero">
+    <h1 class="word" aria-label="Romy Vasse">Vasse</h1>
+    <div class="portrait rv"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1200&q=80&auto=format&fit=crop" alt="Portrait of Romy Vasse in a dark sweater against a lilac wall" fetchpriority="high"></div>
+    <p>Fashion stylist and creative director for campaigns, editorials and lookbooks. Paris and London.</p>
+    <div class="acts"><a class="btn solid" href="#/works">Select works</a><a class="btn" href="#/contact">Get in touch</a></div>
+  </div>
+
+  <section id="works" aria-labelledby="works-h">
+    <div class="head"><h2 id="works-h" class="lab">Selected credits</h2><span class="lab">2023 to 2026</span></div>
+    <ul class="credits" id="credit-list"></ul>
+    <div class="also lab">
+      <span>Courant · Cover, May 2026</span><span>Moda Norte · Resort 26</span><span>Halcyon Paris · Show styling</span>
+      <span>Paper Saint · Issue 14</span><span>Odile Fen · Lookbook</span><span>Lune · Men's supplement</span>
+    </div>
+  </section>
+
+  <div class="alone">
+    <div class="ph rv"><img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1400&q=80&auto=format&fit=crop" alt="Knitwear in cream and rust hanging on a rail beside dried pampas grass" loading="lazy"></div>
+    <p class="rv">Every shoot starts on a rail like this one: forty pieces, pulled down to the eight that tell the story.</p>
+  </div>
+
+  <section id="services" aria-labelledby="svc-h">
+    <div class="head"><h2 id="svc-h" class="lab">Services</h2><span class="lab">Booking from March 2027</span></div>
+    <div class="svc">
+      <div class="rv"><h3>Editorial styling</h3><p class="from">from €900 a day</p>
+        <ul><li>Concept and moodboard</li><li>Pulls and returns handled</li><li>Assistant included</li></ul></div>
+      <div class="rv"><h3>Campaigns and lookbooks</h3><p class="from">from €2,800 a project</p>
+        <ul><li>Casting and fittings</li><li>Two days on set</li><li>Styling notes for retail</li></ul></div>
+      <div class="rv"><h3>Creative direction</h3><p class="from">quoted per season</p>
+        <ul><li>Season story and references</li><li>Photographer and team chosen</li><li>Art direction on set and in edit</li></ul></div>
+    </div>
+  </section>
+
+  <section aria-label="Testimonial">
+    <figure class="quote rv" style="margin:0 auto"><blockquote>Romy sees the whole season before we do, then makes it look easy on set.</blockquote><figcaption class="lab">Inès Moreau · Brand director, Hollis Mare</figcaption></figure>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <h2 id="about-h" class="lab" style="margin:0">About</h2>
+      <div><p>I trained in womenswear in Antwerp and assisted two senior stylists for six years before going freelance in 2019.</p>
+        <p>I work with independent labels and magazines that care about cut and colour more than logos. Fluent in French, English and Italian.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="contact">
+      <div><h2 id="contact-h">Get in touch</h2><p>Tell me about the label, the shoot and the dates. I reply within two working days.</p><p><a href="mailto:studio@example.com">studio@example.com</a></p></div>
+      <form data-enquire novalidate aria-label="Booking enquiry">
+        <div class="f"><label class="lab" for="e-name">Name</label><input id="e-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label class="lab" for="e-email">Email</label><input id="e-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label class="lab" for="e-type">Project</label>
+          <select id="e-type" name="type" required><option value="">Choose one</option><option>Editorial</option><option>Campaign or lookbook</option><option>Creative direction</option></select></div>
+        <div class="f"><label class="lab" for="e-when">Shoot dates</label><input id="e-when" name="when" placeholder="Early April"></div>
+        <div class="f full"><label class="lab" for="e-msg">About the project</label><textarea id="e-msg" name="message" required></textarea></div>
+        <div class="form-foot"><button class="btn solid" type="submit">Send enquiry</button></div>
+        <div data-done tabindex="-1" role="status"><p>Thank you, <span data-name></span>. I'll reply within two working days.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer class="lab">
+  <span>© 2026 Romy Vasse</span>
+  <span><a href="#">Instagram</a> · <a href="mailto:studio@example.com">Email</a></span>
+  <span>Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'hollis-mare-ss27', title: 'Hollis Mare SS27', client: 'Hollis Mare', kind: 'Campaign', year: 2026, role: 'Styling and creative direction',
+      img: 'photo-1539109136881-3be0616acf4b', alt: 'Model in a long pale blue coat and white boots in a city square, pigeons around her',
+      text: 'A spring campaign shot in one grey morning. One colour, worn head to toe, against a city that had not woken up yet.',
+      pair: [['photo-1496747611176-843222e1e57c', 'Detail of a floral wrap dress and a woven bag by the sea'], ['photo-1558769132-cb1aea458c5e', 'Knitwear on a rail before the shoot']],
+      team: [['Photography', 'Luca Merand'], ['Hair', 'Sabine Orr'], ['Make-up', 'Yuki Tanabe'], ['Casting', 'Studio Ferro']] },
+    { slug: 'court-issue', title: 'Court', client: 'Lune Magazine', kind: 'Editorial', year: 2026, role: 'Styling',
+      img: 'photo-1515886657613-9f3515b0c78f', alt: 'Model in a mustard tracksuit and white boots on an outdoor basketball court',
+      text: 'Twelve pages of sportswear worn like eveningwear, shot on a public court at noon with no fill light.',
+      pair: [['photo-1529139574466-a303027c1d8b', 'Model in red tee and black jacket against a teal sky'], ['photo-1490481651871-ab68de25d43d', 'Neutral clothes on wooden hangers']],
+      team: [['Photography', 'Dara Quint'], ['Hair', 'Mo Adebayo'], ['Make-up', 'Clem Roux']] },
+    { slug: 'green-room', title: 'Green Room', client: 'Paper Saint', kind: 'Editorial', year: 2025, role: 'Styling',
+      img: 'photo-1509631179647-0177331693ae', alt: 'Model in wide striped trousers leaning against a bright green wall',
+      text: 'One wall, one neon sign and the widest trousers we could find. The story is about taking up space.',
+      pair: [['photo-1485968579580-b6d095142e6e', 'Model in a checked coat looking back over her shoulder'], ['photo-1558769132-cb1aea458c5e', 'Rail of knitwear']],
+      team: [['Photography', 'Ana Silvestre'], ['Set', 'Joel Park'], ['Hair', 'Sabine Orr']] },
+    { slug: 'atelier-novo-aw26', title: 'Atelier Novo AW26', client: 'Atelier Novo', kind: 'Lookbook', year: 2025, role: 'Styling and casting',
+      img: 'photo-1485968579580-b6d095142e6e', alt: 'Model in a dark checked coat with a burgundy bag on a winter street',
+      text: 'A lookbook for a coat label, shot on the street outside their shop so buyers could see the cloth in real light.',
+      pair: [['photo-1487222477894-8943e31ef7b2', 'Man in a tan leather jacket and round sunglasses'], ['photo-1490481651871-ab68de25d43d', 'Garments on hangers']],
+      team: [['Photography', 'Luca Merand'], ['Models', 'Fen and Arlo at Plume']] },
+    { slug: 'sunday-best', title: 'Sunday Best', client: 'Courant', kind: 'Editorial', year: 2024, role: 'Styling',
+      img: 'photo-1487222477894-8943e31ef7b2', alt: 'Man in a tan leather jacket, blue shirt and tie, wearing round sunglasses',
+      text: 'Menswear for the men’s issue: tailoring broken up with leather and denim, worn the way people actually dress on a weekend.',
+      pair: [['photo-1529139574466-a303027c1d8b', 'Model in a red tee with a daisy in her mouth'], ['photo-1515886657613-9f3515b0c78f', 'Model in a mustard tracksuit']],
+      team: [['Photography', 'Dara Quint'], ['Grooming', 'Clem Roux']] },
+  ];
+
+  document.getElementById('credit-list').innerHTML = WORK.map((w) => `
+    <li class="rv"><a href="#/work/${w.slug}"><b>${w.title}</b><span class="lab">${w.kind} · ${w.client} · ${w.year}</span></a></li>`).join('');
+
+  window.renderWork = (w, next) => `
+    <article class="wk">
+      <a class="lab back" href="#/works">← All credits</a>
+      <h1 class="word">${w.title}</h1>
+      <dl class="meta lab"><div><dt>Client</dt><dd>${w.client}</dd></div><div><dt>Type</dt><dd>${w.kind}</dd></div>
+        <div><dt>Role</dt><dd>${w.role}</dd></div><div><dt>Year</dt><dd>${w.year}</dd></div></dl>
+      <div class="lead">${pic(w.img, w.alt, '', '(max-width:660px) 100vw, 620px')}</div>
+      <p class="big rv">${w.text}</p>
+      <div class="pair">${w.pair.map(([id, alt]) => `<div class="ph rv">${pic(id, alt, '', '50vw')}</div>`).join('')}</div>
+      <ul class="team lab">${w.team.map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('')}</ul>
+      <p class="acts"><a class="btn solid" href="#/contact">Get in touch</a></p>
+      <a class="next" href="#/work/${next.slug}"><span class="lab">Next credit</span><b>${next.title} →</b></a>
+    </article>`;
+</script>
+</body>
+</html>

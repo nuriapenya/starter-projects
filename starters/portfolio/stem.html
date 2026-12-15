@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazel Marsh Flowers · Floral design for weddings and events</title>
+<meta name="description" content="Hazel Marsh designs flowers for weddings, long-table dinners and weekly installations across Bath and the Cotswolds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1e3a2f;
+    --text: #efe9dc;
+    --soft: rgba(239, 233, 220, 0.66);
+    --line: rgba(239, 233, 220, 0.2);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', system-ui, sans-serif;
+    --pad: clamp(20px, 5vw, 72px);
+    --sec: clamp(96px, 13vw, 190px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1px solid var(--text); outline-offset: 4px; }
+  .lab { font: 500 11px/1.5 var(--sans); letter-spacing: 0.24em; text-transform: uppercase; }
+  .soft { color: var(--soft); }
+  .ph { overflow: hidden; background: #2a4a3c; }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 26px var(--pad); }
+  .name { font: 500 12px/1 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; text-decoration: none; }
+  header nav { display: flex; gap: clamp(16px, 3vw, 40px); }
+  header nav a { font: 500 11px/1 var(--sans); letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none; color: var(--soft); transition: color 150ms ease; }
+  header nav a:hover { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 15px 26px; border: 1px solid var(--text); border-radius: 999px; background: transparent; color: var(--text); font: 500 11px/1 var(--sans); letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease); }
+  .btn:hover { background: var(--text); color: var(--bg); }
+  .btn:active { transform: scale(0.97); }
+  .btn.fill { background: var(--text); color: var(--bg); }
+  .btn.fill:hover { background: transparent; color: var(--text); }
+
+  /* Hero: wordmark, then one photo in an arch */
+  .hero { padding: clamp(24px, 5vw, 64px) var(--pad) 0; text-align: center; }
+  .hero h1 { margin: 18px 0 0; font: 300 clamp(64px, 15vw, 240px)/0.86 var(--serif); letter-spacing: -0.02em; }
+  .arch { width: min(100%, 640px); margin: clamp(40px, 6vw, 80px) auto 0; aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; }
+  .hero .lede { max-width: 30ch; margin: clamp(36px, 5vw, 56px) auto 28px; font: 300 clamp(26px, 3vw, 40px)/1.25 var(--serif); }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; margin-bottom: clamp(32px, 5vw, 64px); border-bottom: 1px solid var(--line); }
+  .head h2 { margin: 0; font: 300 clamp(40px, 5.4vw, 80px)/1 var(--serif); }
+
+  /* Events gallery: two columns, the second set lower */
+  .events { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); }
+  .events > a:nth-child(even) { margin-top: clamp(60px, 12vw, 180px); }
+  .ev { display: block; text-decoration: none; }
+  .ev .ph { aspect-ratio: 4 / 5; }
+  .ev img { transition: transform 1400ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .ev:hover img { transform: scale(1.03); } }
+  .ev h3 { margin: 18px 0 2px; font: 400 clamp(26px, 2.6vw, 36px)/1.1 var(--serif); }
+
+  /* Services: hairline rows of text and photo */
+  .svc { display: grid; grid-template-columns: 1fr 1fr 0.8fr; gap: clamp(24px, 5vw, 80px); padding: clamp(32px, 4vw, 52px) 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .svc h3 { margin: 8px 0 0; font: 400 clamp(32px, 3.6vw, 52px)/1 var(--serif); }
+  .svc .from { margin: 14px 0 0; font: 300 italic 24px/1.2 var(--serif); }
+  .svc p { margin: 0 0 14px; max-width: 42ch; }
+  .svc ul { margin: 0; padding: 0; list-style: none; color: var(--soft); font-size: 15px; }
+  .svc li { padding: 6px 0; border-top: 1px solid var(--line); }
+  .svc .ph { aspect-ratio: 1; }
+
+  /* Testimonial and about */
+  .quote { max-width: 980px; margin: 0 auto; text-align: center; }
+  .quote blockquote { margin: 0; font: 300 italic clamp(30px, 4vw, 58px)/1.2 var(--serif); }
+  .quote figcaption { margin-top: 28px; }
+  .about { display: grid; grid-template-columns: 0.9fr 1fr; gap: clamp(32px, 7vw, 120px); align-items: center; }
+  .about .ph { aspect-ratio: 4 / 5; }
+  .about h2 { margin: 14px 0 22px; font: 300 clamp(36px, 4.4vw, 64px)/1.05 var(--serif); }
+  .about p { max-width: 46ch; margin: 0 0 16px; color: var(--soft); }
+
+  /* Inquiry */
+  .inquire { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(32px, 7vw, 120px); }
+  .inquire h2 { margin: 14px 0 20px; font: 300 clamp(44px, 6vw, 96px)/0.95 var(--serif); }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 24px; }
+  .f { display: grid; gap: 4px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 500 11px/1.5 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--soft); }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--text); background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 8px 0 10px; color-scheme: dark; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23efe9dc' stroke-width='1.2'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  select option { background: var(--bg); }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--text); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 8px; }
+  [data-done] { display: none; grid-column: 1 / -1; }
+  [data-done] p { margin: 0; font: 300 italic clamp(28px, 3vw, 42px)/1.25 var(--serif); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer { margin-top: var(--sec); padding: 36px var(--pad) 44px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+  footer a { text-decoration: none; }
+  footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Event page */
+  .ep { padding: clamp(24px, 5vw, 64px) var(--pad) 0; }
+  .ep-title { text-align: center; padding: clamp(24px, 4vw, 56px) 0 clamp(36px, 5vw, 72px); }
+  .ep-title h1 { margin: 16px 0 0; font: 300 clamp(52px, 9vw, 150px)/0.92 var(--serif); }
+  .ep-lead { aspect-ratio: 16 / 10; }
+  .ep-body { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(32px, 7vw, 120px); padding: clamp(56px, 8vw, 120px) 0; }
+  .ep-body dl { margin: 0; display: grid; gap: 0; align-content: start; }
+  .ep-body dl div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .ep-body dd { margin: 0; text-align: right; }
+  .ep-body .big { margin: 0 0 22px; font: 300 clamp(26px, 2.8vw, 38px)/1.3 var(--serif); }
+  .ep-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 64px); }
+  .ep-pair .ph { aspect-ratio: 4 / 5; }
+  .ep-pair .ph:last-child { margin-top: clamp(48px, 10vw, 140px); }
+  .next { display: block; margin-top: var(--sec); padding-top: 22px; border-top: 1px solid var(--line); text-decoration: none; text-align: center; }
+  .next b { display: block; margin-top: 10px; font: 300 clamp(44px, 7vw, 110px)/1 var(--serif); }
+  .next:hover b { font-style: italic; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(16px); transition: opacity 1000ms var(--ease), transform 1000ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 900px) {
+    .svc { grid-template-columns: 1fr 1fr; }
+    .svc .ph { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 16 / 10; }
+    .about, .inquire, .ep-body { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    header nav a.hide-sm { display: none; }
+    .events, .svc, form, .ep-pair { grid-template-columns: 1fr; }
+    .events > a:nth-child(even), .ep-pair .ph:last-child { margin-top: 0; }
+    .btn { padding: 14px 20px; }
+  }
+</style>
+</head>
+<body data-site="Hazel Marsh Flowers" data-title="Hazel Marsh Flowers · Floral design for weddings and events">
+
+<header class="top">
+  <a class="name" href="#/">Hazel Marsh</a>
+  <nav aria-label="Main">
+    <a href="#/events">Events</a>
+    <a class="hide-sm" href="#/services">Services</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a href="#/inquire">Inquire</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero">
+    <span class="lab soft">Floral design for weddings and events · Bath and the Cotswolds</span>
+    <h1>Hazel Marsh</h1>
+    <div class="arch ph"><img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=1600&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=800&q=80&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=1600&q=80&auto=format&fit=crop 1600w" sizes="(max-width:700px) 100vw, 640px" alt="A loose bridal bouquet of peach garden roses, white ranunculus, astrantia and trailing greenery" fetchpriority="high"></div>
+    <p class="lede">Seasonal, loose and a little wild. Flowers grown close to home and arranged the way they want to fall.</p>
+    <a class="btn fill" href="#/inquire">Inquire about your date →</a>
+  </div>
+
+  <section id="events" aria-labelledby="events-h">
+    <div class="head"><h2 id="events-h">Recent events</h2><span class="lab soft">2025 to 2026</span></div>
+    <div class="events" id="event-list"></div>
+  </section>
+
+  <section id="services" aria-labelledby="svc-h">
+    <div class="head"><h2 id="svc-h">Services</h2><span class="lab soft">Taking bookings for 2027</span></div>
+    <div class="svc rv">
+      <div><span class="lab soft">01</span><h3>Weddings</h3><p class="from">from £3,500</p></div>
+      <div><p>Bouquets, buttonholes, ceremony and tables, designed together over one long conversation and a walk round the venue.</p>
+        <ul><li>Venue visit and a mood board</li><li>Set up and clear down on the day</li><li>Seasonal, British-grown where possible</li></ul></div>
+      <div class="ph"></div>
+    </div>
+    <div class="svc rv">
+      <div><span class="lab soft">02</span><h3>Events</h3><p class="from">from £1,200</p></div>
+      <div><p>Long-table dinners, launches and parties. Garlands, urns and table runs that people lean over to smell.</p>
+        <ul><li>For 20 to 300 guests</li><li>Candles and vessels supplied</li><li>Flowers to take home at the end</li></ul></div>
+      <div class="ph"></div>
+    </div>
+    <div class="svc rv">
+      <div><span class="lab soft">03</span><h3>Weekly installations</h3><p class="from">from £180 a week</p></div>
+      <div><p>Fresh arrangements for hotel lobbies, restaurants and studios, changed every Monday morning before you open.</p>
+        <ul><li>One large piece or several small</li><li>Water topped up midweek</li><li>Cancel with a month's notice</li></ul></div>
+      <div class="ph"></div>
+    </div>
+  </section>
+
+  <section aria-label="Kind words">
+    <figure class="quote rv" style="margin:0 auto">
+      <blockquote>Every guest asked who did the flowers. Hazel took our two words, “garden” and “undone”, and made a whole day out of them.</blockquote>
+      <figcaption class="lab soft">Ellie and Tom · Married at Westcombe Orchard, June 2026</figcaption>
+    </figure>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div class="ph rv"><img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=1200&q=80&auto=format&fit=crop" alt="A jar of soft pink roses, ranunculus and greenery on a wooden table in the studio" loading="lazy"></div>
+      <div>
+        <span class="lab soft">About</span>
+        <h2 id="about-h">A small studio with a big cutting garden.</h2>
+        <p>I trained at a flower market in London and spent six years making arrangements for hotels before moving home to grow my own. Most of what you see here was cut that morning, a mile from the studio.</p>
+        <p>I take on around twenty weddings a year, so each one gets my full attention and my own hands on the day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="inquire" aria-labelledby="inq-h">
+    <div class="inquire">
+      <div>
+        <span class="lab soft">Inquire</span>
+        <h2 id="inq-h">Inquire about your date</h2>
+        <p class="soft" style="max-width:36ch">Tell me the date, the place and roughly how many people. I'll reply within two days with availability and a first idea.</p>
+      </div>
+      <form data-enquire novalidate>
+        <div class="f"><label for="q-name">Your name</label><input id="q-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="q-date">Date</label><input id="q-date" name="date" type="date" required></div>
+        <div class="f"><label for="q-type">Occasion</label>
+          <select id="q-type" name="type" required><option value="">Choose one</option><option>Wedding</option><option>Event or dinner</option><option>Weekly installation</option></select></div>
+        <div class="f"><label for="q-venue">Venue</label><input id="q-venue" name="venue"></div>
+        <div class="f"><label for="q-guests">Guests</label><input id="q-guests" name="guests" type="number" min="1" placeholder="80"></div>
+        <div class="f full"><label for="q-msg">Colours, flowers, feelings</label><textarea id="q-msg" name="message" placeholder="Anything you love, anything you don't."></textarea></div>
+        <div class="form-foot"><button class="btn fill" type="submit">Send inquiry →</button><span class="lab soft">Reply within 2 days</span></div>
+        <div data-done tabindex="-1" role="status"><p>Thank you, <span data-name></span>. I'll check the diary and write back within two days.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer>
+  <span class="lab">Hazel Marsh Flowers</span>
+  <span class="lab soft"><a href="mailto:hello@example.com">hello@example.com</a> · <a href="#">Instagram</a></span>
+  <span class="lab soft">© 2026 · Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'orchard-wedding', title: 'An orchard wedding', kind: 'Wedding', when: 'June 2026', venue: 'Westcombe Orchard, Somerset', guests: 120,
+      img: 'photo-1469371670807-013ccf25f16a', alt: 'An outdoor ceremony aisle lined with urns of white and pink roses leading to a draped arch',
+      line: 'Ellie and Tom wanted it to look as if the orchard had grown the flowers itself.',
+      body: 'Two urns at the top of the aisle, low meadow pots along the chairs, and a bouquet of garden roses, sweet peas and astrantia that Ellie carried all evening. Everything went home with the guests.',
+      flowers: 'Garden roses, sweet peas, astrantia, cow parsley', credits: [['Planner', 'Fern & Field Weddings'], ['Photography', 'Ada Pryce']],
+      pair: [['photo-1465495976277-4387d4b0b4c6', 'The couple’s hands with rings, resting on a bouquet of peach roses'], ['photo-1519741497674-611481863552', 'The bride holding a dark, trailing bouquet in late light']] },
+    { slug: 'harvest-supper', title: 'Harvest supper', kind: 'Event', when: 'September 2025', venue: 'Haybarn Farm, Wiltshire', guests: 80,
+      img: 'photo-1511795409834-ef04bbd61622', alt: 'A long dinner table set with glasses and bright posies of dahlias and zinnias',
+      line: 'One forty-metre table in a barn, and flowers low enough to talk over.',
+      body: 'Dahlias, zinnias and rosehips from the last week of the season, in a run of mismatched jugs down the middle. We lit it with nothing but candles.',
+      flowers: 'Dahlias, zinnias, rosehips, scabious', credits: [['Caterer', 'Long Table Kitchen'], ['Photography', 'Sami Ortega']],
+      pair: [['photo-1519225421980-715cb0215aed', 'Small posies in glass bottles down a long white table'], ['photo-1457089328109-e5d9bd499191', 'A dark arrangement of anemones, ranunculus and protea']] },
+    { slug: 'pavilion-vows', title: 'Vows in the pavilion', kind: 'Wedding', when: 'May 2026', venue: 'The Walled Garden, Bath', guests: 60,
+      img: 'photo-1523438885200-e635ba2c371e', alt: 'A white domed garden pavilion with chairs dressed in flowers on either side of the aisle',
+      line: 'A small ceremony in a walled garden, dressed in peonies at their peak.',
+      body: 'We waited until the week before to choose the peonies, then filled the pavilion steps and tied bunches to every second chair.',
+      flowers: 'Peonies, spray roses, gypsophila', credits: [['Venue', 'The Walled Garden'], ['Photography', 'Ada Pryce']],
+      pair: [['photo-1515934751635-c81c6bc9a2d8', 'Two wedding rings resting on pink peonies and gypsophila'], ['photo-1563241527-3004b7be0ffd', 'A jar of pink roses and greenery on a table']] },
+    { slug: 'linden-hotel', title: 'The Linden Hotel', kind: 'Weekly installation', when: 'Every Monday since 2024', venue: 'The Linden Hotel, Bath', guests: '',
+      img: 'photo-1591886960571-74d43a9d4166', alt: 'Cream and pink garden roses in a clear glass vase against a pale wall',
+      line: 'A lobby arrangement that changes with the weeks, never the same twice.',
+      body: 'Every Monday at seven I swap the lobby piece and the bar posies. In spring it is tulips, in summer roses, in winter branches and berries.',
+      flowers: 'Whatever is best that week', credits: [['Client', 'The Linden Hotel'], ['Since', '2024']],
+      pair: [['photo-1561181286-d3fee7d55364', 'Pink tulips in a glass vase on a white table'], ['photo-1533616688419-b7a585564566', 'A mixed arrangement of snapdragons and roses in a glass jar']] },
+    { slug: 'winter-dinner', title: 'A winter dinner', kind: 'Event', when: 'December 2025', venue: 'Coleford House, Gloucestershire', guests: 40,
+      img: 'photo-1457089328109-e5d9bd499191', alt: 'A moody arrangement of red anemones, orange protea and purple flowers against a dark wall',
+      line: 'Deep reds and dark greens for a candlelit dinner at the turn of the year.',
+      body: 'Anemones, ranunculus and protea against branches of eucalyptus, in heavy stone urns at each end of the table.',
+      flowers: 'Anemones, ranunculus, protea, eucalyptus', credits: [['Host', 'Coleford House'], ['Photography', 'Sami Ortega']],
+      pair: [['photo-1519741497674-611481863552', 'A dark trailing bouquet held against a white dress'], ['photo-1511795409834-ef04bbd61622', 'A long table with bright posies']] },
+  ];
+
+  document.getElementById('event-list').innerHTML = WORK.map((w) => `
+    <a class="ev rv" href="#/work/${w.slug}">
+      <div class="ph">${pic(w.img, w.alt, '', '(max-width:600px) 100vw, 50vw')}</div>
+      <h3>${w.title}</h3><span class="lab soft">${w.kind} · ${w.venue}</span>
+    </a>`).join('');
+
+  const SVC = [['photo-1465495976277-4387d4b0b4c6', 'A bride’s bouquet of peach roses and gypsophila resting in her lap'],
+    ['photo-1519225421980-715cb0215aed', 'A long table dressed with small posies in glass bottles'],
+    ['photo-1533616688419-b7a585564566', 'An arrangement of snapdragons, roses and thistles in a glass jar']];
+  document.querySelectorAll('.svc .ph').forEach((el, i) => { el.innerHTML = pic(SVC[i][0], SVC[i][1], '', '(max-width:900px) 100vw, 25vw'); });
+
+  window.renderWork = (w, next) => `
+    <div class="ep">
+      <a class="lab soft" href="#/events" style="text-decoration:none">← All events</a>
+      <div class="ep-title"><span class="lab soft">${w.kind} · ${w.when}</span><h1>${w.title}</h1></div>
+      <div class="ep-lead ph">${pic(w.img, w.alt)}</div>
+      <div class="ep-body">
+        <dl class="lab"><div><dt class="soft">Venue</dt><dd>${w.venue}</dd></div>
+          ${w.guests ? `<div><dt class="soft">Guests</dt><dd>${w.guests}</dd></div>` : ''}
+          <div><dt class="soft">Flowers</dt><dd>${w.flowers}</dd></div>
+          ${w.credits.map(([k, v]) => `<div><dt class="soft">${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+        <div><p class="big">${w.line}</p><p class="soft" style="max-width:52ch">${w.body}</p>
+          <p style="margin-top:32px"><a class="btn fill" href="#/inquire">Inquire about your date →</a></p></div>
+      </div>
+      <div class="ep-pair">${w.pair.map((p) => `<div class="ph rv">${pic(p[0], p[1], '', '(max-width:600px) 100vw, 50vw')}</div>`).join('')}</div>
+      <a class="next" href="#/work/${next.slug}"><span class="lab soft">Next event</span><b>${next.title} →</b></a>
+    </div>`;
+</script>
+</body>
+</html>

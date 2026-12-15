@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lindqvist · Independent design studio</title>
+<meta name="description" content="Lindqvist is an independent design studio in Copenhagen making brand identities, packaging and type for companies that plan to stay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fafaf7;
+    --ink: #111110;
+    --muted: #6b6a66;
+    --line: #e4e3de;
+    --accent: #ff3b1f;
+    --sans: 'Geist', system-ui, sans-serif;
+    --mono: 'Geist Mono', ui-monospace, monospace;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --pad: clamp(20px, 4vw, 56px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .mono { font: 500 12px/1.4 var(--mono); letter-spacing: 0.02em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  em, .it { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+
+  /* Header */
+  header.top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px var(--pad); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; }
+  header.top .name { font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+  header.top nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
+  header.top nav a:not(.btn) { text-decoration: none; font-size: 15px; }
+  header.top nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; background: var(--ink); color: var(--paper); border: 0; border-radius: 0; font: 500 15px/1 var(--sans); text-decoration: none; cursor: pointer; transition: transform 160ms var(--ease), background-color 160ms ease; }
+  .btn:hover { background: var(--accent); }
+  .btn:active { transform: scale(0.97); }
+  .btn .arr { transition: transform 200ms var(--ease); }
+  @media (hover: hover) { .btn:hover .arr { transform: translateX(3px); } }
+
+  /* Hero */
+  .hero { padding: clamp(24px, 6vw, 72px) var(--pad) 0; }
+  .wordmark { margin: 0; font: 700 clamp(64px, 23vw, 420px)/0.8 var(--sans); letter-spacing: -0.065em; margin-left: -0.04em; }
+  .hero-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 24px; margin-top: clamp(28px, 4vw, 48px); padding-top: 16px; border-top: 1px solid var(--ink); }
+  .hero-row p { margin: 0; }
+  .lede { font: 400 clamp(22px, 2.4vw, 34px)/1.15 var(--sans); letter-spacing: -0.02em; max-width: 18ch; }
+  .lede em { font-size: 1.08em; }
+  .stats { display: flex; gap: 28px; }
+  .stats b { display: block; font: 500 clamp(28px, 3vw, 44px)/1 var(--sans); letter-spacing: -0.03em; }
+  .avail { display: inline-flex; align-items: center; gap: 8px; }
+  .avail::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #1f9d55; }
+
+  /* Work grid */
+  section { padding: clamp(56px, 9vw, 120px) var(--pad) 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 20px; }
+  .sec-head h2 { margin: 0; font: 500 clamp(28px, 3.4vw, 48px)/1 var(--sans); letter-spacing: -0.03em; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(28px, 3vw, 44px) clamp(14px, 1.6vw, 24px); }
+  .card { text-decoration: none; display: block; }
+  .card .ph { aspect-ratio: 4 / 3; overflow: hidden; background: var(--line); }
+  .card img { transition: transform 700ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .card:hover img { transform: scale(1.025); } }
+  .card .cap { display: grid; grid-template-columns: 32px 1fr auto; gap: 8px; padding-top: 12px; align-items: baseline; }
+  .card .cap h3 { margin: 0; font: 500 18px/1.25 var(--sans); letter-spacing: -0.01em; }
+  .card .cap p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+  .svc { padding: 20px 24px 28px 0; }
+  .svc + .svc { padding-left: 24px; border-left: 1px solid var(--line); }
+  .svc h3 { margin: 12px 0 8px; font: 500 24px/1.1 var(--sans); letter-spacing: -0.02em; }
+  .svc .from { font: 400 30px/1 var(--serif); font-style: italic; margin: 18px 0 14px; }
+  .svc ul { margin: 0; padding: 0; list-style: none; color: var(--muted); }
+  .svc li { padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
+
+  /* Proof */
+  .clients { display: flex; flex-wrap: wrap; gap: 14px 44px; align-items: center; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .clients span { font-size: 22px; letter-spacing: -0.02em; color: #3a3936; }
+  .quote { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; margin-top: clamp(40px, 6vw, 80px); }
+  .quote blockquote { margin: 0; font: 400 clamp(28px, 3.6vw, 52px)/1.08 var(--serif); letter-spacing: -0.01em; }
+  .quote blockquote::before { content: '“'; color: var(--accent); }
+  .quote figcaption { margin-top: 18px; }
+
+  /* Enquire */
+  .enquire { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(24px, 5vw, 80px); }
+  .enquire h2 { margin: 0; font: 600 clamp(44px, 7vw, 112px)/0.9 var(--sans); letter-spacing: -0.05em; }
+  .enquire .side p { max-width: 34ch; color: var(--muted); }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label, legend { font: 500 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.02em; }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #b9b8b2; border-radius: 0; padding: 8px 0 10px; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  textarea { min-height: 112px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .chips label { font: 400 15px/1 var(--sans); text-transform: none; letter-spacing: 0; }
+  .chips input { position: absolute; opacity: 0; width: 1px; }
+  .chips span { display: inline-block; padding: 10px 14px; border: 1px solid #c9c8c2; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
+  .chips input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .form-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 6px; }
+  [data-done] { display: none; grid-column: 1 / -1; padding: 28px 0; border-top: 1px solid var(--ink); }
+  [data-done] p { margin: 0; font: 400 clamp(28px, 3vw, 40px)/1.1 var(--serif); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer { margin-top: clamp(72px, 10vw, 140px); padding: 28px var(--pad) 36px; border-top: 1px solid var(--ink); display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
+  footer a { text-decoration: none; }
+  footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  footer .big { font: 500 clamp(22px, 2.4vw, 32px)/1.1 var(--sans); letter-spacing: -0.02em; }
+
+  /* Case study */
+  .cs-head { padding: clamp(28px, 5vw, 64px) var(--pad) 0; }
+  .back { display: inline-block; margin-bottom: 28px; text-decoration: none; }
+  .cs-head h1 { margin: 0; font: 600 clamp(48px, 9vw, 150px)/0.88 var(--sans); letter-spacing: -0.055em; max-width: 12ch; }
+  .labels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: clamp(28px, 4vw, 48px) 0 0; padding-top: 14px; border-top: 1px solid var(--ink); }
+  .labels dt { color: var(--muted); }
+  .labels dd { margin: 4px 0 0; font-size: 16px; }
+  .lead { margin-top: clamp(24px, 4vw, 40px); aspect-ratio: 16 / 9; overflow: hidden; }
+  .brief { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; padding: clamp(48px, 7vw, 96px) var(--pad); }
+  .brief p { margin: 0; font: 400 clamp(22px, 2.3vw, 32px)/1.25 var(--sans); letter-spacing: -0.015em; max-width: 30ch; }
+  .brief p + p { margin-top: 18px; font-size: 18px; line-height: 1.55; color: var(--muted); letter-spacing: 0; max-width: 56ch; }
+  .seq { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 1.6vw, 24px); padding: 0 var(--pad); }
+  .seq .ph { aspect-ratio: 4 / 5; overflow: hidden; }
+  .seq .wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  .next { display: block; margin: clamp(64px, 9vw, 120px) var(--pad) 0; padding-top: 16px; border-top: 1px solid var(--ink); text-decoration: none; }
+  .next b { display: block; margin-top: 8px; font: 600 clamp(40px, 7vw, 112px)/0.9 var(--sans); letter-spacing: -0.05em; transition: color 160ms ease; }
+  .next:hover b { color: var(--accent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(14px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 860px) {
+    .hero-row, .services, .quote, .enquire, .brief, footer { grid-template-columns: 1fr; }
+    .svc + .svc { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .labels { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .grid, .seq, form { grid-template-columns: 1fr; }
+    header.top nav a.hide-sm { display: none; }
+    .btn { padding: 10px 14px; }
+  }
+</style>
+</head>
+<body data-site="Lindqvist" data-title="Lindqvist · Independent design studio">
+
+<header class="top">
+  <a class="name" href="#/">Noa Lindqvist</a>
+  <nav aria-label="Main">
+    <a href="#/work">Work</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a class="btn" href="#/enquire">Start a project <span class="arr" aria-hidden="true">→</span></a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero">
+    <h1 class="wordmark" aria-label="Lindqvist">Lindqvist</h1>
+    <div class="hero-row">
+      <p class="lede">Brand identities that <em>stay put</em> for a decade.</p>
+      <div class="stats">
+        <div><b>11</b><span class="mono muted">Years</span></div>
+        <div><b>64</b><span class="mono muted">Identities</span></div>
+        <div><b>3</b><span class="mono muted">People</span></div>
+      </div>
+      <div>
+        <p class="mono">Independent design studio<br>Copenhagen, working everywhere</p>
+        <p class="mono avail" style="margin-top:14px">Booking projects from March 2027</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="sec-head">
+      <h2 id="work-h">Selected work</h2>
+      <span class="mono muted">2023 to 2026</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="services" aria-labelledby="svc-h">
+    <div class="sec-head">
+      <h2 id="svc-h">What we do, and what it costs</h2>
+      <span class="mono muted">Fixed fees, agreed up front</span>
+    </div>
+    <div class="services">
+      <div class="svc rv">
+        <span class="mono muted">01</span>
+        <h3>Brand identity</h3>
+        <p class="from">from €12,000</p>
+        <ul><li>Strategy workshop</li><li>Logo and wordmark</li><li>Type and colour system</li><li>Guidelines your team will read</li></ul>
+      </div>
+      <div class="svc rv">
+        <span class="mono muted">02</span>
+        <h3>Packaging</h3>
+        <p class="from">from €8,000</p>
+        <ul><li>Range architecture</li><li>Labels, boxes, tins</li><li>Print-ready artwork</li><li>On-press checks</li></ul>
+      </div>
+      <div class="svc rv">
+        <span class="mono muted">03</span>
+        <h3>Type and lettering</h3>
+        <p class="from">from €4,000</p>
+        <ul><li>Custom wordmarks</li><li>Display typefaces</li><li>Signage lettering</li><li>Licensing included</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h" class="mono muted" style="margin:0 0 12px">Trusted by</h2>
+    <div class="clients">
+      <span style="font-weight:700">Kilde</span>
+      <span class="it" style="font-size:26px">Halv</span>
+      <span style="font-weight:500;letter-spacing:0.12em;font-size:16px">STOL&nbsp;FURNITURE</span>
+      <span style="font-weight:600">one savings</span>
+      <span class="it" style="font-size:26px">Ume Ceramics</span>
+      <span style="font-family:var(--mono);font-size:16px">FORMLAB/KBH</span>
+    </div>
+    <figure class="quote">
+      <span class="mono muted">From a client</span>
+      <div>
+        <blockquote class="rv">Noa gave us an identity we haven't wanted to touch in five years. The tins still stop people in the shop.</blockquote>
+        <figcaption class="mono muted">Signe Holm · Founder, Kilde Ferments</figcaption>
+      </div>
+    </figure>
+  </section>
+
+  <section id="enquire" aria-labelledby="enq-h">
+    <div class="enquire">
+      <div class="side">
+        <h2 id="enq-h">Start a<br><em>project</em></h2>
+        <p>Tell us what you're making and when. We reply within two working days, usually with a few questions and a fee range.</p>
+        <p class="mono" style="color:var(--ink)"><a href="mailto:studio@example.com">studio@example.com</a></p>
+      </div>
+      <form data-enquire novalidate>
+        <div class="f"><label for="s-name">Your name</label><input id="s-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="s-type">Project type</label>
+          <select id="s-type" name="type" required>
+            <option value="">Choose one</option><option>Brand identity</option><option>Packaging</option><option>Type or lettering</option><option>Something else</option>
+          </select></div>
+        <div class="f"><label for="s-date">Ideal start</label><input id="s-date" name="start" type="month"></div>
+        <fieldset class="f full"><legend>Budget</legend>
+          <div class="chips">
+            <label><input type="radio" name="budget" value="under-8k"><span>Under €8k</span></label>
+            <label><input type="radio" name="budget" value="8-15k" checked><span>€8k to €15k</span></label>
+            <label><input type="radio" name="budget" value="15-30k"><span>€15k to €30k</span></label>
+            <label><input type="radio" name="budget" value="30k+"><span>€30k+</span></label>
+          </div>
+        </fieldset>
+        <div class="f full"><label for="s-msg">About the project</label><textarea id="s-msg" name="message" required placeholder="What are you launching, who is it for, and what's the deadline?"></textarea></div>
+        <div class="form-foot">
+          <span class="mono muted">Replies within 2 working days</span>
+          <button class="btn" type="submit">Send enquiry <span class="arr" aria-hidden="true">→</span></button>
+        </div>
+        <div data-done tabindex="-1" role="status"><p>Thanks, <span data-name></span>. We'll be in touch by Thursday.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer>
+  <div>
+    <a class="big" href="mailto:studio@example.com">studio@example.com</a>
+    <p class="mono muted" style="margin-top:10px">Jægersborggade 14, 2200 Copenhagen</p>
+  </div>
+  <div class="mono"><a href="#">Instagram</a><br><a href="#">LinkedIn</a><br><a href="#">Are.na</a></div>
+  <div class="mono muted">© 2026 Noa Lindqvist<br>Built with WordPress.com</div>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'kilde', title: 'Kilde Ferments', what: 'Identity, packaging', year: 2026, img: 'photo-1614036634955-ae5e90f9b9eb',
+      client: 'Kilde Ferments', role: 'Identity, packaging, art direction', team: 'Noa Lindqvist, Arvid Sand',
+      brief: 'A Copenhagen kombucha brewery moving from farmers’ markets into 400 supermarkets.',
+      body: 'Kilde needed to be found on a crowded chilled shelf without shouting. We built the identity around one yellow, a heavy grotesque wordmark and a flavour code that reads from two metres away. The tins print in two colours to keep costs down.',
+      seq: ['photo-1695712551784-05cb81e073b4', 'photo-1716892001555-c05f13f4362a', 'photo-1716471330463-f475b00f0506'] },
+    { slug: 'one-savings', title: 'One Savings', what: 'Identity', year: 2025, img: 'photo-1763705857736-2b4f16a33758',
+      client: 'One Savings', role: 'Identity, cards, app icon', team: 'Noa Lindqvist, Mia Brandt',
+      brief: 'A savings account with one rule: you can only open one.',
+      body: 'The name was the strategy, so the identity stays out of its way. An orange that is easy to spot in a wallet, a lowercase wordmark and a card system with no numbers on the front.',
+      seq: ['photo-1572044162444-ad60f128bdea', 'photo-1574944986778-1791b484fef5', 'photo-1716471330463-f475b00f0506'] },
+    { slug: 'formlab', title: 'Formlab KBH', what: 'Wayfinding, identity', year: 2025, img: 'photo-1574944986778-1791b484fef5',
+      client: 'Formlab KBH', role: 'Identity, wayfinding, print', team: 'Noa Lindqvist',
+      brief: 'A design school for children aged 6 to 14, in a converted printworks.',
+      body: 'Six shapes, six colours, one for each studio. Children learn the building by shape before they can read the signs, and the same set runs through certificates, tote bags and the website.',
+      seq: ['photo-1763705857736-2b4f16a33758', 'photo-1716892001555-c05f13f4362a', 'photo-1572044162444-ad60f128bdea'] },
+    { slug: 'halv', title: 'Halv Skincare', what: 'Packaging', year: 2024, img: 'photo-1695712551784-05cb81e073b4',
+      client: 'Halv', role: 'Packaging, range architecture', team: 'Noa Lindqvist, Arvid Sand',
+      brief: 'Four products, half the packaging of the category average.',
+      body: 'Every box we removed had to be replaced with clarity on the bottle itself. Embossed product names, one ink colour and a refill pouch that ships flat.',
+      seq: ['photo-1700107650957-3127c2a24879', 'photo-1716892001555-c05f13f4362a', 'photo-1605459468681-0a82694890da'] },
+    { slug: 'stol', title: 'Stol Furniture', what: 'Identity, catalogue', year: 2024, img: 'photo-1640938776314-4d303f8a1380',
+      client: 'Stol', role: 'Identity, catalogue, photography direction', team: 'Noa Lindqvist, Mia Brandt',
+      brief: 'A family chair maker in its third generation, launching its first direct-to-customer range.',
+      body: 'We kept the grandfather’s stencil lettering and gave it a proper type family. The catalogue photographs every chair against the same wall, in the same light, so the range reads as one.',
+      seq: ['photo-1699588772787-1eed3b726e0a', 'photo-1605459468681-0a82694890da', 'photo-1716471330463-f475b00f0506'] },
+    { slug: 'ume', title: 'Ume Ceramics', what: 'Identity, web', year: 2023, img: 'photo-1605459468681-0a82694890da',
+      client: 'Ume Ceramics', role: 'Identity, website, shop', team: 'Noa Lindqvist',
+      brief: 'A two-person ceramics studio that sells out every kiln and wanted a waiting list instead of a shop.',
+      body: 'A quiet identity in italic serif, and a website with a single job: join the list for the next firing. The list grew to 3,200 people in the first year.',
+      seq: ['photo-1699588772787-1eed3b726e0a', 'photo-1716892001555-c05f13f4362a', 'photo-1574944986778-1791b484fef5'] },
+  ];
+
+  document.getElementById('grid').innerHTML = WORK.map((w, i) => `
+    <a class="card rv" href="#/work/${w.slug}">
+      <div class="ph">${pic(w.img, `${w.title}: ${w.what}`, '', '(max-width:600px) 100vw, 50vw')}</div>
+      <div class="cap"><span class="mono muted">${String(i + 1).padStart(2, '0')}</span>
+        <div><h3>${w.title}</h3><p>${w.what}</p></div><span class="mono muted">${w.year}</span></div>
+    </a>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="cs-head">
+      <a class="back mono" href="#/work">← All work</a>
+      <h1>${w.title}</h1>
+      <dl class="labels">
+        <div><dt class="mono">Client</dt><dd>${w.client}</dd></div>
+        <div><dt class="mono">Year</dt><dd>${w.year}</dd></div>
+        <div><dt class="mono">Role</dt><dd>${w.role}</dd></div>
+        <div><dt class="mono">Team</dt><dd>${w.team}</dd></div>
+      </dl>
+    </div>
+    <div class="lead">${pic(w.img, w.title)}</div>
+    <div class="brief"><span class="mono muted">The brief</span><div><p>${w.brief}</p><p>${w.body}</p></div></div>
+    <div class="seq">
+      <div class="ph rv">${pic(w.seq[0], `${w.title}, detail`, '', '50vw')}</div>
+      <div class="ph rv">${pic(w.seq[1], `${w.title}, detail`, '', '50vw')}</div>
+      <div class="ph wide rv">${pic(w.seq[2], `${w.title}, in use`)}</div>
+    </div>
+    <a class="next" href="#/work/${next.slug}"><span class="mono muted">Next project</span><b>${next.title} →</b></a>`;
+</script>
+</body>
+</html>

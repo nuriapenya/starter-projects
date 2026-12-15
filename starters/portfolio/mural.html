@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kass Oyelaran · Murals and street painting</title>
+<meta name="description" content="Kass Oyelaran paints big walls in loud colour for housing co-ops, schools, festivals and brave shop owners. Based in Rotterdam, painting across Europe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tar: #121211; --tar2: #1d1d1b; --chalk: #f4f1ea; --muted: #a19d93; --line: #34332f;
+    --lime: #c8ff2e; --pink: #ff3d8b; --cyan: #29d3ff; --orange: #ff7a1a;
+    --display: 'Bungee', Impact, sans-serif;
+    --sans: 'Rubik', system-ui, sans-serif;
+    --pad: clamp(18px, 4vw, 56px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--tar); color: var(--chalk); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+  .muted { color: var(--muted); } .small { font: 500 13px/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
+  .tag { display: inline-block; padding: 0.06em 0.22em; background: var(--lime); color: var(--tar); transform: rotate(-2deg); }
+
+  header.top { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px var(--pad); background: var(--tar); border-bottom: 1px solid var(--line); }
+  .logo { font: 400 22px/1 var(--display); text-decoration: none; white-space: nowrap; }
+  .logo span { color: var(--pink); }
+  header nav { display: flex; align-items: center; gap: clamp(12px, 2.2vw, 26px); }
+  header nav a:not(.btn) { text-decoration: none; font-weight: 500; }
+  header nav a:not(.btn):hover { color: var(--lime); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; background: var(--lime); color: var(--tar); border: 0; border-radius: 0; font: 400 15px/1 var(--display); text-decoration: none; cursor: pointer; box-shadow: 4px 4px 0 var(--pink); transition: transform 160ms var(--ease), box-shadow 160ms var(--ease); }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--pink); }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--pink); }
+
+  /* Hero */
+  .hero { position: relative; min-height: min(92svh, 860px); display: grid; align-items: end; overflow: hidden; }
+  .hero > img { position: absolute; inset: 0; filter: saturate(1.25) contrast(1.05); }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--tar) 4%, rgba(18,18,17,0.35) 55%, rgba(18,18,17,0.1)); }
+  .hero-txt { position: relative; z-index: 1; padding: 0 var(--pad) clamp(28px, 5vw, 64px); }
+  .hero h1 { margin: 0; font: 400 clamp(54px, 11.5vw, 190px)/0.86 var(--display); letter-spacing: -0.02em; text-transform: uppercase; }
+  .hero h1 .tag { color: var(--tar); }
+  .hero h1 .c { color: var(--cyan); }
+  .hero-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-top: 24px; }
+  .hero-row p { margin: 0; max-width: 44ch; font-size: 19px; }
+  .stickers { display: flex; flex-wrap: wrap; gap: 10px; }
+  .sticker { padding: 10px 14px; font: 400 15px/1.1 var(--display); color: var(--tar); }
+  .sticker b { display: block; font-size: 30px; font-weight: 400; }
+  .sticker:nth-child(1) { background: var(--pink); transform: rotate(-3deg); }
+  .sticker:nth-child(2) { background: var(--cyan); transform: rotate(2deg); }
+  .sticker:nth-child(3) { background: var(--orange); transform: rotate(-1deg); }
+
+  section { padding: clamp(64px, 9vw, 128px) var(--pad) 0; }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px; margin-bottom: clamp(24px, 3vw, 40px); }
+  .sec-head h2 { margin: 0; font: 400 clamp(40px, 6.4vw, 96px)/0.9 var(--display); text-transform: uppercase; }
+  .sec-head p { margin: 0; max-width: 40ch; color: var(--muted); }
+
+  /* Wall map */
+  .map-wrap { display: grid; grid-template-columns: minmax(220px, 0.8fr) 2fr; gap: clamp(24px, 4vw, 64px); align-items: start; }
+  .map { position: sticky; top: 84px; aspect-ratio: 8 / 9; background: radial-gradient(circle, #3a3935 1px, transparent 1.4px) 0 0 / 14px 14px, var(--tar2); border: 1px solid var(--line); }
+  .map svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .map text { font: 400 7px var(--display); fill: var(--chalk); }
+  .map .route { fill: none; stroke: var(--chalk); stroke-width: 0.8; stroke-dasharray: 3 3; opacity: 0.5; }
+  .cities { list-style: none; margin: 0; padding: 0; border-left: 4px solid var(--chalk); }
+  .city { position: relative; padding: 0 0 clamp(28px, 4vw, 48px) clamp(20px, 3vw, 36px); }
+  .city::before { content: ''; position: absolute; left: -14px; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--c); border: 4px solid var(--tar); }
+  .city h3 { margin: 0; font: 400 clamp(28px, 3.4vw, 44px)/1 var(--display); text-transform: uppercase; color: var(--c); }
+  .city .coord { margin: 6px 0 14px; } .wall { display: grid; grid-template-columns: 120px 1fr auto; gap: 16px; align-items: center; padding: 10px; margin-bottom: 8px; background: var(--tar2); text-decoration: none; border-left: 4px solid transparent; transition: border-color 160ms ease, background-color 160ms ease; }
+  a.wall:hover { border-left-color: var(--c); background: #252522; }
+  .wall .ph { aspect-ratio: 4 / 3; overflow: hidden; background: var(--line); } .wall b { display: block; font: 700 19px/1.2 var(--sans); }
+  .wall .go { font: 400 22px/1 var(--display); color: var(--c); }
+  .wall.plain { grid-template-columns: 1fr auto; padding: 12px 14px; color: var(--muted); }
+
+  /* Rates */
+  .rates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .rate { padding: clamp(22px, 2.6vw, 34px); background: var(--chalk); color: var(--tar); display: flex; flex-direction: column; gap: 12px; }
+  .rate:nth-child(2) { background: var(--lime); }
+  .rate h3 { margin: 0; font: 400 24px/1.05 var(--display); text-transform: uppercase; } .rate .price { font: 400 clamp(40px, 4.4vw, 60px)/0.9 var(--display); }
+  .rate .price small { font: 500 15px/1 var(--sans); }
+  .rate ul { margin: 0; padding: 0; list-style: none; } .rate li { padding: 8px 0; border-top: 2px solid var(--tar); font-weight: 500; }
+
+  /* Proof */
+  .band { margin: 0 calc(var(--pad) * -1); padding: 18px 0; background: var(--pink); color: var(--tar); transform: rotate(-1.5deg); overflow: hidden; }
+  .band p { margin: 0; display: flex; gap: 40px; white-space: nowrap; font: 400 clamp(22px, 2.6vw, 34px)/1 var(--display); text-transform: uppercase; } .quotes { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 64px); margin-top: clamp(48px, 7vw, 96px); }
+  .quotes blockquote { margin: 0; font: 500 clamp(22px, 2.3vw, 30px)/1.25 var(--sans); }
+  .quotes blockquote::before { content: '“'; display: block; font: 400 64px/0.6 var(--display); color: var(--lime); }
+  .quotes figcaption { margin-top: 14px; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(24px, 5vw, 80px); align-items: center; }
+  .about .ph { aspect-ratio: 1 / 1; overflow: hidden; transform: rotate(-2deg); border: 8px solid var(--chalk); } .about h2 { margin: 0 0 18px; font: 400 clamp(34px, 4vw, 58px)/0.95 var(--display); text-transform: uppercase; }
+  .about p { max-width: 52ch; color: #d6d2c8; }
+
+  /* Commission: wall calculator */
+  .calc { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(24px, 4vw, 64px); }
+  .readout { position: sticky; top: 84px; align-self: start; padding: clamp(18px, 2.4vw, 28px); background: var(--tar2); border: 1px solid var(--line); }
+  .stage { position: relative; height: 240px; display: flex; align-items: flex-end; gap: 6px; padding: 12px; border-bottom: 4px solid var(--chalk); background: radial-gradient(circle, #3a3935 1px, transparent 1.4px) 0 0 / 12px 12px; }
+  .stage .w { background: linear-gradient(135deg, var(--pink), var(--orange) 45%, var(--lime) 75%, var(--cyan)); transition: width 300ms var(--ease), height 300ms var(--ease); }
+  .stage svg { flex: none; fill: var(--chalk); transition: height 300ms var(--ease); }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+  .nums b { display: block; font: 400 clamp(22px, 2.4vw, 32px)/1 var(--display); color: var(--lime); }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .f { display: grid; gap: 6px; } .f.full { grid-column: 1 / -1; }
+  label { font: 500 13px/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: 500 18px/1.4 var(--sans); color: var(--chalk); background: var(--tar2); border: 2px solid var(--line); border-radius: 0; padding: 12px 14px; color-scheme: dark; }
+  .dim input { font: 400 30px/1 var(--display); color: var(--lime); }
+  select { appearance: none; background: var(--tar2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f4f1ea' stroke-width='2'/%3E%3C/svg%3E") right 14px center no-repeat; }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--lime); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 6px; }
+  [data-done] { display: none; grid-column: 1 / -1; padding: 28px; background: var(--lime); color: var(--tar); }
+  [data-done] p { margin: 0; font: 400 clamp(22px, 2.6vw, 32px)/1.1 var(--display); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer { margin-top: clamp(72px, 10vw, 140px); padding: 28px var(--pad) 36px; border-top: 4px solid var(--chalk); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  footer .logo { font-size: clamp(28px, 4vw, 48px); }
+  footer a { text-decoration: none; } footer a:hover { color: var(--lime); }
+
+  /* Wall page */
+  .wp-head { padding: clamp(28px, 5vw, 64px) var(--pad) 0; } .back { display: inline-block; margin-bottom: 22px; text-decoration: none; }
+  .wp-head h1 { margin: 0; font: 400 clamp(52px, 10vw, 170px)/0.86 var(--display); text-transform: uppercase; color: var(--c); }
+  .specs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin: clamp(22px, 3vw, 36px) 0 0; padding-top: 14px; border-top: 4px solid var(--c); }
+  .specs dt { color: var(--muted); }
+  .specs dd { margin: 4px 0 0; font-weight: 700; }
+  .lead { margin-top: clamp(22px, 3vw, 36px); aspect-ratio: 16 / 9; overflow: hidden; }
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); padding: clamp(40px, 6vw, 88px) var(--pad); }
+  .story > p { margin: 0; font: 500 clamp(22px, 2.3vw, 30px)/1.3 var(--sans); }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .steps li::before { content: counter(s, decimal-leading-zero); font: 400 22px/1 var(--display); color: var(--c); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 var(--pad); }
+  .pair .ph { aspect-ratio: 4 / 5; overflow: hidden; } .next { display: block; margin: clamp(56px, 8vw, 110px) var(--pad) 0; padding-top: 16px; border-top: 4px solid var(--chalk); text-decoration: none; }
+  .next b { display: block; margin-top: 8px; font: 400 clamp(40px, 7vw, 110px)/0.9 var(--display); text-transform: uppercase; transition: color 160ms ease; }
+  .next:hover b { color: var(--lime); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .stage .w, .stage svg, .btn { transition: none; } }
+  @media (max-width: 900px) {
+    .map-wrap, .rates, .quotes, .about, .calc, .story { grid-template-columns: 1fr; }
+    .map { position: static; max-width: 340px; }
+    .readout { position: static; }
+    .specs { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 560px) {
+    form, .pair { grid-template-columns: 1fr; }
+    .wall { grid-template-columns: 84px 1fr; }
+    .wall .go { display: none; }
+    .specs { grid-template-columns: 1fr 1fr; }
+    header nav a.hide-sm { display: none; }
+    .logo { font-size: 18px; }
+    .btn { padding: 10px 12px; font-size: 13px; }
+  }
+</style>
+</head>
+<body data-site="Kass Oyelaran" data-title="Kass Oyelaran · Murals and street painting">
+
+<header class="top">
+  <a class="logo" href="#/">Kass<span>/</span>Oye</a>
+  <nav aria-label="Main">
+    <a href="#/walls">Walls</a>
+    <a class="hide-sm" href="#/rates">Rates</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a class="btn" href="#/commission">Commission a wall</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=2200&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=1080&q=80&auto=format&fit=crop 1080w, https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=2200&q=80&auto=format&fit=crop 2200w" sizes="100vw" alt="Painted mural of a giant face with pale blue eyes on a city wall" fetchpriority="high">
+    <div class="hero-txt">
+      <h1>Big <span class="tag">walls</span>,<br><span class="c">loud</span> colour.</h1>
+      <div class="hero-row">
+        <p>I'm Kass. I paint murals for housing co-ops, schools, festivals and brave shop owners. Rotterdam based, ladder always packed.</p>
+        <div class="stickers" aria-label="In numbers">
+          <div class="sticker"><b>47</b>walls</div>
+          <div class="sticker"><b>9</b>cities</div>
+          <div class="sticker"><b>28 m</b>tallest</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="walls" aria-labelledby="walls-h">
+    <div class="sec-head">
+      <h2 id="walls-h">Wall map</h2>
+      <p>Recent walls, north to south. Tap a wall for the story, the paint count and the scaffold drama.</p>
+    </div>
+    <div class="map-wrap">
+      <div class="map" aria-hidden="true"><svg viewBox="0 0 160 180" id="map"></svg></div>
+      <ol class="cities" id="cities"></ol>
+    </div>
+  </section>
+
+  <section id="rates" aria-labelledby="rates-h">
+    <div class="sec-head">
+      <h2 id="rates-h">Rates</h2>
+      <p>Priced by the square metre, because walls are. Paint, primer, anti-graffiti coat and lift hire are included.</p>
+    </div>
+    <div class="rates">
+      <div class="rate rv">
+        <span class="small">Neighbourhoods</span>
+        <h3>Community walls</h3>
+        <p class="price">€85<small> per m²</small></p>
+        <ul><li>Co-ops, schools, charities</li><li>Design workshop with residents</li><li>Minimum fee €2,400</li></ul>
+      </div>
+      <div class="rate rv">
+        <span class="small">Shops and brands</span>
+        <h3>Commercial walls</h3>
+        <p class="price">€140<small> per m²</small></p>
+        <ul><li>Shopfronts, offices, hotels</li><li>Two rounds of sketches</li><li>Five-year touch-up promise</li></ul>
+      </div>
+      <div class="rate rv">
+        <span class="small">Events</span>
+        <h3>Live painting</h3>
+        <p class="price">€900<small> per day</small></p>
+        <ul><li>Festivals and launches</li><li>Boards or shipping containers</li><li>Bring your own crowd</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof" aria-labelledby="proof-h">
+    <h2 id="proof-h" class="small muted" style="margin:0 0 24px">Painted for</h2>
+    <div class="band"><p><span>Port Nord Festival</span><span>★</span><span>Westkade Housing</span><span>★</span><span>Kirkgate Lane Primary</span><span>★</span><span>Ashgrove Street Fair</span><span>★</span><span>Mercearia Alva</span></p></div>
+    <div class="quotes">
+      <figure class="rv" style="margin:0"><blockquote>The kids walk the long way to school now, just to pass the wall. Best money our parents' association ever spent.</blockquote><figcaption class="small muted">Ruth Akers · Head teacher, Kirkgate Lane Primary</figcaption></figure>
+      <figure class="rv" style="margin:0"><blockquote>Kass painted 192 square metres in nine days, in the mistral, and still had time to teach our volunteers.</blockquote><figcaption class="small muted">Malik Benhassi · Director, Port Nord Festival</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div class="ph rv"><img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=1200&q=80&auto=format&fit=crop" alt="Worn paint brushes caked in bright colours" loading="lazy"></div>
+      <div>
+        <span class="small muted">About</span>
+        <h2 id="about-h">Started on shutters. Now it's gable ends.</h2>
+        <p>I grew up in Lagos and Leeds, painted my first shop shutter at sixteen, and have been working on walls full time since 2015. I draw everything by hand first, then scale it up with a grid and a lot of rope.</p>
+        <p>Every community wall starts with a workshop. The people who walk past it every day should recognise something of themselves in it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="commission" aria-labelledby="com-h">
+    <div class="sec-head">
+      <h2 id="com-h">Commission a wall</h2>
+      <p>Put in your wall size and get a ballpark straight away. I reply with sketches and dates within three working days.</p>
+    </div>
+    <div class="calc">
+      <div class="readout" aria-live="polite">
+        <div class="stage"><div class="w" id="stage-w"></div>
+          <svg id="stage-p" viewBox="0 0 10 30" role="img" aria-label="A 1.8 metre person, for scale"><circle cx="5" cy="3.2" r="3"/><path d="M1.5 8h7l-1 10h-1.2l-.6 12H4.3l-.6-12H2.5z"/></svg></div>
+        <p class="small muted" style="margin:10px 0 0">Drawn to scale. The figure is 1.8 m tall.</p>
+        <div class="nums">
+          <div><b id="o-area">60 m²</b><span class="small muted">Area</span></div>
+          <div><b id="o-price">€5,100</b><span class="small muted">From</span></div>
+          <div><b id="o-days">7</b><span class="small muted">Days on site</span></div>
+        </div>
+      </div>
+      <form data-enquire novalidate id="wall-form">
+        <div class="f dim"><label for="m-w">Wall width (m)</label><input id="m-w" name="width" type="number" inputmode="decimal" min="2" max="80" step="0.5" value="10" required></div>
+        <div class="f dim"><label for="m-h">Wall height (m)</label><input id="m-h" name="height" type="number" inputmode="decimal" min="2" max="40" step="0.5" value="6" required></div>
+        <div class="f"><label for="m-kind">Type of wall</label>
+          <select id="m-kind" name="kind" required><option value="85">Community</option><option value="140">Commercial</option></select></div>
+        <div class="f"><label for="m-surf">Surface</label>
+          <select id="m-surf" name="surface"><option>Brick</option><option>Render</option><option>Concrete</option><option>Metal shutter</option><option>Not sure</option></select></div>
+        <div class="f"><label for="m-name">Your name</label><input id="m-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="m-email">Email</label><input id="m-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f full"><label for="m-where">Where is the wall?</label><input id="m-where" name="where" placeholder="Street and city" required></div>
+        <div class="f full"><label for="m-msg">What should it say or show?</label><textarea id="m-msg" name="message" placeholder="Who walks past it, what the building is for, any deadline."></textarea></div>
+        <div class="form-foot">
+          <button class="btn" type="submit">Send wall details</button>
+          <span class="small muted">A photo of the wall helps. Reply with one later.</span>
+        </div>
+        <div data-done tabindex="-1" role="status"><p>Got it, <span data-name></span>. I'll look the wall up and send sketches within three days.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer>
+  <div><a class="logo" href="#/">Kass<span>/</span>Oye</a><p class="small muted" style="margin:10px 0 0">Studio 4, Keileweg 12, Rotterdam</p></div>
+  <div class="small"><a href="mailto:walls@example.com">walls@example.com</a><br><a href="#">Instagram</a> · <a href="#">TikTok</a></div>
+  <div class="small muted">© 2026 Kass Oyelaran<br>Built with WordPress.com</div>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'the-listener', title: 'The Listener', city: 'Rotterdam', size: '14 × 9 m', year: 2026, client: 'Westkade Housing Co-op', paint: '62 litres', days: 11, img: 'photo-1547891654-e66ed7ebb968',
+      story: 'A face nine metres tall on the gable end of a 1960s housing block. Residents picked the eyes from forty portraits taken at the summer street party, so nobody knows quite who it is.',
+      steps: ['Street party portrait booth, 140 sitters', 'Three sketches, residents voted on the stairwell noticeboard', 'Scaffold up, grid chalked, eyes first', 'Anti-graffiti coat and an unveiling with soup'],
+      pair: ['photo-1460661419201-fd4cecdf8a8b', 'photo-1520420097861-e4959843b682'] },
+    { slug: 'signal-yard', title: 'Signal Yard', city: 'Marseille', size: '32 × 6 m', year: 2025, client: 'Port Nord Festival', paint: '118 litres', days: 9, img: 'photo-1554188248-986adbb73be4',
+      story: 'A container yard wall facing the ferry terminal. The pattern is built from maritime signal flags, spelling the festival dates for anyone who can read them.',
+      steps: ['Flag alphabet worked into a repeat', 'Volunteers painted the base colours', 'Edges masked and cut in by hand', 'Painted live through the festival weekend'],
+      pair: ['photo-1505909182942-e2f09aee3e89', 'photo-1525909002-1b05e0c869d8'] },
+    { slug: 'corner-shop', title: 'Corner Shop Sunrise', city: 'Lisbon', size: '8 × 5 m', year: 2025, client: 'Mercearia Alva', paint: '21 litres', days: 4, img: 'photo-1505909182942-e2f09aee3e89',
+      story: 'A grocer on a steep corner wanted to be seen from the bottom of the hill. Three colours, big shapes, no words. Sales of oranges are up, apparently.',
+      steps: ['Walked the hill to find the sight lines', 'Colours matched to the fruit crates', 'Painted over two early mornings and two Sundays', 'Shutters painted to match'],
+      pair: ['photo-1525909002-1b05e0c869d8', 'photo-1460661419201-fd4cecdf8a8b'] },
+    { slug: 'school-run', title: 'School Run', city: 'Leeds', size: '22 × 3 m', year: 2024, client: 'Kirkgate Lane Primary', paint: '40 litres', days: 6, img: 'photo-1525909002-1b05e0c869d8',
+      story: 'A playground wall painted with 300 pupils. Every class got a stripe and a colour, and the result runs the full length of the walk to the gate.',
+      steps: ['Assembly talk and a drawing day', 'Each class chose a colour', 'Pupils rolled the stripes in shifts', 'Kass added the detail and the names'],
+      pair: ['photo-1520420097861-e4959843b682', 'photo-1554188248-986adbb73be4'] },
+    { slug: 'block-party', title: 'Block Party', city: 'Bristol', size: '18 × 7 m', year: 2023, client: 'Ashgrove Street Fair', paint: '55 litres', days: 8, img: 'photo-1532635241-17e820acc59f',
+      story: 'Painted behind the main stage of a street fair and left as a backdrop for the neighbourhood. It is still the photo spot most weekends.',
+      steps: ['Designed around the stage lighting', 'Spray and brush, no projector', 'Finished an hour before the first band', 'Varnished the week after'],
+      pair: ['photo-1554188248-986adbb73be4', 'photo-1505909182942-e2f09aee3e89'] },
+  ];
+  const CITIES = [
+    { name: 'Leeds', coord: '53.80 N · 1.55 W', x: 84, y: 12, c: 'var(--orange)', walls: ['school-run', { t: 'Underpass, Meanwood', note: 'Council, 2021' }] },
+    { name: 'Rotterdam', coord: '51.92 N · 4.48 E', x: 145, y: 31, c: 'var(--lime)', walls: ['the-listener', { t: 'Harbour Cats', note: 'Private, 2023' }] },
+    { name: 'Bristol', coord: '51.45 N · 2.59 W', x: 74, y: 36, c: 'var(--pink)', walls: ['block-party', { t: 'Night Bus', note: 'Shutter, 2022' }] },
+    { name: 'Marseille', coord: '43.30 N · 5.37 E', x: 150, y: 117, c: 'var(--cyan)', walls: ['signal-yard'] },
+    { name: 'Lisbon', coord: '38.72 N · 9.14 W', x: 9, y: 163, c: 'var(--orange)', walls: ['corner-shop', { t: 'Rua Nova shutters', note: 'Six shops, 2024' }] },
+  ];
+  const byslug = (s) => WORK.find((w) => w.slug === s);
+  const cityOf = (w) => CITIES.find((c) => c.name === w.city);
+
+  document.getElementById('map').innerHTML =
+    `<path class="route" d="M${CITIES.map((c) => `${c.x} ${c.y}`).join(' L')}"/>` +
+    CITIES.map((c) => `<circle cx="${c.x}" cy="${c.y}" r="5" style="fill:${c.c}"/><text x="${c.x > 120 ? c.x - 8 : c.x + 8}" y="${c.y + 2.5}" text-anchor="${c.x > 120 ? 'end' : 'start'}">${c.name}</text>`).join('');
+
+  document.getElementById('cities').innerHTML = CITIES.map((c) => `
+    <li class="city rv" style="--c:${c.c}">
+      <h3>${c.name}</h3><p class="coord small muted">${c.coord} · ${c.walls.length} wall${c.walls.length > 1 ? 's' : ''}</p>
+      ${c.walls.map((s) => typeof s === 'string' ? ((w) => `
+        <a class="wall" href="#/work/${w.slug}"><div class="ph">${pic(w.img, `${w.title}, mural in ${w.city}`, '', '120px')}</div>
+          <div><b>${w.title}</b><span class="small muted">${w.size} · ${w.year} · ${w.client}</span></div><span class="go" aria-hidden="true">→</span></a>`)(byslug(s))
+        : `<div class="wall plain"><span><b>${s.t}</b></span><span class="small">${s.note}</span></div>`).join('')}
+    </li>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="wp-head" style="--c:${cityOf(w).c}">
+      <a class="back small" href="#/walls">← Wall map</a>
+      <h1>${w.title}</h1>
+      <dl class="specs small">
+        <div><dt>City</dt><dd>${w.city}</dd></div><div><dt>Size</dt><dd>${w.size}</dd></div>
+        <div><dt>Year</dt><dd>${w.year}</dd></div><div><dt>Client</dt><dd>${w.client}</dd></div>
+        <div><dt>Paint</dt><dd>${w.paint}</dd></div><div><dt>On site</dt><dd>${w.days} days</dd></div>
+      </dl>
+    </div>
+    <div class="lead">${pic(w.img, `${w.title}, finished mural in ${w.city}`)}</div>
+    <div class="story" style="--c:${cityOf(w).c}"><p>${w.story}</p><ol class="steps">${w.steps.map((s) => `<li>${s}</li>`).join('')}</ol></div>
+    <div class="pair">
+      <div class="ph rv">${pic(w.pair[0], `${w.title}, work in progress`, '', '(max-width:560px) 100vw, 50vw')}</div>
+      <div class="ph rv">${pic(w.pair[1], `${w.title}, detail`, '', '(max-width:560px) 100vw, 50vw')}</div>
+    </div>
+    <div style="padding:40px var(--pad) 0"><a class="btn" href="#/commission">Commission a wall like this</a></div>
+    <a class="next" href="#/work/${next.slug}"><span class="small muted">Next wall · ${next.city}</span><b>${next.title} →</b></a>`;
+
+  // Wall calculator: live area, price and a to-scale drawing with a 1.8 m figure.
+  const $ = (id) => document.getElementById(id);
+  function calc() {
+    const w = Math.min(Math.max(parseFloat($('m-w').value) || 0, 0), 80);
+    const h = Math.min(Math.max(parseFloat($('m-h').value) || 0, 0), 40);
+    const area = w * h;
+    $('o-area').textContent = `${Math.round(area)} m²`;
+    $('o-price').textContent = '€' + (Math.round(Math.max(area * +$('m-kind').value, 2400) / 50) * 50).toLocaleString('en');
+    $('o-days').textContent = area ? Math.ceil(area / 12) + 2 : 0;
+    const box = $('stage-w').parentElement;
+    const s = Math.min((box.clientWidth - 40) / Math.max(w, 1), (box.clientHeight - 24) / Math.max(h, 1.8));
+    $('stage-w').style.width = `${w * s}px`;
+    $('stage-w').style.height = `${h * s}px`;
+    $('stage-p').style.height = `${1.8 * s}px`;
+    $('stage-p').style.width = `${0.6 * s}px`;
+  }
+  ['m-w', 'm-h', 'm-kind'].forEach((id) => $(id).addEventListener('input', calc));
+  addEventListener('resize', calc);
+  calc();
+</script>
+</body>
+</html>

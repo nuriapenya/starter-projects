@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mina Sorel · Still life and product photography</title>
+<meta name="description" content="Mina Sorel photographs still life and products for considered brands: ceramics, skincare, homeware and objects. Studio in London.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ece7df;
+    --bg2: #e3ddd3;
+    --ink: #2b2723;
+    --muted: #807669;
+    --line: #cec6b9;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+    --pad: clamp(18px, 4vw, 56px);
+    --sec: clamp(104px, 14vw, 200px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+  .lab { font: 500 11px/1.5 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  .ph { overflow: hidden; background: var(--bg2); }
+  .serif { font-family: var(--serif); font-weight: 400; }
+
+  header.top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 26px var(--pad); }
+  header nav { display: flex; gap: clamp(14px, 2.6vw, 32px); }
+  header nav:last-child { justify-content: flex-end; }
+  header a { text-decoration: none; }
+  header nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .name { font: 500 22px/1 var(--serif); letter-spacing: 0.02em; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; font: 500 11px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 200ms ease, color 200ms ease; }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+
+  /* The one idea: a contained photo, then one large serif sentence */
+  .hero { padding: clamp(24px, 5vw, 72px) var(--pad) 0; }
+  .hero .ph { width: min(100%, 760px); margin: 0 auto; aspect-ratio: 4 / 5; }
+  .hero figcaption { text-align: center; margin-top: 16px; }
+  .statement { padding: var(--sec) var(--pad) 0; text-align: center; }
+  .statement p { margin: 0 auto 36px; max-width: 18ch; font: 400 clamp(40px, 6.4vw, 96px)/1.04 var(--serif); letter-spacing: -0.015em; }
+  .statement em { font-style: italic; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2.4vw, 32px); padding: var(--sec) var(--pad) 0; }
+  .two figure { margin: 0; }
+  .two .ph { aspect-ratio: 4 / 5; }
+  .two figcaption { margin-top: 12px; }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .head { text-align: center; margin-bottom: clamp(36px, 5vw, 64px); }
+  h2 { margin: 10px 0 0; font: 400 clamp(40px, 5vw, 72px)/1 var(--serif); }
+
+  /* Projects: hairline index */
+  .idx { list-style: none; margin: 0 auto; padding: 0; max-width: 1100px; border-top: 1px solid var(--line); }
+  .idx a { display: grid; grid-template-columns: 96px 1fr auto; gap: clamp(16px, 3vw, 40px); align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .idx .ph { aspect-ratio: 1; }
+  .idx b { font: 400 clamp(26px, 2.8vw, 38px)/1.1 var(--serif); }
+  .idx a span:last-child { transition: transform 300ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .idx a:hover span:last-child { transform: translateX(6px); } }
+
+  /* Services */
+  .svc { max-width: 1100px; margin: 0 auto; border-top: 1px solid var(--line); }
+  .svc > div { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: clamp(16px, 4vw, 56px); padding: 28px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .svc h3 { margin: 0; font: 400 30px/1.1 var(--serif); }
+  .svc p { margin: 0; color: var(--muted); max-width: 48ch; }
+
+  .quote { max-width: 900px; margin: 0 auto; text-align: center; }
+  .quote blockquote { margin: 0 0 20px; font: italic 400 clamp(28px, 3.4vw, 46px)/1.2 var(--serif); }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 6vw, 96px); align-items: center; max-width: 1100px; margin: 0 auto; }
+  .about .ph { aspect-ratio: 4 / 5; }
+  .about p { margin: 0 0 16px; max-width: 44ch; }
+
+  /* Inquire */
+  .inq { max-width: 760px; margin: 0 auto; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 500 11px/1.5 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #b4aa9b; border-radius: 0; padding: 8px 0 10px; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232b2723' stroke-width='1.2'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  textarea { min-height: 100px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+  .form-foot { grid-column: 1 / -1; display: flex; justify-content: center; margin-top: 12px; }
+  [data-done] { display: none; grid-column: 1 / -1; text-align: center; }
+  [data-done] p { margin: 0; font: italic 400 clamp(28px, 3vw, 40px)/1.2 var(--serif); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer { margin-top: var(--sec); padding: 28px var(--pad) 36px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { text-decoration: none; }
+
+  /* Project page */
+  .pp { padding: clamp(24px, 4vw, 48px) var(--pad) 0; text-align: center; }
+  .pp h1 { margin: 36px 0 12px; font: 400 clamp(52px, 9vw, 136px)/0.95 var(--serif); }
+  .pp .lead { width: min(100%, 760px); margin: clamp(32px, 5vw, 64px) auto 0; aspect-ratio: 4 / 5; }
+  .pp .line { max-width: 22ch; margin: var(--sec) auto 0; font: 400 clamp(32px, 4vw, 56px)/1.12 var(--serif); }
+  .pp dl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 40px; margin: 40px 0 0; }
+  .pp dd { margin: 4px 0 0; }
+  .pp .two { padding-left: 0; padding-right: 0; text-align: left; }
+  .next { display: block; margin-top: var(--sec); padding-top: 20px; border-top: 1px solid var(--line); text-decoration: none; }
+  .next b { display: block; margin-top: 10px; font: 400 clamp(44px, 7vw, 104px)/1 var(--serif); }
+  .next:hover b { font-style: italic; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(16px); transition: opacity 1000ms var(--ease), transform 1000ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 860px) {
+    header.top { grid-template-columns: 1fr auto; }
+    header nav:first-child { display: none; }
+    .about { grid-template-columns: 1fr; }
+    .svc > div { grid-template-columns: 1fr; gap: 6px; }
+  }
+  @media (max-width: 560px) {
+    .two, form { grid-template-columns: 1fr; }
+    .two figure { margin-top: 0 !important; }
+    .idx a { grid-template-columns: 64px 1fr; }
+    .idx a span:last-child { display: none; }
+    .name { font-size: 19px; }
+  }
+</style>
+</head>
+<body data-site="Mina Sorel" data-title="Mina Sorel · Still life and product photography">
+
+<header class="top lab">
+  <nav aria-label="Sections"><a href="#/work">Projects</a><a href="#/services">Services</a></nav>
+  <a class="name" href="#/">Mina Sorel</a>
+  <nav aria-label="Main"><a href="#/about">Studio</a><a href="#/inquire">Inquire</a></nav>
+</header>
+
+<main data-view="home">
+  <figure class="hero" style="margin:0">
+    <div class="ph"><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=1600&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=1080&q=80&auto=format&fit=crop 1080w, https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=1600&q=80&auto=format&fit=crop 1600w" sizes="(max-width:800px) 100vw, 760px" alt="An amber glass dropper bottle on a turned wooden stand, with a palm leaf shadow on the wall behind" fetchpriority="high"></div>
+    <figcaption class="lab muted">Oleo Botanicals · Face oil, 2026</figcaption>
+  </figure>
+
+  <div class="statement rv">
+    <p>Quiet pictures of <em>beautiful things</em>, for brands that make them carefully.</p>
+    <a class="btn" href="#/inquire">Inquire</a>
+  </div>
+
+  <div class="two">
+    <figure class="rv"><div class="ph"><img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=1200&q=80&auto=format&fit=crop" alt="Speckled stoneware cups stacked on a pale shelf" loading="lazy"></div><figcaption class="lab muted">Halden Ceramics</figcaption></figure>
+    <figure class="rv" style="margin-top:clamp(0px,14vw,200px)"><div class="ph"><img src="https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?w=1200&q=80&auto=format&fit=crop" alt="A cream ceramic vase on a marble plinth beside a trailing plant" loading="lazy"></div><figcaption class="lab muted">Marrow Objects</figcaption></figure>
+  </div>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="head"><span class="lab muted">Selected</span><h2 id="work-h">Projects</h2></div>
+    <ul class="idx" id="idx"></ul>
+  </section>
+
+  <section id="services" aria-labelledby="svc-h">
+    <div class="head"><span class="lab muted">How we work</span><h2 id="svc-h">Services</h2></div>
+    <div class="svc">
+      <div class="rv"><h3>Product on white</h3><p>Clean, consistent images for shops and marketplaces. Shadows kept, colours matched to the object.</p><span class="lab">From £45 per image</span></div>
+      <div class="rv"><h3>Styled still life</h3><p>Set design, props and surfaces sourced for your brand. Up to twelve final images a day.</p><span class="lab">From £1,600 per day</span></div>
+      <div class="rv"><h3>Campaign</h3><p>Concept, set build and art direction for launches and seasonal stories, with usage agreed up front.</p><span class="lab">Quoted per project</span></div>
+    </div>
+  </section>
+
+  <section aria-label="Testimonial">
+    <figure class="quote rv" style="margin:0 auto">
+      <blockquote>Mina photographs a cup the way you'd want someone to describe your house. Our launch sold out in a week.</blockquote>
+      <figcaption class="lab muted">Tove Halden · Founder, Halden Ceramics</figcaption>
+    </figure>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div class="ph rv"><img src="https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?w=1200&q=80&auto=format&fit=crop" alt="A photography studio with softboxes and lights set around a white cyclorama" loading="lazy"></div>
+      <div>
+        <span class="lab muted">The studio</span>
+        <h2 id="about-h" style="margin:10px 0 24px">A small room with good light.</h2>
+        <p>I trained as a ceramicist before I picked up a camera, so I tend to light objects the way their makers see them: slowly, from the side, with the marks left in.</p>
+        <p>The studio is in Hackney Wick, with a prop room of surfaces, linens and odd vessels collected over twelve years.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="inquire" aria-labelledby="inq-h">
+    <div class="head"><span class="lab muted">Booking spring 2027</span><h2 id="inq-h">Inquire</h2></div>
+    <div class="inq">
+      <form data-enquire novalidate>
+        <div class="f"><label for="i-name">Name</label><input id="i-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="i-email">Email</label><input id="i-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="i-brand">Brand</label><input id="i-brand" name="brand" autocomplete="organization"></div>
+        <div class="f"><label for="i-type">Service</label>
+          <select id="i-type" name="type" required><option value="">Choose one</option><option>Product on white</option><option>Styled still life</option><option>Campaign</option></select></div>
+        <div class="f full"><label for="i-msg">What are we photographing?</label><textarea id="i-msg" name="message" required></textarea></div>
+        <div class="form-foot"><button class="btn" type="submit">Inquire</button></div>
+        <div data-done tabindex="-1" role="status"><p>Thank you, <span data-name></span>. I'll reply within two working days.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer class="lab">
+  <span>© 2026 Mina Sorel Studio</span>
+  <span><a href="#">Instagram</a> · <a href="mailto:hello@example.com">hello@example.com</a></span>
+  <span class="muted">Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'halden-ceramics', title: 'Halden Ceramics', kind: 'Launch', year: 2026, img: 'photo-1610701596007-11502861dcfa', alt: 'Speckled stoneware cups stacked on a pale shelf',
+      line: 'A first collection of tableware, shot on the shelves it was made to live on.',
+      stills: [['photo-1610701596061-2ecf227e85b2', 'Cream stoneware bowls and cups on a wooden table with chopping boards behind'], ['photo-1578749556568-bc2c40e68b61', 'Stacks of glazed blue plates and bowls on a slatted shelf']],
+      credits: [['Set design', 'Mina Sorel'], ['Props', 'Ada Finch'], ['Images', '36']] },
+    { slug: 'oleo-botanicals', title: 'Oleo Botanicals', kind: 'Campaign', year: 2026, img: 'photo-1608571423902-eed4a5ad8108', alt: 'An amber dropper bottle on a turned wooden stand under a palm leaf shadow',
+      line: 'Three face oils, one window and the hour of afternoon when the leaves cast the right shadow.',
+      stills: [['photo-1617897903246-719242758050', 'A small dropper bottle of oil on a wooden board with eucalyptus and linen'], ['photo-1584589167171-541ce45f1eea', 'Two green leaves in wooden vases on a white table']],
+      credits: [['Art direction', 'Jules Arno'], ['Retouch', 'Kai Benn'], ['Usage', 'Web and print, 2 years']] },
+    { slug: 'marrow-objects', title: 'Marrow Objects', kind: 'Catalogue', year: 2025, img: 'photo-1612196808214-b8e1d6145a8c', alt: 'A cream ceramic vase on a marble plinth beside a trailing plant',
+      line: 'A catalogue of vases for a small studio, each one photographed on the plinth it is sold with.',
+      stills: [['photo-1565193566173-7a0ee3dbe261', 'Three grey bottle vases with dried seed heads against a dark wall'], ['photo-1490312278390-ab64016e0aa9', 'Two white bud vases with pink blossom on a wooden tray']],
+      credits: [['Client', 'Marrow Objects'], ['Pieces', '22'], ['Surfaces', 'Plaster, marble, oak']] },
+    { slug: 'lune-home', title: 'Lune Home', kind: 'Seasonal story', year: 2025, img: 'photo-1602874801007-bd458bb1b8b6', alt: 'A lit candle in a glass jar on a sheepskin with fairy lights',
+      line: 'A winter story for a candle and homeware brand, built in the studio as three small rooms.',
+      stills: [['photo-1513161455079-7dc1de15ef3e', 'Dried grasses in a vase on a green chest of drawers under framed prints'], ['photo-1578500494198-246f612d3b3d', 'A tan sofa with a grey throw and a vase of pampas grass']],
+      credits: [['Set build', 'Rowan Kerr'], ['Styling', 'Mina Sorel'], ['Rooms', '3']] },
+    { slug: 'tessel-watches', title: 'Tessel Watches', kind: 'Product on white', year: 2024, img: 'photo-1542496658-e33a6d0d50f6', alt: 'A chronograph watch with a cream dial and brown leather strap on a pale grey ground',
+      line: 'A full range on white for a young watchmaker, with every dial lit to read at a glance.',
+      stills: [['photo-1523275335684-37898b6baf30', 'Two white watches lying on a pale grey surface'], ['photo-1471341971476-ae15ff5dd4ea', 'The studio set up with softboxes around a white cyclorama']],
+      credits: [['Models', '18'], ['Angles', '4 per model'], ['Turnaround', '5 days']] },
+  ];
+
+  document.getElementById('idx').innerHTML = WORK.map((w) => `
+    <li class="rv"><a href="#/work/${w.slug}"><div class="ph">${pic(w.img, w.alt, '', '96px')}</div>
+      <div><b>${w.title}</b><br><span class="lab muted">${w.kind} · ${w.year}</span></div><span class="lab" aria-hidden="true">View →</span></a></li>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="pp">
+      <a class="lab" href="#/work" style="text-decoration:none">← All projects</a>
+      <h1>${w.title}</h1>
+      <span class="lab muted">${w.kind} · ${w.year}</span>
+      <div class="ph lead">${pic(w.img, w.alt, '', '(max-width:800px) 100vw, 760px')}</div>
+      <p class="line rv">${w.line}</p>
+      <dl class="lab">${w.credits.map(([k, v]) => `<div><dt class="muted">${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <div class="two">${w.stills.map((s, i) => `<figure class="rv"${i ? ' style="margin-top:clamp(0px,10vw,140px)"' : ''}><div class="ph">${pic(s[0], s[1], '', '(max-width:560px) 100vw, 50vw')}</div></figure>`).join('')}</div>
+      <p style="margin-top:var(--sec)"><a class="btn" href="#/inquire">Inquire about a project like this</a></p>
+      <a class="next" href="#/work/${next.slug}"><span class="lab muted">Next project</span><b>${next.title}</b></a>
+    </div>`;
+</script>
+</body>
+</html>

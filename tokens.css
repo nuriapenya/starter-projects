@@ -1,0 +1,77 @@
+/*
+ * WordPress.com tokens for Lightning Week prototypes.
+ * Source: Brand OS WordPress.com AI-Kit (snapshot 2026-06-12), which maps to @wordpress/theme.
+ * Drop this file into a prototype and use the --wpcom-* properties.
+ * Draft: not a replacement for @wordpress/theme or the Dotcom Pattern Library.
+ */
+:root {
+	/* Brand */
+	--wpcom-brand: #3858e9;          /* Blueberry. CTAs, links, focus */
+	--wpcom-brand-active: #2e49d9;   /* hover / pressed */
+	--wpcom-on-brand: #eff0f2;       /* text on brand */
+	--wpcom-brand-surface: #ecf0f9;  /* light brand tint for callouts */
+	--wpcom-green: #1ed760;          /* Verdant. Pending brand refresh: use sparingly */
+
+	/* Surfaces */
+	--wpcom-bg: #ffffff;
+	--wpcom-bg-2: #f8f8f8;
+	--wpcom-bg-3: #f0f0f0;
+	--wpcom-bg-inverse: #2d2d2d;
+
+	/* Text */
+	--wpcom-text: #1e1e1e;
+	--wpcom-text-2: #6d6d6d;
+	--wpcom-text-disabled: #8a8a8a;
+	--wpcom-link: #3858e9;
+
+	/* Borders */
+	--wpcom-border: #d8d8d8;
+	--wpcom-border-strong: #8a8a8a;
+
+	/* Status: foreground / background */
+	--wpcom-success: #007f30;  --wpcom-success-bg: #c5f7cc;
+	--wpcom-warning: #926300;  --wpcom-warning-bg: #fde6bd;
+	--wpcom-error: #cc1818;    --wpcom-error-bg: #f6e6e3;
+	--wpcom-info: #006bd7;     --wpcom-info-bg: #deebfa;
+
+	/* Type. Recoleta is licensed and not bundled: Georgia is the approved fallback */
+	--wpcom-font-display: 'Recoleta', Georgia, 'Times New Roman', serif;
+	--wpcom-font-body: -apple-system, system-ui, 'Segoe UI', Roboto, 'Oxygen-Sans', Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+	--wpcom-font-mono: Menlo, Consolas, monaco, monospace;
+
+	--wpcom-h1: clamp(3.5rem, 6.5vw, 5.5rem);   /* lh 1.06, ls -0.03em */
+	--wpcom-h2: clamp(1.75rem, 3vw, 2.5rem);    /* lh 1.25, ls -0.01em */
+	--wpcom-h3: 1.375rem;                       /* lh 1.35 */
+	--wpcom-lead: 1.25rem;                      /* lh 1.55 */
+	--wpcom-body: 1.0625rem;                    /* lh 1.75 */
+	--wpcom-caption: 0.8125rem;                 /* lh 1.55 */
+	--wpcom-overline: 0.6875rem;                /* 700, uppercase, ls 0.1em */
+
+	/* Spacing: 4px base */
+	--wpcom-space-1: 4px;
+	--wpcom-space-2: 8px;
+	--wpcom-space-3: 12px;
+	--wpcom-space-4: 16px;
+	--wpcom-space-6: 24px;
+	--wpcom-space-8: 32px;
+	--wpcom-space-12: 48px;
+	--wpcom-space-16: 64px;
+
+	/* Motion: confirm and guide, never perform */
+	--wpcom-dur-instant: 100ms;
+	--wpcom-dur-fast: 200ms;
+	--wpcom-dur-normal: 300ms;
+	--wpcom-dur-slow: 500ms;
+	--wpcom-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+	--wpcom-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+	--wpcom-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--wpcom-dur-instant: 0ms;
+		--wpcom-dur-fast: 0ms;
+		--wpcom-dur-normal: 0ms;
+		--wpcom-dur-slow: 0ms;
+	}
+}

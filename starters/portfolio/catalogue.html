@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wren Halloway · Paintings and prints</title>
+<meta name="description" content="Wren Halloway makes large abstract paintings and small-edition screenprints in a shared studio in Leeds. Prints, originals and commissions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2efe6;
+    --card: #fbf9f3;
+    --ink: #161514;
+    --muted: #6e6a61;
+    --pink: #ff4fa3;
+    --blue: #1f5fd1;
+    --line: #161514;
+    --sans: 'Bricolage Grotesque', system-ui, sans-serif;
+    --mono: 'DM Mono', ui-monospace, monospace;
+    --pad: clamp(16px, 3vw, 40px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .mono { font: 400 13px/1.45 var(--mono); }
+  .muted { color: var(--muted); }
+  .up { text-transform: uppercase; letter-spacing: 0.04em; }
+
+  header.top { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; padding: 12px var(--pad); background: var(--paper); border-bottom: 1.5px solid var(--line); }
+  .wm { white-space: nowrap; font: 800 22px/1 var(--sans); font-stretch: 75%; text-transform: uppercase; letter-spacing: 0.01em; text-decoration: none; }
+  header nav { display: flex; align-items: center; gap: 4px; }
+  header nav a, .bag-btn { font: 500 14px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; padding: 9px 12px; border: 1.5px solid transparent; background: none; color: var(--ink); cursor: pointer; }
+  header nav a:hover { border-color: var(--line); }
+  .bag-btn { border-color: var(--line); background: var(--card); transition: transform 160ms var(--ease); }
+  .bag-btn:active { transform: scale(0.97); }
+  .bag-btn b { display: inline-block; min-width: 1.4em; margin-left: 4px; padding: 2px 5px; background: var(--ink); color: var(--paper); font-weight: 500; text-align: center; }
+  .bag-btn.bump b { animation: bump 300ms var(--ease); }
+  @keyframes bump { 40% { transform: scale(1.25); background: var(--pink); } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); border-radius: 0; font: 500 14px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; cursor: pointer; transition: transform 160ms var(--ease), background-color 150ms ease, color 150ms ease; }
+  .btn:hover { background: var(--pink); border-color: var(--pink); color: var(--ink); }
+  .btn:active { transform: scale(0.97); }
+  .btn.alt { background: var(--card); color: var(--ink); border-color: var(--line); }
+  .btn.alt:hover { background: var(--ink); color: var(--paper); }
+  .btn[disabled] { background: transparent; color: var(--muted); border-color: #b8b3a8; cursor: not-allowed; }
+
+  /* Hero: an index, not a banner */
+  .hero { display: grid; grid-template-columns: 1.3fr 1fr; border-bottom: 1.5px solid var(--line); }
+  .hero-l { padding: clamp(28px, 5vw, 72px) var(--pad); border-right: 1.5px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+  .hero h1 { margin: 0; font: 800 clamp(52px, 8.4vw, 148px)/0.86 var(--sans); font-stretch: 75%; letter-spacing: -0.02em; text-transform: uppercase; }
+  .hero h1 .pk { color: var(--pink); }
+  .hero h1 .bl { color: var(--blue); }
+  .hero-l p { max-width: 40ch; font-size: 19px; margin: 0; }
+  .index { list-style: none; margin: 0; padding: 0; }
+  .index li a { display: grid; grid-template-columns: 56px 1fr auto; gap: 8px; padding: 12px var(--pad); border-bottom: 1.5px solid var(--line); text-decoration: none; transition: background-color 120ms ease; }
+  .index li a:hover { background: var(--card); }
+  .index li:last-child a { border-bottom: 0; }
+  .hero-r .feature { aspect-ratio: 5 / 4; overflow: hidden; border-bottom: 1.5px solid var(--line); }
+
+  .sec-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px var(--pad); border-bottom: 1.5px solid var(--line); }
+  .sec-bar h2 { margin: 0; font: 800 clamp(32px, 4.5vw, 64px)/0.95 var(--sans); font-stretch: 75%; text-transform: uppercase; }
+
+  /* Works: label cards */
+  .works { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .w { text-decoration: none; border-right: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); padding: var(--pad); display: flex; flex-direction: column; gap: 14px; background: var(--paper); transition: background-color 150ms ease; }
+  .w:nth-child(3n) { border-right: 0; }
+  .w:hover { background: var(--card); }
+  .w .ph { aspect-ratio: 1 / 1; overflow: hidden; background: #e4dfd2; }
+  .w img { transition: transform 700ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .w:hover img { transform: scale(1.03); } }
+  .tag { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; padding: 10px 12px; background: var(--card); border: 1.5px solid var(--line); }
+  .tag .no { grid-row: span 3; font: 800 30px/1 var(--sans); font-stretch: 75%; }
+  .tag b { font: 600 17px/1.2 var(--sans); }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+  .dot.sold { background: var(--pink); }
+  .dot.avail { background: var(--blue); }
+
+  /* Shop */
+  .shop { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .item { border-right: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); padding: var(--pad); display: flex; flex-direction: column; gap: 12px; }
+  .item:nth-child(4n) { border-right: 0; }
+  .item .frame { aspect-ratio: 4 / 5; padding: 12%; background: var(--card); border: 1.5px solid var(--line); }
+  .item .frame .ph { width: 100%; height: 100%; box-shadow: 0 1px 0 rgba(0,0,0,0.08); }
+  .item h3 { margin: 0; font: 600 18px/1.2 var(--sans); }
+  .item .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .item .price { font: 800 26px/1 var(--sans); font-stretch: 75%; }
+  .item .btn { width: 100%; }
+  .left { color: var(--pink); }
+
+  /* Info */
+  .info { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .info > div { padding: clamp(24px, 3vw, 40px) var(--pad); border-right: 1.5px solid var(--line); }
+  .info > div:last-child { border-right: 0; }
+  .info h3 { margin: 0 0 14px; font: 800 26px/1 var(--sans); font-stretch: 75%; text-transform: uppercase; }
+  .cv { list-style: none; margin: 0; padding: 0; }
+  .cv li { display: grid; grid-template-columns: 52px 1fr; gap: 8px; padding: 8px 0; border-top: 1px dashed #a39e93; }
+  .portrait { aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 16px; border: 1.5px solid var(--line); }
+
+  form { display: grid; gap: 14px; }
+  .f { display: grid; gap: 5px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  label { font: 400 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; }
+  input, select, textarea { width: 100%; font: 400 16px/1.4 var(--sans); color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 0; padding: 11px 12px; }
+  select { appearance: none; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23161514' stroke-width='1.5'/%3E%3C/svg%3E") right 12px center no-repeat; }
+  textarea { min-height: 100px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; box-shadow: 4px 4px 0 var(--blue); }
+  [data-done] { display: none; padding: 16px; background: var(--card); border: 1.5px solid var(--line); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+  .letter { display: flex; gap: 0; margin-top: 12px; }
+  .letter input { border-right: 0; }
+
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 18px var(--pad) 28px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--blue); }
+
+  /* Bag drawer */
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); z-index: 20; background: var(--paper); border-left: 1.5px solid var(--line); display: flex; flex-direction: column; transform: translateX(100%); transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1); visibility: hidden; }
+  .drawer.open { transform: none; visibility: visible; }
+  .drawer header { display: flex; justify-content: space-between; align-items: center; padding: 14px var(--pad); border-bottom: 1.5px solid var(--line); }
+  .drawer ul { list-style: none; margin: 0; padding: 0; flex: 1; overflow: auto; }
+  .drawer li { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 12px var(--pad); border-bottom: 1.5px solid var(--line); }
+  .drawer li .ph { width: 56px; height: 70px; }
+  .drawer .total { padding: 16px var(--pad) 24px; border-top: 1.5px solid var(--line); display: grid; gap: 12px; }
+  .scrim { position: fixed; inset: 0; z-index: 15; background: rgba(22,21,20,0.35); opacity: 0; pointer-events: none; transition: opacity 250ms ease; }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+
+  /* Work page */
+  .wp { display: grid; grid-template-columns: 1.4fr 1fr; border-bottom: 1.5px solid var(--line); }
+  .wp .big { padding: var(--pad); border-right: 1.5px solid var(--line); background: #e9e5da; }
+  .wp .big .ph { aspect-ratio: 1 / 1; }
+  .wp aside { padding: var(--pad); display: flex; flex-direction: column; gap: 20px; }
+  .wp h1 { margin: 6px 0 0; font: 800 clamp(44px, 6vw, 96px)/0.9 var(--sans); font-stretch: 75%; text-transform: uppercase; }
+  .wp dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin: 0; padding: 14px 0; border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); }
+  .wp dt { color: var(--muted); }
+  .wp dd { margin: 0; }
+  .wp p { margin: 0; font-size: 18px; max-width: 44ch; }
+  .wp .next { margin-top: auto; text-decoration: none; display: block; padding-top: 14px; border-top: 1.5px solid var(--line); }
+  .wp .next b { display: block; font: 800 34px/1 var(--sans); font-stretch: 75%; text-transform: uppercase; }
+  .wp .next:hover b { color: var(--pink); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(10px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .drawer { transition: none; } .bag-btn.bump b { animation: none; } }
+  @media (max-width: 960px) {
+    .hero, .wp { grid-template-columns: 1fr; }
+    .hero-l, .wp .big { border-right: 0; border-bottom: 1.5px solid var(--line); }
+    .works { grid-template-columns: 1fr 1fr; }
+    .w:nth-child(3n) { border-right: 1.5px solid var(--line); }
+    .w:nth-child(2n) { border-right: 0; }
+    .shop { grid-template-columns: 1fr 1fr; }
+    .item:nth-child(2n) { border-right: 0; }
+    .info { grid-template-columns: 1fr; }
+    .info > div { border-right: 0; border-bottom: 1.5px solid var(--line); }
+  }
+  @media (max-width: 560px) {
+    .works, .shop { grid-template-columns: 1fr; }
+    .w, .item { border-right: 0 !important; }
+    header nav a.hide-sm { display: none; }
+    .wm { font-size: 18px; }
+    header nav a, .bag-btn { padding: 9px 7px; }
+  }
+</style>
+</head>
+<body data-site="Wren Halloway" data-title="Wren Halloway · Paintings and prints">
+
+<header class="top">
+  <a class="wm" href="#/">Wren Halloway</a>
+  <nav aria-label="Main">
+    <a href="#/works">Works</a>
+    <a href="#/shop">Shop</a>
+    <a class="hide-sm" href="#/info">Info</a>
+    <button class="bag-btn" type="button" id="bag-btn" aria-haspopup="dialog" aria-controls="bag">Bag<b id="bag-n">0</b></button>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero">
+    <div class="hero-l">
+      <h1>Paintings, <span class="pk">prints</span> and the occasional <span class="bl">mess</span>.</h1>
+      <div>
+        <p>I make large abstract paintings and small-edition screenprints in a shared studio in Leeds. Prints ship flat, signed and numbered.</p>
+        <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#/shop">Shop prints</a><a class="btn alt" href="#/info">Commission a painting</a></p>
+      </div>
+    </div>
+    <div class="hero-r">
+      <div class="feature"><img src="https://images.unsplash.com/photo-1531913764164-f85c52e6e654?w=1400&q=80&auto=format&fit=crop" alt="Large abstract painting in red and blue blocks" fetchpriority="high"></div>
+      <ol class="index mono" id="index"></ol>
+    </div>
+  </div>
+
+  <div id="works">
+    <div class="sec-bar"><h2>Works</h2><span class="mono muted">Paintings 2024 to 2026 · <span class="dot avail"></span>Available <span class="dot sold" style="margin-left:10px"></span>Sold</span></div>
+    <div class="works" id="works-grid"></div>
+  </div>
+
+  <div id="shop">
+    <div class="sec-bar"><h2>Print shop</h2><span class="mono muted">Screenprints on 300gsm Somerset · Free UK shipping over £80</span></div>
+    <div class="shop" id="shop-grid"></div>
+  </div>
+
+  <div id="info" class="info">
+    <div>
+      <div class="portrait"><img src="https://images.unsplash.com/photo-1459908676235-d5f02a50184b?w=1000&q=80&auto=format&fit=crop" alt="Paint brushes and jars on the studio table" loading="lazy"></div>
+      <h3>Info</h3>
+      <p>Wren Halloway (b. 1991) studied printmaking at Leeds Arts University. Her paintings start as screenprint offcuts, scaled up until they stop looking like anything.</p>
+    </div>
+    <div>
+      <h3>Shows</h3>
+      <ul class="cv mono">
+        <li><span>2026</span><span>Offcuts, solo, Sunny Bank Mills, Leeds</span></li>
+        <li><span>2025</span><span>Northern Print Biennale, group, Newcastle</span></li>
+        <li><span>2025</span><span>Paper Weight, group, Hepworth shop window</span></li>
+        <li><span>2024</span><span>Riso Club Annual, group, Manchester</span></li>
+        <li><span>2023</span><span>Graduate award, Leeds Arts University</span></li>
+      </ul>
+      <h3 style="margin-top:28px">Studio letter</h3>
+      <p class="mono muted" style="margin:0">New editions go to the list a day early. Four emails a year.</p>
+      <form class="letter" data-enquire novalidate>
+        <input name="name" type="email" aria-label="Email address" placeholder="you@example.com" required autocomplete="email">
+        <button class="btn" type="submit">Join</button>
+        <div data-done tabindex="-1" role="status" class="mono">You're on the list. <span data-name hidden></span></div>
+      </form>
+    </div>
+    <div>
+      <h3>Commissions</h3>
+      <form data-enquire novalidate>
+        <div class="two">
+          <div class="f"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
+          <div class="f"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="two">
+          <div class="f"><label for="c-size">Size</label>
+            <select id="c-size" name="size"><option>Up to 60 cm</option><option selected>60 to 120 cm</option><option>Over 120 cm</option></select></div>
+          <div class="f"><label for="c-when">Needed by</label><input id="c-when" name="when" type="month"></div>
+        </div>
+        <div class="f"><label for="c-msg">The room, the colours, the idea</label><textarea id="c-msg" name="message" required></textarea></div>
+        <button class="btn" type="submit">Send enquiry</button>
+        <div data-done tabindex="-1" role="status"><b>Thanks, <span data-name></span>.</b><p class="mono" style="margin:6px 0 0">I'll reply within a week with a sketch and a price.</p></div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer class="mono">
+  <span>© 2026 Wren Halloway</span>
+  <span><a href="#">Instagram</a> · <a href="mailto:studio@example.com">studio@example.com</a></span>
+  <span class="muted">Built with WordPress.com</span>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="bag" role="dialog" aria-modal="true" aria-label="Your bag" tabindex="-1">
+  <header><b class="mono up">Your bag</b><button class="btn alt" type="button" id="bag-close">Close</button></header>
+  <ul id="bag-list"></ul>
+  <div class="total">
+    <div style="display:flex;justify-content:space-between" class="mono"><span>Subtotal</span><b id="bag-total">£0</b></div>
+    <button class="btn" type="button" id="checkout">Checkout</button>
+    <span class="mono muted">Payments by WooCommerce. Shipping worked out at checkout.</span>
+  </div>
+</aside>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'harbour', no: '021', title: 'Harbour, late', medium: 'Acrylic and screenprint on canvas', size: '120 × 95 cm', year: 2026, status: 'avail', price: '£2,400', img: 'photo-1531913764164-f85c52e6e654',
+      text: 'Started from a misprinted harbour poster. The red is the same ink as the print edition below.' },
+    { slug: 'yellow-room', no: '020', title: 'Yellow room', medium: 'Acrylic on canvas', size: '140 × 90 cm', year: 2026, status: 'sold', img: 'photo-1532640331846-d2da5987c3ee',
+      text: 'Painted over a winter when the studio heating broke. Collected privately, Leeds.' },
+    { slug: 'blue-hours', no: '019', title: 'Blue hours', medium: 'Acrylic on canvas', size: '100 × 80 cm', year: 2025, status: 'avail', price: '£1,900', img: 'photo-1552312097-8ef75595e2a2',
+      text: 'Five layers of blue and one of yellow, sanded back between each.' },
+    { slug: 'offcut-7', no: '018', title: 'Offcut no. 7', medium: 'Oil and collage on board', size: '60 × 45 cm', year: 2025, status: 'sold', img: 'photo-1548685913-70235e21eab2',
+      text: 'Made from the trimmed edges of the Offcuts print run.' },
+    { slug: 'pink-weather', no: '017', title: 'Pink weather', medium: 'Acrylic on canvas', size: '90 × 60 cm', year: 2025, status: 'avail', price: '£1,350', img: 'photo-1531056416665-266c4099c928',
+      text: 'The softest thing I have made. It took eleven months.' },
+    { slug: 'night-shift', no: '016', title: 'Night shift', medium: 'Acrylic on linen', size: '120 × 90 cm', year: 2024, status: 'sold', img: 'photo-1551619276-f77b2c749711',
+      text: 'Painted at night, mostly in the dark, as an experiment I won’t repeat.' },
+  ];
+  const PRINTS = [
+    { id: 'p1', title: 'Harbour, late (print)', ed: 'Edition of 40', left: 12, price: 85, img: 'photo-1531913764164-f85c52e6e654' },
+    { id: 'p2', title: 'Offcuts I', ed: 'Edition of 30', left: 4, price: 65, img: 'photo-1548685913-70235e21eab2' },
+    { id: 'p3', title: 'Blue hours (print)', ed: 'Edition of 50', left: 31, price: 85, img: 'photo-1552312097-8ef75595e2a2' },
+    { id: 'p4', title: 'Studio floor', ed: 'Edition of 25', left: 0, price: 120, img: 'photo-1766083274393-e766c4b3d38a' },
+  ];
+
+  document.getElementById('index').innerHTML = WORK.slice(0, 4).map((w) => `
+    <li><a href="#/work/${w.slug}"><span>No. ${w.no}</span><span>${w.title}</span><span class="muted">${w.year}</span></a></li>`).join('');
+
+  const tag = (w) => `<div class="tag"><span class="no">${w.no}</span><b>${w.title}</b><span class="mono muted">${w.medium}, ${w.size}</span>
+    <span class="mono"><span class="dot ${w.status}"></span>${w.status === 'sold' ? 'Sold' : `Available · ${w.price}`}</span></div>`;
+
+  document.getElementById('works-grid').innerHTML = WORK.map((w) => `
+    <a class="w rv" href="#/work/${w.slug}"><div class="ph">${pic(w.img, `${w.title}, ${w.medium.toLowerCase()}`, '', '(max-width:560px) 100vw, 33vw')}</div>${tag(w)}</a>`).join('');
+
+  document.getElementById('shop-grid').innerHTML = PRINTS.map((p) => `
+    <div class="item rv">
+      <div class="frame"><div class="ph">${pic(p.img, `${p.title}, screenprint`, '', '25vw')}</div></div>
+      <h3>${p.title}</h3>
+      <div class="row"><span class="mono muted">${p.ed} · 50 × 70 cm</span></div>
+      <div class="row"><span class="price">£${p.price}</span><span class="mono ${p.left && p.left < 10 ? 'left' : 'muted'}">${p.left ? `${p.left} left` : 'Sold out'}</span></div>
+      <button class="btn" type="button" data-add="${p.id}" ${p.left ? '' : 'disabled'}>${p.left ? 'Add to bag' : 'Sold out'}</button>
+    </div>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="wp">
+      <div class="big"><div class="ph">${pic(w.img, `${w.title}, ${w.medium.toLowerCase()}`, '', '60vw')}</div></div>
+      <aside>
+        <a class="mono" href="#/works" style="text-decoration:none">← All works</a>
+        <div><span class="mono muted">No. ${w.no}</span><h1>${w.title}</h1></div>
+        <dl class="mono"><dt>Medium</dt><dd>${w.medium}</dd><dt>Size</dt><dd>${w.size}</dd><dt>Year</dt><dd>${w.year}</dd>
+          <dt>Status</dt><dd><span class="dot ${w.status}"></span>${w.status === 'sold' ? 'Sold' : `Available · ${w.price}`}</dd></dl>
+        <p>${w.text}</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          ${w.status === 'sold' ? '<a class="btn" href="#/info">Commission something similar</a>' : '<a class="btn" href="#/info">Enquire about this painting</a>'}
+          <a class="btn alt" href="#/shop">See prints</a>
+        </div>
+        <a class="next" href="#/work/${next.slug}"><span class="mono muted">Next · No. ${next.no}</span><b>${next.title} →</b></a>
+      </aside>
+    </div>`;
+
+  // Bag
+  const bag = [];
+  const $ = (id) => document.getElementById(id);
+  const openBag = (open) => {
+    $('bag').classList.toggle('open', open); $('scrim').classList.toggle('open', open);
+    if (open) $('bag').focus(); else $('bag-btn').focus();
+  };
+  const drawBag = () => {
+    $('bag-n').textContent = bag.length;
+    $('bag-list').innerHTML = bag.length ? bag.map((p, i) => `
+      <li><div class="ph">${pic(p.img, '', '', '56px')}</div><div><b>${p.title}</b><br><span class="mono muted">${p.ed}</span></div>
+      <div style="text-align:right"><b class="mono">£${p.price}</b><br><button class="mono" style="background:none;border:0;padding:0;cursor:pointer;text-decoration:underline" data-rm="${i}">Remove</button></div></li>`).join('')
+      : '<li style="display:block" class="mono muted">Nothing here yet.</li>';
+    $('bag-total').textContent = `£${bag.reduce((s, p) => s + p.price, 0)}`;
+  };
+  document.addEventListener('click', (e) => {
+    const add = e.target.closest('[data-add]');
+    if (add) {
+      bag.push(PRINTS.find((p) => p.id === add.dataset.add)); drawBag();
+      const b = $('bag-btn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+      add.textContent = 'Added'; setTimeout(() => { add.textContent = 'Add to bag'; }, 1200);
+    }
+    const rm = e.target.closest('[data-rm]');
+    if (rm) { bag.splice(+rm.dataset.rm, 1); drawBag(); }
+  });
+  $('bag-btn').addEventListener('click', () => openBag(true));
+  $('bag-close').addEventListener('click', () => openBag(false));
+  $('scrim').addEventListener('click', () => openBag(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('bag').classList.contains('open')) openBag(false); });
+  $('checkout').addEventListener('click', () => { $('checkout').textContent = 'Checkout is off in this preview'; });
+  drawBag();
+</script>
+</body>
+</html>

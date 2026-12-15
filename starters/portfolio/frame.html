@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ilse Varga · Director and cinematographer</title>
+<meta name="description" content="Ilse Varga directs shorts, commercials and music videos and shoots features as a cinematographer. Represented in Europe and the UK.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Barlow:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050505;
+    --bg2: #0f0e0d;
+    --text: #efe8dc;
+    --muted: #8a8276;
+    --line: #23211e;
+    --red: #d8452b;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --sans: 'Barlow', system-ui, sans-serif;
+    --pad: clamp(18px, 4vw, 56px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .cap { font: 500 12px/1.5 var(--cond); letter-spacing: 0.22em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  .scope { aspect-ratio: 2.39 / 1; overflow: hidden; background: var(--bg2); }
+
+  header.top { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px var(--pad); background: rgba(5,5,5,0.86); backdrop-filter: blur(10px); }
+  .name { font: 600 15px/1 var(--cond); letter-spacing: 0.32em; text-transform: uppercase; text-decoration: none; }
+  header nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 32px); }
+  header nav a:not(.btn) { font: 500 13px/1 var(--cond); letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color 150ms ease; }
+  header nav a:not(.btn):hover { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; background: var(--text); color: var(--bg); border: 0; font: 600 13px/1 var(--cond); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 160ms var(--ease), background-color 160ms ease; }
+  .btn:hover { background: var(--red); color: var(--text); }
+  .btn:active { transform: scale(0.97); }
+  .btn.line { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px #4a463f; }
+  .btn.line:hover { box-shadow: inset 0 0 0 1px var(--text); }
+
+  /* Hero: the matte opens to 2.39:1 */
+  .hero { position: relative; padding: 0 var(--pad); }
+  .hero .scope { position: relative; }
+  .hero img { filter: contrast(1.05) saturate(0.9); }
+  .bar { position: absolute; left: 0; right: 0; height: 0; background: var(--bg); z-index: 1; }
+  .bar.t { top: 0; } .bar.b { bottom: 0; }
+  .hud { position: absolute; z-index: 2; inset: 0; padding: clamp(10px, 2vw, 22px); display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+  .hud .row { display: flex; justify-content: space-between; gap: 12px; text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
+  .rec::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--red); vertical-align: 1px; }
+  .hero h1 { position: absolute; z-index: 2; left: 0; right: 0; bottom: 18%; margin: 0; text-align: center; font: italic 400 clamp(22px, 3.4vw, 46px)/1.15 var(--serif); text-shadow: 0 2px 18px rgba(0,0,0,0.7); padding: 0 16px; }
+  .hero-foot { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; padding: clamp(24px, 4vw, 44px) 0 0; }
+  .hero-foot p { margin: 0; max-width: 48ch; font: 400 clamp(20px, 2vw, 26px)/1.35 var(--serif); }
+  .laurels { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: clamp(28px, 4vw, 44px); padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); justify-content: center; text-align: center; }
+  .laurels span { font: 500 italic 17px/1.25 var(--serif); }
+  .laurels span small { display: block; font: 500 11px/1.5 var(--cond); font-style: normal; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+
+  section { padding: clamp(72px, 10vw, 140px) var(--pad) 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+  .sec-head h2 { margin: 0; font: 500 clamp(36px, 5vw, 72px)/1 var(--serif); }
+
+  /* Films: stacked scope stills */
+  .film { display: block; text-decoration: none; margin-bottom: clamp(40px, 6vw, 72px); }
+  .film .scope img { transition: transform 1200ms var(--ease), filter 400ms ease; filter: saturate(0.85); }
+  @media (hover: hover) and (pointer: fine) { .film:hover .scope img { transform: scale(1.02); filter: saturate(1); } }
+  .film .meta { display: grid; grid-template-columns: 60px 1fr auto; gap: 16px; align-items: baseline; padding-top: 14px; }
+  .film h3 { margin: 0; font: 500 clamp(28px, 3.4vw, 46px)/1 var(--serif); transition: color 160ms ease; }
+  .film:hover h3 { color: var(--red); }
+  .film .laurel { margin: 6px 0 0; font: italic 400 17px/1.3 var(--serif); color: var(--muted); }
+
+  /* Hire */
+  .hire { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .hire > div { padding: 24px 24px 28px 0; }
+  .hire > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .hire h3 { margin: 10px 0 8px; font: 500 30px/1.05 var(--serif); }
+  .hire .fee { font: 600 22px/1.2 var(--cond); letter-spacing: 0.04em; margin: 14px 0; }
+  .hire ul { margin: 0; padding: 0; list-style: none; color: #bdb5a8; font-size: 15px; }
+  .hire li { padding: 7px 0; border-top: 1px solid var(--line); }
+
+  /* Press */
+  .press { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); }
+  .press blockquote { margin: 0; font: italic 400 clamp(22px, 2.2vw, 30px)/1.25 var(--serif); }
+  .press figcaption { margin-top: 12px; }
+
+  /* About with credits roll */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 72px); align-items: start; }
+  .about .scope { margin-bottom: 20px; }
+  .about p { color: #cfc8bb; margin: 0 0 14px; max-width: 50ch; }
+  .roll { position: relative; height: clamp(320px, 40vw, 460px); overflow: hidden; background: #000; text-align: center; -webkit-mask: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+  .roll-inner { padding: 40px 16px; }
+  .roll dl { margin: 0 0 26px; }
+  .roll dt { font: 500 11px/1.6 var(--cond); letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
+  .roll dd { margin: 2px 0 0; font: 500 21px/1.3 var(--serif); }
+  .roll h3 { margin: 0 0 26px; font: 600 14px/1 var(--cond); letter-spacing: 0.4em; text-transform: uppercase; }
+  .roll-ctl { position: absolute; right: 10px; bottom: 10px; z-index: 2; padding: 6px 10px; background: rgba(15,14,13,0.9); color: var(--text); border: 1px solid var(--line); font: 500 11px/1 var(--cond); letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+
+  /* Representation */
+  .reps { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: clamp(28px, 4vw, 48px); }
+  .rep { background: var(--bg); padding: clamp(20px, 3vw, 32px); }
+  .rep h3 { margin: 8px 0 6px; font: 500 30px/1.1 var(--serif); }
+  .rep p { margin: 0; color: #cfc8bb; font-size: 15px; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; max-width: 900px; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 500 11px/1.5 var(--cond); letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--text); background: transparent; border: 0; border-bottom: 1px solid #3a3732; border-radius: 0; padding: 8px 0 10px; color-scheme: dark; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23efe8dc' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  select option { background: var(--bg2); }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--text); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  [data-done] { display: none; grid-column: 1 / -1; padding: 28px 0; border-top: 1px solid var(--line); }
+  [data-done] p { margin: 0; font: italic 400 clamp(24px, 2.6vw, 34px)/1.25 var(--serif); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer { margin-top: clamp(80px, 11vw, 150px); padding: 40px var(--pad) 48px; border-top: 1px solid var(--line); text-align: center; display: grid; gap: 10px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--red); }
+
+  /* Film page */
+  .fp { padding: clamp(24px, 4vw, 48px) var(--pad) 0; }
+  .fp-title { text-align: center; padding: clamp(28px, 5vw, 64px) 0 clamp(20px, 3vw, 36px); }
+  .fp-title h1 { margin: 10px 0 0; font: 500 clamp(48px, 9vw, 140px)/0.95 var(--serif); }
+  .fp-title .laurel { margin: 16px 0 0; font: italic 400 19px/1.3 var(--serif); color: var(--muted); }
+  .fp-body { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(24px, 5vw, 72px); padding: clamp(36px, 5vw, 64px) 0; }
+  .fp-body dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; margin: 0; align-content: start; }
+  .fp-body dd { margin: 0; }
+  .logline { margin: 0 0 18px; font: italic 400 clamp(24px, 2.6vw, 34px)/1.25 var(--serif); }
+  .stills { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stills .scope:first-child { grid-column: 1 / -1; }
+  .next { display: block; margin-top: clamp(64px, 9vw, 120px); padding-top: 18px; border-top: 1px solid var(--line); text-decoration: none; text-align: center; }
+  .next b { display: block; margin-top: 8px; font: 500 clamp(40px, 7vw, 104px)/1 var(--serif); transition: color 160ms ease; }
+  .next:hover b { color: var(--red); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .hero .bar { animation: matte 1600ms var(--ease) 300ms both; }
+    @keyframes matte { from { height: 50%; } to { height: 0; } }
+    .js .roll-inner { animation: roll 38s linear infinite; }
+    .roll.paused .roll-inner { animation-play-state: paused; }
+    @keyframes roll { from { transform: translateY(clamp(320px, 40vw, 460px)); } to { transform: translateY(-100%); } }
+    .js .rv { opacity: 0; transition: opacity 1000ms ease; }
+    .js .rv.in { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bar { display: none; } .roll { overflow: auto; } .roll-ctl { display: none; } }
+  @media (max-width: 900px) {
+    .hire, .press, .about, .fp-body { grid-template-columns: 1fr; }
+    .hire > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .hero-foot { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .reps, form, .stills { grid-template-columns: 1fr; }
+    .film .meta { grid-template-columns: 1fr; gap: 4px; }
+    header nav a.hide-sm { display: none; }
+    .btn { padding: 11px 12px; letter-spacing: 0.14em; }
+    .hud .row span:nth-child(2) { display: none; }
+    .hero h1 { bottom: 10%; }
+  }
+</style>
+</head>
+<body data-site="Ilse Varga" data-title="Ilse Varga · Director and cinematographer">
+
+<header class="top">
+  <a class="name" href="#/">Ilse Varga</a>
+  <nav aria-label="Main">
+    <a href="#/films">Films</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a class="btn" href="#/representation">Contact representation</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero">
+    <div class="scope">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=2200&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1080&q=80&auto=format&fit=crop 1080w, https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600&q=80&auto=format&fit=crop 1600w, https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=2400&q=80&auto=format&fit=crop 2400w" sizes="100vw" alt="Still from Salt Road: an empty desert highway between red rock walls at dusk" fetchpriority="high">
+      <div class="bar t" aria-hidden="true"></div><div class="bar b" aria-hidden="true"></div>
+      <div class="hud cap" aria-hidden="true">
+        <div class="row"><span class="rec">Reel 2026</span><span>2.39 : 1 · 24 fps</span><span id="tc">01:00:00:00</span></div>
+        <div class="row"><span>Salt Road (2025)</span><span>Dir. of photography</span></div>
+      </div>
+      <h1>Ilse Varga directs and shoots films about people a long way from home.</h1>
+    </div>
+    <div class="hero-foot">
+      <p>Director of shorts, commercials and music videos. Cinematographer on features. Based in Budapest, working anywhere with a passport stamp.</p>
+      <a class="btn line" href="#/films">Watch the reel · 2:14</a>
+    </div>
+    <div class="laurels" aria-label="Festival selections">
+      <span><small>Official Selection</small>Hollowmere Film Festival 2025</span>
+      <span><small>Best Cinematography</small>Danube Short Film Days 2024</span>
+      <span><small>Official Selection</small>Northlight International 2024</span>
+      <span><small>Winner, Music Video</small>Kestrel Awards 2023</span>
+    </div>
+  </div>
+
+  <section id="films" aria-labelledby="films-h">
+    <div class="sec-head"><h2 id="films-h">Films</h2><span class="cap muted">Selected · 2022 to 2026</span></div>
+    <div id="film-list"></div>
+  </section>
+
+  <section id="hire" aria-labelledby="hire-h">
+    <div class="sec-head"><h2 id="hire-h">What I'm hired for</h2><span class="cap muted">Booking from spring 2027</span></div>
+    <div class="hire">
+      <div class="rv">
+        <span class="cap muted">01 · Director</span>
+        <h3>Commercials and branded film</h3>
+        <p class="fee">Treatment in 5 working days</p>
+        <ul><li>Through Saltmarsh Pictures</li><li>Budgets from €60,000</li><li>Shoots in Europe, North Africa, Iceland</li></ul>
+      </div>
+      <div class="rv">
+        <span class="cap muted">02 · Cinematographer</span>
+        <h3>Features and shorts</h3>
+        <p class="fee">From €1,400 a day</p>
+        <ul><li>Through Carrow &amp; Lyle</li><li>Own anamorphic lens set</li><li>Prep days at half rate</li></ul>
+      </div>
+      <div class="rv">
+        <span class="cap muted">03 · Director</span>
+        <h3>Music videos</h3>
+        <p class="fee">Budgets from €15,000</p>
+        <ul><li>Direct or through Saltmarsh</li><li>One idea, pitched in a page</li><li>Vertical cut included</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="press" aria-labelledby="press-h">
+    <div class="sec-head"><h2 id="press-h">Press</h2></div>
+    <div class="press">
+      <figure class="rv" style="margin:0"><blockquote>Varga lets a landscape sit on screen until it starts to say something.</blockquote><figcaption class="cap muted">Frame Rate Quarterly, on Salt Road</figcaption></figure>
+      <figure class="rv" style="margin:0"><blockquote>The most patient camera at the festival this year.</blockquote><figcaption class="cap muted">Hollowmere jury notes, 2025</figcaption></figure>
+      <figure class="rv" style="margin:0"><blockquote>Fourteen minutes, three lines of dialogue, and I still think about the boat.</blockquote><figcaption class="cap muted">Short Cuts Review, on The Boathouse</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div>
+        <div class="scope rv"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1400&q=80&auto=format&fit=crop" alt="An old film projector throwing light through smoke in a dark room" loading="lazy"></div>
+        <h2 id="about-h" style="margin:0 0 14px;font:500 clamp(36px,5vw,72px)/1 var(--serif)">About</h2>
+        <p>I grew up above my parents' cinema in Pécs and learned to load a projector before I could ride a bike. Film school in Budapest, then eight years as a camera assistant and operator.</p>
+        <p>I shoot mostly on location, mostly at the edges of the day, with a small crew. I like scripts with more weather than dialogue.</p>
+      </div>
+      <div>
+        <div class="roll" id="roll" aria-label="Selected credits">
+          <div class="roll-inner">
+            <h3>Selected credits</h3>
+            <dl><dt>Director of photography</dt><dd>Salt Road · feature, 2025</dd></dl>
+            <dl><dt>Writer, director</dt><dd>The Boathouse · short, 2024</dd></dl>
+            <dl><dt>Director</dt><dd>Blue Hour Line · music video for Mira Kalt, 2023</dd></dl>
+            <dl><dt>Director</dt><dd>Low Tide · campaign for Vessel Outdoor, 2024</dd></dl>
+            <dl><dt>Director of photography</dt><dd>Ash Valley · short, 2022</dd></dl>
+            <dl><dt>Camera operator</dt><dd>The Long Field · feature, 2021</dd></dl>
+            <dl><dt>First assistant camera</dt><dd>Nine features, 2014 to 2020</dd></dl>
+            <dl><dt>Languages</dt><dd>Hungarian, English, German</dd></dl>
+            <dl><dt>Represented by</dt><dd>Saltmarsh Pictures · Carrow &amp; Lyle</dd></dl>
+          </div>
+          <button class="roll-ctl" type="button" id="roll-ctl" aria-pressed="false">Pause roll</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="representation" aria-labelledby="rep-h">
+    <div class="sec-head"><h2 id="rep-h">Contact representation</h2><span class="cap muted">Replies within 2 working days</span></div>
+    <div class="reps">
+      <div class="rep"><span class="cap muted">Commercials and music videos</span><h3>Saltmarsh Pictures</h3><p>Dora Lindt, Executive Producer<br>London and Budapest · <a href="mailto:dora@example.com">dora@example.com</a></p></div>
+      <div class="rep"><span class="cap muted">Features and drama</span><h3>Carrow &amp; Lyle</h3><p>Tobias Reyne, Agent<br>London · <a href="mailto:tobias@example.com">tobias@example.com</a></p></div>
+    </div>
+    <form data-enquire novalidate>
+      <div class="f"><label for="r-name">Your name</label><input id="r-name" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="r-co">Production company or agency</label><input id="r-co" name="company" autocomplete="organization"></div>
+      <div class="f"><label for="r-type">Project</label>
+        <select id="r-type" name="type" required>
+          <option value="">Choose one</option><option>Commercial or branded film</option><option>Music video</option><option>Feature or series, as DP</option><option>Short film</option>
+        </select></div>
+      <div class="f full"><label for="r-msg">Dates, location and where the script or board is at</label><textarea id="r-msg" name="message" required></textarea></div>
+      <div class="form-foot"><button class="btn" type="submit">Send to representation</button><span class="cap muted">Routed to the right agent automatically</span></div>
+      <div data-done tabindex="-1" role="status"><p>Thank you, <span data-name></span>. <span id="rep-to">Dora</span> will be in touch within two working days.</p></div>
+    </form>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer>
+  <span class="name" style="font-size:13px">Ilse Varga</span>
+  <span class="cap muted">Director · Cinematographer · Budapest</span>
+  <span class="cap"><a href="#">Vimeo</a> · <a href="#">Instagram</a> · <a href="#">Press kit</a></span>
+  <span class="cap muted">© 2026 · Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'salt-road', title: 'Salt Road', kind: 'Feature', runtime: '104 min', role: 'Director of photography', year: 2025, img: 'photo-1500530855697-b586d89ba3ee',
+      laurel: 'Official Selection, Hollowmere Film Festival 2025', director: 'Ana Kerr', prod: 'Longshade Films',
+      logline: 'A truck driver takes her estranged son across the desert to scatter his father, and neither of them wants to talk first.',
+      notes: 'Shot in 26 days on anamorphic lenses, almost entirely in the first and last hours of light. We kept the camera at the height of the cab for the whole film.',
+      stills: ['photo-1519681393784-d120267933ba', 'photo-1555655139-6098ba690004', 'photo-1491824989090-cc2d0b57eb0d'],
+      credits: [['Director', 'Ana Kerr'], ['Director of photography', 'Ilse Varga'], ['Colourist', 'Bence Moll']] },
+    { slug: 'the-boathouse', title: 'The Boathouse', kind: 'Short', runtime: '14 min', role: 'Writer, director', year: 2024, img: 'photo-1470770841072-f978cf4d019e',
+      laurel: 'Best Cinematography, Danube Short Film Days 2024', director: 'Ilse Varga', prod: 'Saltmarsh Pictures',
+      logline: 'Two sisters meet at the lake house they have to sell, and spend the afternoon pretending they are not.',
+      notes: 'Three lines of dialogue. Most of the story is told by where the sisters stand in the frame and who looks at the water.',
+      stills: ['photo-1486707471592-8e7eb7e36f78', 'photo-1533933269825-da140ad3132f', 'photo-1517462964-21fdcec3f25b'],
+      credits: [['Writer, director', 'Ilse Varga'], ['Producer', 'Dora Lindt'], ['Sound', 'Pál Herczeg']] },
+    { slug: 'blue-hour-line', title: 'Blue Hour Line', kind: 'Music video', runtime: '4 min', role: 'Director', year: 2023, img: 'photo-1519608487953-e999c86e7455',
+      laurel: 'Winner, Music Video, Kestrel Awards 2023', director: 'Ilse Varga', prod: 'Saltmarsh Pictures',
+      logline: 'Mira Kalt walks the last tram line home, and the city switches off behind her one street at a time.',
+      notes: 'One night, one street, four takes. The lights were real; we paid the shops to leave their signs on.',
+      stills: ['photo-1555655139-6098ba690004', 'photo-1517462964-21fdcec3f25b', 'photo-1519681393784-d120267933ba'],
+      credits: [['Director', 'Ilse Varga'], ['Artist', 'Mira Kalt'], ['Gaffer', 'Lőrinc Fazekas']] },
+    { slug: 'low-tide', title: 'Low Tide', kind: 'Commercial', runtime: '60 s and 30 s', role: 'Director', year: 2024, img: 'photo-1507525428034-b723cf961d3e',
+      laurel: 'Shortlist, Kestrel Awards 2024', director: 'Ilse Varga', prod: 'Saltmarsh Pictures for Vessel Outdoor',
+      logline: 'A campaign for an outdoor clothing brand with no running, no mountains and no slow motion. Just people staying out a little too long.',
+      notes: 'Cast from swimming clubs along the coast. Shot over two tides in one day, with a crew of nine.',
+      stills: ['photo-1491824989090-cc2d0b57eb0d', 'photo-1533933269825-da140ad3132f', 'photo-1470770841072-f978cf4d019e'],
+      credits: [['Director', 'Ilse Varga'], ['Agency', 'Northfold'], ['Editor', 'Kasia Brenn']] },
+    { slug: 'ash-valley', title: 'Ash Valley', kind: 'Short', runtime: '22 min', role: 'Director of photography', year: 2022, img: 'photo-1484402628941-0bb40fc029e7',
+      laurel: 'Official Selection, Northlight International 2024', director: 'Marek Holub', prod: 'Grain Collective',
+      logline: 'A forest ranger counts the trees lost to a fire and finds one family still living among them.',
+      notes: 'We waited eleven days for the fog. The film is built from the four mornings it came.',
+      stills: ['photo-1486707471592-8e7eb7e36f78', 'photo-1598690594129-f79eee68761f', 'photo-1491824989090-cc2d0b57eb0d'],
+      credits: [['Director', 'Marek Holub'], ['Director of photography', 'Ilse Varga'], ['Music', 'Ilka Sor']] },
+  ];
+
+  document.getElementById('film-list').innerHTML = WORK.map((w, i) => `
+    <a class="film rv" href="#/work/${w.slug}">
+      <div class="scope">${pic(w.img, `Still from ${w.title}, ${w.kind.toLowerCase()}`)}</div>
+      <div class="meta"><span class="cap muted">${String(i + 1).padStart(2, '0')}</span>
+        <div><h3>${w.title}</h3><p class="laurel">${w.laurel}</p></div>
+        <span class="cap muted">${w.kind} · ${w.runtime} · ${w.role} · ${w.year}</span></div>
+    </a>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="fp">
+      <a class="cap muted" href="#/films" style="text-decoration:none">← All films</a>
+      <div class="fp-title"><span class="cap muted">${w.kind} · ${w.year}</span><h1>${w.title}</h1><p class="laurel">${w.laurel}</p></div>
+      <div class="scope">${pic(w.img, `Still from ${w.title}`)}</div>
+      <div class="fp-body">
+        <dl class="cap"><dt class="muted">Role</dt><dd>${w.role}</dd><dt class="muted">Runtime</dt><dd>${w.runtime}</dd>
+          <dt class="muted">Director</dt><dd>${w.director}</dd><dt class="muted">Production</dt><dd>${w.prod}</dd>
+          ${w.credits.map(([k, v]) => `<dt class="muted">${k}</dt><dd>${v}</dd>`).join('')}</dl>
+        <div><p class="logline">${w.logline}</p><p style="color:#cfc8bb;max-width:56ch">${w.notes}</p>
+          <p style="margin-top:24px"><a class="btn" href="#/representation">Contact representation</a></p></div>
+      </div>
+      <div class="stills">${w.stills.map((s, i) => `<div class="scope rv">${pic(s, `${w.title}, still ${i + 2}`, '', i ? '(max-width:560px) 100vw, 50vw' : '100vw')}</div>`).join('')}</div>
+      <a class="next" href="#/work/${next.slug}"><span class="cap muted">Next film</span><b>${next.title} →</b></a>
+    </div>`;
+
+  // Running timecode on the hero, 24 fps
+  const tc = document.getElementById('tc');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const t0 = performance.now();
+    const p = (n) => String(n).padStart(2, '0');
+    const tick = (t) => {
+      const f = Math.floor(((t - t0) / 1000) * 24);
+      tc.textContent = `01:${p(Math.floor(f / 1440) % 60)}:${p(Math.floor(f / 24) % 60)}:${p(f % 24)}`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // Credits roll: pause control
+  const roll = document.getElementById('roll');
+  document.getElementById('roll-ctl').addEventListener('click', (e) => {
+    const paused = roll.classList.toggle('paused');
+    e.currentTarget.setAttribute('aria-pressed', String(paused));
+    e.currentTarget.textContent = paused ? 'Play roll' : 'Pause roll';
+  });
+
+  // Route the confirmation to the right agent
+  document.getElementById('r-type').addEventListener('change', (e) => {
+    document.getElementById('rep-to').textContent = /Feature|Short/.test(e.target.value) ? 'Tobias' : 'Dora';
+  });
+</script>
+</body>
+</html>

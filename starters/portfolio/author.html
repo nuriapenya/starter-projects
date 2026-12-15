@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clara Whitlow · Novelist</title>
+<meta name="description" content="Clara Whitlow writes novels and short stories about families, weather and the sea. Her new novel, The Salt Orchard, is out in March 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --ink: #1f1b17;
+    --muted: #736a5f;
+    --line: #d9d0c2;
+    --accent: #7b2f24;
+    --serif: 'Newsreader', Georgia, serif;
+    --pad: clamp(20px, 5vw, 72px);
+    --sec: clamp(96px, 13vw, 180px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.65 var(--serif); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
+  .lab { font: 500 12px/1.4 var(--serif); letter-spacing: 0.18em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  .ph { overflow: hidden; background: var(--line); }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 26px var(--pad); }
+  .name { font: 500 15px/1 var(--serif); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; }
+  header nav { display: flex; gap: clamp(14px, 2.6vw, 34px); }
+  header nav a { font: 500 12px/1 var(--serif); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color 150ms ease; }
+  header nav a:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 0; font: 500 12px/1 var(--serif); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease); }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn:active { transform: scale(0.98); }
+  .btn.fill { background: var(--ink); color: var(--bg); }
+  .btn.fill:hover { background: var(--accent); border-color: var(--accent); }
+
+  /* Hero: portrait beside the latest book */
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 6vw, 110px); align-items: end; padding: clamp(24px, 5vw, 72px) var(--pad) 0; }
+  .hero .portrait { aspect-ratio: 4 / 5; }
+  .latest .ph { aspect-ratio: 5 / 4; margin-bottom: 36px; }
+  .latest h1 { margin: 14px 0 18px; font: 300 clamp(46px, 6.4vw, 104px)/0.98 var(--serif); letter-spacing: -0.02em; }
+  .latest h1 em { font-weight: 300; }
+  .latest p { margin: 0 0 30px; max-width: 34ch; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; }
+  .acts { display: flex; flex-wrap: wrap; gap: 12px; }
+  .line-intro { margin: var(--sec) var(--pad) 0; padding-top: 28px; border-top: 1px solid var(--line); max-width: 1100px; font: 300 clamp(28px, 3.6vw, 52px)/1.2 var(--serif); letter-spacing: -0.01em; }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 36px; }
+  .sec-head h2 { margin: 0; font: 300 clamp(40px, 5vw, 76px)/1 var(--serif); letter-spacing: -0.015em; }
+
+  /* Books index */
+  .books { border-top: 1px solid var(--ink); }
+  .book { display: grid; grid-template-columns: 80px 1fr 1.1fr 120px; gap: clamp(16px, 3vw, 40px); align-items: center; padding: 26px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .book h3 { margin: 0; font: 400 italic clamp(28px, 3vw, 42px)/1.05 var(--serif); transition: color 160ms ease; }
+  .book p { margin: 0; color: var(--muted); max-width: 42ch; font-size: 17px; }
+  .book .ph { aspect-ratio: 4 / 5; }
+  .book img { transition: transform 900ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .book:hover h3 { color: var(--accent); } .book:hover img { transform: scale(1.04); } }
+
+  .praise { padding: var(--sec) var(--pad) 0; text-align: center; }
+  .praise blockquote { margin: 0 auto; max-width: 24ch; font: 300 italic clamp(32px, 4.2vw, 62px)/1.15 var(--serif); }
+  .praise figcaption { margin-top: 26px; }
+
+  /* Events */
+  .events { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .events li { display: grid; grid-template-columns: 140px 1fr 1fr auto; gap: 20px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .events .d { font: 400 26px/1 var(--serif); }
+  .events b { font-weight: 500; }
+  .events a { font: 500 12px/1 var(--serif); letter-spacing: 0.18em; text-transform: uppercase; text-underline-offset: 5px; }
+  .split { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(28px, 6vw, 110px); margin-top: var(--sec); }
+  .split h3 { margin: 0 0 14px; font: 300 clamp(32px, 3.4vw, 48px)/1.05 var(--serif); }
+  .split p { margin: 0; max-width: 36ch; color: var(--muted); }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 110px); align-items: center; }
+  .about .ph { aspect-ratio: 4 / 5; }
+  .about p { max-width: 44ch; margin: 0 0 16px; }
+  .about .big { font: 300 clamp(26px, 2.6vw, 36px)/1.3 var(--serif); margin-bottom: 26px; }
+
+  /* Forms */
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; }
+  .f { display: grid; gap: 6px; } .f.full { grid-column: 1 / -1; }
+  label { font: 500 11px/1.5 var(--serif); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: 400 18px/1.4 var(--serif); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #b9ae9e; border-radius: 0; padding: 8px 0 10px; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231f1b17' stroke-width='1.2'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  textarea { min-height: 100px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 6px; }
+  [data-done] { display: none; grid-column: 1 / -1; }
+  [data-done] p { margin: 0; font: 300 italic clamp(26px, 2.8vw, 38px)/1.25 var(--serif); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+  .news { text-align: center; padding-bottom: var(--sec); }
+  .news h2 { margin: 0 0 14px; font: 300 clamp(44px, 6vw, 92px)/1 var(--serif); letter-spacing: -0.02em; }
+  .news > p { margin: 0 auto 40px; max-width: 40ch; color: var(--muted); }
+  .news form { max-width: 720px; margin: 0 auto; grid-template-columns: 1fr 1.3fr auto; align-items: end; text-align: left; }
+
+  footer { padding: 36px var(--pad) 44px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+  footer a { text-decoration: none; } footer a:hover { color: var(--accent); }
+
+  /* Book page */
+  .bp { padding: clamp(24px, 4vw, 56px) var(--pad) 0; }
+  .bp-head { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 110px); align-items: end; margin-top: 36px; }
+  .bp-head .ph { aspect-ratio: 4 / 5; }
+  .bp-head h1 { margin: 14px 0 22px; font: 300 italic clamp(52px, 7.6vw, 128px)/0.98 var(--serif); letter-spacing: -0.02em; }
+  .bp-head .big { margin: 0 0 30px; max-width: 34ch; font: 300 clamp(21px, 1.9vw, 26px)/1.45 var(--serif); }
+  .bp-body { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(28px, 6vw, 110px); padding: var(--sec) 0 0; }
+  .bp-body dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 22px; margin: 0; align-content: start; font-size: 16px; }
+  .bp-body dd { margin: 0; }
+  .bp-body p { margin: 0 0 18px; max-width: 54ch; }
+  .bp-quote { margin: 30px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font: 300 italic 26px/1.35 var(--serif); }
+  .bp-pics { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 40px); padding-top: var(--sec); }
+  .bp-pics .ph { aspect-ratio: 4 / 5; }
+  .next { display: block; margin-top: var(--sec); padding-top: 22px; border-top: 1px solid var(--ink); text-decoration: none; text-align: center; }
+  .next b { display: block; margin-top: 10px; font: 300 italic clamp(40px, 7vw, 108px)/1 var(--serif); transition: color 160ms ease; }
+  .next:hover b { color: var(--accent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(16px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 900px) {
+    .hero, .about, .split, .bp-head, .bp-body { grid-template-columns: 1fr; }
+    .book { grid-template-columns: 56px 1fr 90px; }
+    .book p { grid-column: 2 / 3; grid-row: 2; }
+    .book .ph { grid-column: 3; grid-row: 1 / span 2; }
+    .events li { grid-template-columns: 110px 1fr auto; }
+    .events .where { grid-column: 2; grid-row: 2; }
+  }
+  @media (max-width: 560px) {
+    header nav a.hide-sm { display: none; }
+    form, .news form, .bp-pics { grid-template-columns: 1fr; }
+    .book { grid-template-columns: 1fr 80px; }
+    .book > .lab { display: none; }
+    .book p { grid-column: 1; }
+    .book .ph { grid-column: 2; }
+    .events li { grid-template-columns: 1fr; gap: 6px; }
+    .events .where { grid-column: 1; grid-row: auto; }
+  }
+</style>
+</head>
+<body data-site="Clara Whitlow" data-title="Clara Whitlow · Novelist">
+
+<header class="top">
+  <a class="name" href="#/">Clara Whitlow</a>
+  <nav aria-label="Main">
+    <a href="#/books">Books</a>
+    <a href="#/events">Events</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a href="#/newsletter">Newsletter</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero">
+    <div class="ph portrait"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=1600&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=1080&q=80&auto=format&fit=crop 1080w, https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=1600&q=80&auto=format&fit=crop 1600w" sizes="(max-width:900px) 100vw, 55vw" alt="Portrait of Clara Whitlow outdoors in late evening light" fetchpriority="high"></div>
+    <div class="latest">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=1200&q=80&auto=format&fit=crop" alt="An open hardback book held in a stripe of afternoon sun" loading="lazy"></div>
+      <span class="lab muted">New novel · March 2027</span>
+      <h1><em>The Salt Orchard</em></h1>
+      <p>Three sisters, one failing apple farm on the coast, and the summer the sea came into the trees.</p>
+      <div class="acts"><a class="btn fill" href="#/newsletter">Join the newsletter</a><a class="btn" href="#/work/the-salt-orchard">About the book</a></div>
+    </div>
+  </div>
+
+  <p class="line-intro rv">Clara Whitlow writes novels and stories about families, weather and the sea. She lives on the Northumberland coast and visits bookshops, schools and festivals all year.</p>
+
+  <section id="books" aria-labelledby="books-h">
+    <div class="sec-head"><h2 id="books-h">Books</h2><span class="lab muted">Three novels, one collection</span></div>
+    <div class="books" id="book-list"></div>
+  </section>
+
+  <figure class="praise rv" style="margin:0">
+    <blockquote>“Whitlow writes the sea the way other novelists write a difficult mother: with love, and from a safe distance.”</blockquote>
+    <figcaption class="lab muted">The Coastline Review, on A House in Winter Light</figcaption>
+  </figure>
+
+  <section id="events" aria-labelledby="events-h">
+    <div class="sec-head"><h2 id="events-h">Events</h2><span class="lab muted">Spring 2027 tour</span></div>
+    <ul class="events">
+      <li class="rv"><span class="d">18 Mar</span><span><b>Launch evening</b>, The Salt Orchard</span><span class="where muted">Harbour Books, Seahouses</span><a href="#/events">Reserve a seat</a></li>
+      <li class="rv"><span class="d">27 Mar</span><span><b>In conversation</b> with Tomas Reid</span><span class="where muted">Lantern Hall, York</span><a href="#/events">Reserve a seat</a></li>
+      <li class="rv"><span class="d">09 Apr</span><span><b>Reading and signing</b></span><span class="where muted">Quayside Bookshop, Edinburgh</span><a href="#/events">Reserve a seat</a></li>
+      <li class="rv"><span class="d">02 May</span><span><b>Writing the coast</b>, a workshop</span><span class="where muted">Northmoor Literary Festival</span><a href="#/events">Join the waitlist</a></li>
+    </ul>
+    <div class="split">
+      <div class="rv"><h3>Book an event</h3><p>For bookshops, festivals, libraries and schools. Readings from £350, workshops from £550, school visits by arrangement. Replies within a week.</p></div>
+      <form data-enquire novalidate aria-label="Event booking">
+        <div class="f"><label for="e-name">Your name</label><input id="e-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="e-email">Email</label><input id="e-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="e-org">Bookshop, festival or school</label><input id="e-org" name="org" autocomplete="organization" required></div>
+        <div class="f"><label for="e-type">Kind of event</label>
+          <select id="e-type" name="type" required><option value="">Choose one</option><option>Reading and signing</option><option>In conversation</option><option>Writing workshop</option><option>School visit</option></select></div>
+        <div class="f full"><label for="e-msg">Dates, audience size and anything else</label><textarea id="e-msg" name="message"></textarea></div>
+        <div class="form-foot"><button class="btn fill" type="submit">Send request</button></div>
+        <div data-done tabindex="-1" role="status"><p>Thank you, <span data-name></span>. I'll check my calendar and reply within a week.</p></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div class="ph rv"><img src="https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?w=1400&q=80&auto=format&fit=crop" alt="A notebook and fountain pen on a wooden writing desk" loading="lazy"></div>
+      <div class="rv">
+        <h2 id="about-h" class="lab muted" style="margin:0 0 20px">About</h2>
+        <p class="big">I grew up above a ferry office and started writing on the backs of timetables.</p>
+        <p>Before novels I spent ten years as a local newspaper reporter, which taught me to listen and to finish things. My books have been translated into eleven languages.</p>
+        <p>I write in the mornings, by hand, and walk the beach in the afternoons to work out what went wrong.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="newsletter" class="news" aria-labelledby="news-h">
+    <h2 id="news-h" class="rv">Letters from the coast</h2>
+    <p class="rv">One letter a month: what I'm writing, what I'm reading, and first news of new books and events. No spam, ever.</p>
+    <form data-enquire novalidate aria-label="Newsletter sign-up">
+      <div class="f"><label for="n-name">First name</label><input id="n-name" name="name" autocomplete="given-name" required></div>
+      <div class="f"><label for="n-email">Email</label><input id="n-email" name="email" type="email" autocomplete="email" required></div>
+      <button class="btn fill" type="submit">Join</button>
+      <div data-done tabindex="-1" role="status" style="text-align:center"><p>Welcome, <span data-name></span>. The next letter goes out on the first of the month.</p></div>
+    </form>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer class="lab">
+  <span>© 2026 Clara Whitlow</span>
+  <span><a href="#">Instagram</a> · <a href="mailto:clara@example.com">Email</a> · Agent: Fenwick &amp; Ross</span>
+  <span class="muted">Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'the-salt-orchard', title: 'The Salt Orchard', kind: 'Novel', year: 2027, pages: 352, pub: 'Harrow Press', img: 'photo-1506880018603-83d5b814b5a6', alt: 'An open hardback book in a stripe of sun',
+      line: 'Three sisters, one failing apple farm on the coast, and the summer the sea came into the trees.',
+      body: ['When a storm surge floods the family orchard, the three Ashby sisters come home for the first time in a decade to decide whether to sell. Over one long summer they replant, argue and slowly tell each other the truth about their father.', 'It is the book I have been trying to write for fifteen years. It began with a real orchard I walked past every day, and a single tree that kept fruiting after the flood.'],
+      quote: 'A quiet, salt-stung marvel. I read it in a day and missed it for a week.', by: 'Fiona Garland, novelist',
+      pics: [['photo-1490633874781-1c63cc424610', 'An open book with a dried leaf resting on its pages'], ['photo-1455390582262-044cdead277a', 'A fountain pen writing in a lined notebook']],
+      credits: [['Editor', 'Ruth Aldane'], ['Cover', 'Ines Marr'], ['Audiobook', 'Read by Hattie Crane']] },
+    { slug: 'a-house-in-winter-light', title: 'A House in Winter Light', kind: 'Novel', year: 2023, pages: 304, pub: 'Harrow Press', img: 'photo-1490633874781-1c63cc424610', alt: 'An open book with a dried autumn leaf on the page',
+      line: 'A widowed lighthouse keeper and the teenage girl sent to stay with him for one winter.',
+      body: ['Shortlisted for the Northmoor Prize and translated into nine languages. A novel about grief, small kindnesses and learning to cook for two again.', 'Most of it was written in the winter my own father was ill, at the kitchen table, with the radio on low.'],
+      quote: 'Tender without a gram of sentimentality.', by: 'The Coastline Review',
+      pics: [['photo-1474932430478-367dbb6832c1', 'Old cloth-bound books on a dark shelf'], ['photo-1471107340929-a87cd0f5b5f3', 'A notebook and pen on a wooden desk']],
+      credits: [['Editor', 'Ruth Aldane'], ['Prize', 'Shortlisted, Northmoor Prize 2024'], ['Translations', 'Nine languages']] },
+    { slug: 'small-rooms', title: 'Small Rooms', kind: 'Stories', year: 2020, pages: 208, pub: 'Harrow Press', img: 'photo-1457369804613-52c61a468e7d', alt: 'Loose book pages laid out edge to edge',
+      line: 'Eleven stories set in eleven rooms of the same seaside guesthouse, across one hundred years.',
+      body: ['Each story takes place in a single room on a single night. Read in order, they become the history of a family that never quite owns the house.', 'Two of the stories first appeared in literary magazines; the rest were written for this book.'],
+      quote: 'Every story a perfectly made room. You want to move in.', by: 'Ledger Books Quarterly',
+      pics: [['photo-1513001900722-370f803f498d', 'A stack of books lit by fairy lights by a window'], ['photo-1495446815901-a7297e633e8d', 'A row of worn paperbacks on a shelf']],
+      credits: [['Editor', 'Ruth Aldane'], ['Award', 'Winner, Harbourside Short Story Prize'], ['Audiobook', 'Read by the author']] },
+    { slug: 'the-ferrymans-daughter', title: "The Ferryman's Daughter", kind: 'Novel', year: 2017, pages: 288, pub: 'Calder & Finch', img: 'photo-1455390582262-044cdead277a', alt: 'A fountain pen writing in a lined notebook',
+      line: 'My first novel: a girl, a small island, and the one crossing her father never made.',
+      body: ['Written over five years of early mornings before newspaper shifts. It found a publisher after thirty-one rejections and is still the book readers write to me about most.', 'A new edition with an afterword is out in paperback this spring.'],
+      quote: 'A debut with the patience of a much older writer.', by: 'Northern Books Weekly',
+      pics: [['photo-1481627834876-b7833e8f5570', 'A long library aisle lined with old books'], ['photo-1519682337058-a94d519337bc', 'A hand holding a short stack of books against a pale wall']],
+      credits: [['Editor', 'Owen Calder'], ['Prize', 'Longlisted, First Novel Award 2018'], ['New edition', '2027, with an afterword']] },
+  ];
+
+  document.getElementById('book-list').innerHTML = WORK.map((w) => `
+    <a class="book rv" href="#/work/${w.slug}">
+      <span class="lab muted">${w.year}</span>
+      <h3>${w.title}</h3>
+      <p>${w.line}</p>
+      <div class="ph">${pic(w.img, w.alt, '', '120px')}</div>
+    </a>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="bp">
+      <a class="lab muted" href="#/books" style="text-decoration:none">← All books</a>
+      <div class="bp-head">
+        <div class="ph">${pic(w.img, w.alt, '', '(max-width:900px) 100vw, 50vw')}</div>
+        <div><span class="lab muted">${w.kind} · ${w.year} · ${w.pub}</span><h1>${w.title}</h1>
+          <p class="big">${w.line}</p>
+          <div class="acts"><a class="btn fill" href="#/newsletter">Join the newsletter</a><a class="btn" href="#/events">Book an event</a></div></div>
+      </div>
+      <div class="bp-body">
+        <dl class="lab"><dt class="muted">Published</dt><dd>${w.pub}, ${w.year}</dd><dt class="muted">Length</dt><dd>${w.pages} pages</dd>
+          ${w.credits.map(([k, v]) => `<dt class="muted">${k}</dt><dd>${v}</dd>`).join('')}</dl>
+        <div>${w.body.map((p) => `<p>${p}</p>`).join('')}
+          <figure style="margin:0"><blockquote class="bp-quote">“${w.quote}”</blockquote><figcaption class="lab muted" style="margin-top:12px">${w.by}</figcaption></figure></div>
+      </div>
+      <div class="bp-pics">${w.pics.map(([id, alt]) => `<div class="ph rv">${pic(id, alt, '', '(max-width:560px) 100vw, 50vw')}</div>`).join('')}</div>
+      <a class="next" href="#/work/${next.slug}"><span class="lab muted">Next book</span><b>${next.title} →</b></a>
+    </div>`;
+</script>
+</body>
+</html>

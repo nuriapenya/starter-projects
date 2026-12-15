@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ottie Fenn Ceramics · Handmade tableware and vessels</title>
+<meta name="description" content="Wheel-thrown and hand-built stoneware by Ottie Fenn. Small batches from a studio in Falmouth, plus weekend workshops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ede6da;
+    --card: #e4dbcc;
+    --ink: #3a332b;
+    --muted: #857a6c;
+    --line: #d3c8b6;
+    --clay: #a4643f;
+    --sans: 'Manrope', system-ui, sans-serif;
+    --pad: clamp(20px, 5vw, 72px);
+    --sec: clamp(88px, 12vw, 176px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1.5px solid var(--clay); outline-offset: 4px; }
+  .lab { font: 500 11px/1.5 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  .ph { overflow: hidden; background: var(--card); }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px var(--pad); }
+  .name { font: 600 12px/1 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; text-decoration: none; }
+  header nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 34px); }
+  header nav a { font: 500 11px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; }
+  header nav a:not(.btn):hover { color: var(--clay); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; font: 500 11px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease); }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn:active { transform: scale(0.98); }
+  .btn.fill { background: var(--ink); color: var(--bg); }
+  .btn.fill:hover { background: var(--clay); border-color: var(--clay); }
+
+  .hero { padding: 0 var(--pad); }
+  .hero .ph { aspect-ratio: 16 / 10; max-height: 88svh; width: 100%; }
+  .hero-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; padding-top: clamp(28px, 4vw, 48px); }
+  .hero h1 { margin: 0; max-width: 22ch; font: 300 clamp(30px, 3.6vw, 52px)/1.15 var(--sans); letter-spacing: -0.02em; }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vw, 48px); }
+  .sec-head h2 { margin: 0; font: 300 clamp(28px, 3vw, 40px)/1.1 var(--sans); letter-spacing: -0.02em; }
+
+  .shop { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(28px, 3.4vw, 48px) clamp(14px, 2vw, 28px); }
+  .item { display: block; text-decoration: none; }
+  .item .ph { aspect-ratio: 1 / 1; }
+  .item img { transition: transform 1200ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .item:hover img { transform: scale(1.03); } }
+  .item p { display: flex; justify-content: space-between; gap: 10px; margin: 14px 0 0; font-size: 15px; }
+  .item .sold { color: var(--muted); text-decoration: line-through; }
+
+  .ws { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(28px, 6vw, 96px); align-items: start; }
+  .ws .ph { aspect-ratio: 4 / 5; }
+  .ws-row { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .ws-row > div { padding: 24px 22px 0 0; }
+  .ws-row > div + div { padding-left: 22px; border-left: 1px solid var(--line); }
+  .ws-row h3 { margin: 10px 0 8px; font: 400 21px/1.25 var(--sans); letter-spacing: -0.01em; }
+  .ws-row p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+
+  .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: center; }
+  .about .big { margin: 0 0 18px; font: 300 clamp(24px, 2.4vw, 32px)/1.4 var(--sans); letter-spacing: -0.015em; }
+  .about p { max-width: 50ch; }
+  .about .ph { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; }
+  .about blockquote { margin: 32px 0 0; padding-top: 22px; border-top: 1px solid var(--line); font: 400 19px/1.5 var(--sans); }
+
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; max-width: 820px; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 500 11px/1.5 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: 400 16px/1.4 var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #bcae99; border-radius: 0; padding: 8px 0 10px; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%233a332b' stroke-width='1.2'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  textarea { min-height: 100px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  [data-done] { display: none; grid-column: 1 / -1; }
+  [data-done] p { margin: 0; font: 300 clamp(22px, 2.4vw, 30px)/1.35 var(--sans); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  body > footer { margin-top: var(--sec); padding: 32px var(--pad) 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+  body > footer a { text-decoration: none; }
+  body > footer a:hover { color: var(--clay); }
+
+  /* Collection page */
+  .cp { padding: clamp(24px, 4vw, 56px) var(--pad) 0; }
+  .cp-head { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 6vw, 96px); align-items: end; padding: clamp(28px, 5vw, 64px) 0 clamp(32px, 5vw, 64px); }
+  .cp-head h1 { margin: 14px 0 0; font: 300 clamp(44px, 7vw, 104px)/1 var(--sans); letter-spacing: -0.035em; }
+  .cp-head p { margin: 0; max-width: 46ch; }
+  .cp-lead { aspect-ratio: 16 / 9; }
+  .cp-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(14px, 2vw, 28px); padding-top: clamp(56px, 8vw, 112px); }
+  .cp-care { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(24px, 6vw, 96px); margin-top: clamp(56px, 8vw, 112px); padding-top: 24px; border-top: 1px solid var(--line); }
+  .cp-care dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 24px; margin: 0; }
+  .cp-care dd { margin: 0; }
+  .next { display: block; margin-top: clamp(80px, 10vw, 160px); padding-top: 22px; border-top: 1px solid var(--line); text-decoration: none; }
+  .next b { display: block; margin-top: 10px; font: 300 clamp(36px, 5.6vw, 80px)/1.05 var(--sans); letter-spacing: -0.03em; transition: color 200ms ease; }
+  .next:hover b { color: var(--clay); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(16px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 900px) {
+    .shop { grid-template-columns: repeat(2, 1fr); }
+    .ws, .about, .cp-head, .cp-care { grid-template-columns: 1fr; }
+    .ws .ph { aspect-ratio: 16 / 10; }
+    .about .ph { max-width: 360px; }
+  }
+  @media (max-width: 560px) {
+    .ws-row, form, .cp-items { grid-template-columns: 1fr; }
+    .ws-row > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 16px; }
+    header nav a.hide-sm { display: none; }
+    .hero .ph { aspect-ratio: 4 / 5; }
+    .btn { padding: 12px 16px; letter-spacing: 0.14em; }
+  }
+</style>
+</head>
+<body data-site="Ottie Fenn Ceramics" data-title="Ottie Fenn Ceramics · Handmade tableware and vessels">
+
+<header class="top">
+  <a class="name" href="#/">Ottie Fenn</a>
+  <nav aria-label="Main">
+    <a href="#/shop">Shop</a>
+    <a class="hide-sm" href="#/workshops">Workshops</a>
+    <a class="hide-sm" href="#/about">About</a>
+    <a class="btn" href="#/shop">Shop the collection</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero">
+    <div class="ph"><img src="https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?w=2200&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?w=1080&q=80&auto=format&fit=crop 1080w, https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?w=2200&q=80&auto=format&fit=crop 2200w" sizes="100vw" alt="A large cream stoneware jar on a marble plinth beside a trailing plant" fetchpriority="high"></div>
+    <div class="hero-row">
+      <h1>Stoneware for the table and the shelf, thrown by hand in Falmouth.</h1>
+      <a class="btn fill" href="#/shop">Shop the collection →</a>
+    </div>
+  </div>
+
+  <section id="shop" aria-labelledby="shop-h">
+    <div class="sec-head"><h2 id="shop-h">The winter collection</h2><span class="lab muted">Made in batches of twenty · Ships in 5 days</span></div>
+    <div class="shop" id="shop-grid"></div>
+  </section>
+
+  <section id="workshops" aria-labelledby="ws-h">
+    <div class="ws">
+      <div class="ph rv"><img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=1200&q=80&auto=format&fit=crop" alt="Clay-covered hands shaping a pot on a spinning wheel" loading="lazy"></div>
+      <div>
+        <div class="sec-head"><h2 id="ws-h">Workshops</h2><span class="lab muted">Six people at a time</span></div>
+        <div class="ws-row">
+          <div class="rv"><span class="lab muted">Saturdays</span><h3>Wheel taster</h3><p>Three hours on the wheel. Take home two pots, glazed and fired.</p><span class="lab">£85</span></div>
+          <div class="rv"><span class="lab muted">Weekends</span><h3>Two-day throwing</h3><p>Centre, throw, trim and glaze a set of four cups.</p><span class="lab">£240</span></div>
+          <div class="rv"><span class="lab muted">By request</span><h3>Private table</h3><p>For birthdays and teams, up to six. Tea and cake included.</p><span class="lab">From £420</span></div>
+        </div>
+        <p style="margin-top:36px"><a class="btn" href="#/enquire">Book a workshop</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div>
+        <span class="lab muted" id="about-h">About the studio</span>
+        <p class="big" style="margin-top:18px">I make things to be used every day and washed up after. Nothing here is too good for the dishwasher.</p>
+        <p class="muted">I trained in Stoke, then spent six years making for other potters before opening my own studio by the harbour in 2019. Glazes are mixed here, from local clay and ash.</p>
+        <blockquote>The cups are the right weight in the hand. We now own eleven and use them all.<footer class="lab muted" style="margin-top:12px">Hal Penrose · Customer since 2021</footer></blockquote>
+      </div>
+      <div class="ph rv"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=900&q=80&auto=format&fit=crop" alt="Portrait of Ottie Fenn by the water" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="enquire" aria-labelledby="enq-h">
+    <div class="sec-head"><h2 id="enq-h">Workshops, wholesale and commissions</h2><span class="lab muted">Reply within 2 days</span></div>
+    <form data-enquire novalidate>
+      <div class="f"><label for="e-name">Your name</label><input id="e-name" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="e-email">Email</label><input id="e-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="f full"><label for="e-what">About</label>
+        <select id="e-what" name="what" required><option value="">Choose one</option><option>Wheel taster</option><option>Two-day throwing</option><option>Private table</option><option>Wholesale for a shop or restaurant</option><option>A commission</option></select></div>
+      <div class="f full"><label for="e-msg">Anything else</label><textarea id="e-msg" name="message" placeholder="Dates, how many people, or what you'd like made."></textarea></div>
+      <div class="form-foot"><button class="btn fill" type="submit">Send</button><span class="lab muted">Or write to studio@example.com</span></div>
+      <div data-done tabindex="-1" role="status"><p>Thank you, <span data-name></span>. I'll be in touch from the studio soon.</p></div>
+    </form>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer>
+  <span class="lab">Ottie Fenn Ceramics</span>
+  <span class="lab muted">Studio 3, Bar Road, Falmouth · <a href="#">Instagram</a></span>
+  <span class="lab muted">© 2026 · Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'chalk', title: 'Chalk', glaze: 'Speckled white satin', clay: 'Buff stoneware', img: 'photo-1610701596007-11502861dcfa', alt: 'Speckled cream cups of different heights on a white table',
+      line: 'Everyday cups and tumblers in a dry white glaze that shows the iron in the clay.',
+      items: [['Tumbler', '£28', 'photo-1610701596007-11502861dcfa', 'Speckled white tumblers'], ['Stacking cup', '£32', 'photo-1590422749897-47036da0b0ff', 'Four handmade cups stacked'], ['Mug', '£36', 'photo-1514228742587-6b1558fcca3d', 'A round white mug on a white table']] },
+    { slug: 'harbour', title: 'Harbour', glaze: 'Sea-blue and slate', clay: 'Grey stoneware', img: 'photo-1578749556568-bc2c40e68b61', alt: 'Stacks of pale blue and dark slate plates and bowls on wooden slats',
+      line: 'Plates and bowls in the two colours of the harbour at low tide.',
+      items: [['Side plate', '£30', 'photo-1578749556568-bc2c40e68b61', 'Stacked blue and slate plates'], ['Dinner plate', '£42', 'photo-1610701596061-2ecf227e85b2', 'Plates and bowls on a kitchen counter']] },
+    { slug: 'stone', title: 'Stone', glaze: 'Unglazed exterior, ash interior', clay: 'Dark stoneware', img: 'photo-1565193566173-7a0ee3dbe261', alt: 'Three tall grey bottles against a dark wall',
+      line: 'Tall bottles and bud vases, left raw outside so they feel like beach stones.',
+      items: [['Bud vase', '£34', 'photo-1565193566173-7a0ee3dbe261', 'Grey bottle vases'], ['Sake bottle', '£48', 'photo-1525974160448-038dacadcc71', 'A white bottle with two small cups']] },
+    { slug: 'pinch', title: 'Pinch', glaze: 'Raw, waxed', clay: 'Sand stoneware', img: 'photo-1631125915902-d8abe9225ff2', alt: 'Three pinched sand-coloured vessels on a stone block',
+      line: 'Hand-built vessels, pinched rather than thrown. No two are the same shape.',
+      items: [['Small vessel', '£54', 'photo-1631125915902-d8abe9225ff2', 'Pinched sand vessels'], ['Jar', '£120', 'photo-1612196808214-b8e1d6145a8c', 'A large cream jar on a plinth']] },
+  ];
+  const SHOP = [
+    ['Tumbler', 'Chalk', '£28', 'chalk', 'photo-1610701596007-11502861dcfa', 'Speckled cream tumblers on a white table'],
+    ['Pinched vessel', 'Pinch', '£54', 'pinch', 'photo-1631125915902-d8abe9225ff2', 'Three pinched sand-coloured vessels'],
+    ['Side plates, set of four', 'Harbour', '£110', 'harbour', 'photo-1578749556568-bc2c40e68b61', 'Blue and slate plates stacked on wood'],
+    ['Bud vases', 'Stone', '£34', 'stone', 'photo-1565193566173-7a0ee3dbe261', 'Grey bottle vases against a dark wall'],
+    ['Stacking cups', 'Chalk', '£32', 'chalk', 'photo-1590422749897-47036da0b0ff', 'Four cream cups stacked on their sides'],
+    ['Sake set', 'Stone', '£86', 'stone', 'photo-1525974160448-038dacadcc71', 'A white bottle with two small cups'],
+    ['Kitchen set', 'Harbour', '£240', 'harbour', 'photo-1610701596061-2ecf227e85b2', 'Plates, bowls and boards on a kitchen counter'],
+    ['Breakfast mug', 'Chalk', 'Sold out', 'chalk', 'photo-1514228742587-6b1558fcca3d', 'A round white mug on a white table'],
+  ];
+
+  document.getElementById('shop-grid').innerHTML = SHOP.map(([n, c, p, s, id, alt]) => `
+    <a class="item rv" href="#/work/${s}">
+      <div class="ph">${pic(id, alt, '', '(max-width:900px) 50vw, 25vw')}</div>
+      <p><span>${n}<br><span class="muted">${c}</span></span><span class="${p === 'Sold out' ? 'sold' : ''}">${p}</span></p>
+    </a>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="cp">
+      <a class="lab muted" href="#/shop" style="text-decoration:none">← The collection</a>
+      <div class="cp-head"><div><span class="lab muted">Collection</span><h1>${w.title}</h1></div><p>${w.line}</p></div>
+      <div class="ph cp-lead">${pic(w.img, w.alt)}</div>
+      <div class="cp-items">${w.items.map(([n, p, id, alt]) => `
+        <div class="item rv"><div class="ph">${pic(id, alt, '', '(max-width:560px) 100vw, 33vw')}</div><p><span>${n}</span><span>${p}</span></p></div>`).join('')}</div>
+      <div class="cp-care">
+        <span class="lab muted">Details</span>
+        <div><dl><dt class="muted">Clay</dt><dd>${w.clay}</dd><dt class="muted">Glaze</dt><dd>${w.glaze}</dd><dt class="muted">Care</dt><dd>Dishwasher and microwave safe</dd><dt class="muted">Made</dt><dd>Falmouth, in batches of twenty</dd></dl>
+          <p style="margin-top:32px"><a class="btn fill" href="#/enquire">Order from ${w.title}</a></p></div>
+      </div>
+      <a class="next" href="#/work/${next.slug}"><span class="lab muted">Next collection</span><b>${next.title} →</b></a>
+    </div>`;
+</script>
+</body>
+</html>

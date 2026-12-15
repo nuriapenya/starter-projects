@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marit Lowe · Composer and pianist</title>
+<meta name="description" content="Marit Lowe is a composer and pianist from Bergen. Records, film scores and live shows. Booking enquiries for concerts, festivals and commissions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #15120f;
+    --text: #efe4d2;
+    --muted: #93897b;
+    --line: #2e2923;
+    --accent: #d08a5c;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Instrument Sans', system-ui, sans-serif;
+    --pad: clamp(20px, 5vw, 72px);
+    --sec: clamp(96px, 13vw, 176px);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+  .lab { font: 500 11px/1.5 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  header.top { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px var(--pad); background: rgba(21,18,15,0.9); backdrop-filter: blur(10px); }
+  .mark { font: 400 22px/1 var(--serif); text-decoration: none; white-space: nowrap; }
+  header nav { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 34px); }
+  header nav a:not(.btn) { font: 500 11px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color 160ms ease; }
+  header nav a:not(.btn):hover { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; background: transparent; color: var(--text); border: 1px solid #5a5248; border-radius: 999px; font: 500 11px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: border-color 160ms ease, color 160ms ease; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .txt { text-decoration: none; border-bottom: 1px solid #5a5248; padding-bottom: 2px; transition: color 160ms ease, border-color 160ms ease; }
+  .txt:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* Hero: name beside one large portrait */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: end; padding: clamp(32px, 5vw, 72px) var(--pad) 0; }
+  .hero h1 { margin: 0; font: 400 clamp(72px, 12vw, 220px)/0.86 var(--serif); letter-spacing: -0.02em; }
+  .hero h1 em { display: block; padding-left: 0.5em; }
+  .hero p { margin: clamp(28px, 4vw, 48px) 0 28px; max-width: 34ch; font-size: 19px; color: #d6cbb9; }
+  .hero .ph { aspect-ratio: 4 / 5; overflow: hidden; }
+
+  section { padding: var(--sec) var(--pad) 0; }
+  .sh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .sh h2 { margin: 0; font: 400 clamp(40px, 5vw, 72px)/1 var(--serif); }
+
+  /* Releases */
+  .rel { display: grid; grid-template-columns: clamp(72px, 10vw, 132px) 1fr auto; gap: clamp(18px, 3vw, 40px); align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .rel .cover { aspect-ratio: 1; overflow: hidden; background: #221d18; }
+  .rel h3 { margin: 0 0 4px; font: 400 clamp(28px, 3vw, 44px)/1.05 var(--serif); }
+  .rel h3 a { text-decoration: none; transition: color 160ms ease; }
+  .rel h3 a:hover { color: var(--accent); }
+
+  .alone { padding: var(--sec) 0 0; }
+  .alone .ph { aspect-ratio: 21 / 9; overflow: hidden; }
+  .alone p { margin: 14px var(--pad) 0; }
+
+  /* Shows */
+  .shows { list-style: none; margin: 0; padding: 0; }
+  .shows li { display: grid; grid-template-columns: 130px 1fr 1fr auto; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .shows .d { font: 400 26px/1 var(--serif); }
+  .shows b { font-weight: 500; }
+
+  blockquote.q { margin: 0 auto; max-width: 26ch; text-align: center; font: italic 400 clamp(30px, 3.6vw, 52px)/1.15 var(--serif); }
+  .q-by { display: block; margin-top: 22px; text-align: center; }
+
+  /* Booking */
+  .book { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(28px, 6vw, 96px); padding-top: 40px; }
+  .svc { list-style: none; margin: 24px 0 0; padding: 0; }
+  .svc li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; }
+  .f { display: grid; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  label { font: 500 11px/1.5 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: 400 17px/1.4 var(--sans); color: var(--text); background: transparent; border: 0; border-bottom: 1px solid #4a4239; border-radius: 0; padding: 8px 0 10px; color-scheme: dark; }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23efe4d2' stroke-width='1.2'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  select option { background: var(--bg); }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--accent); }
+  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  [data-done] { display: none; grid-column: 1 / -1; }
+  [data-done] p { margin: 0; font: italic 400 clamp(26px, 3vw, 40px)/1.2 var(--serif); }
+  form.is-sent > :not([data-done]) { display: none; }
+  form.is-sent [data-done] { display: block; }
+
+  footer { margin-top: var(--sec); padding: 32px var(--pad) 44px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  /* Release page */
+  .rp { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 96px); padding: clamp(32px, 5vw, 72px) var(--pad) 0; align-items: start; }
+  .rp .cover { aspect-ratio: 1; overflow: hidden; }
+  .rp h1 { margin: 18px 0 8px; font: 400 clamp(56px, 8vw, 128px)/0.92 var(--serif); }
+  .rp .big { margin: 28px 0; font: italic 400 clamp(24px, 2.4vw, 32px)/1.3 var(--serif); }
+  .tracks { margin: 0 0 28px; padding: 0; list-style: none; counter-reset: t; }
+  .tracks li { counter-increment: t; display: grid; grid-template-columns: 36px 1fr auto; padding: 10px 0; border-top: 1px solid var(--line); }
+  .tracks li::before { content: counter(t, decimal-leading-zero); color: var(--muted); font-size: 14px; }
+  .rp-wide { padding: var(--sec) var(--pad) 0; }
+  .rp-wide .ph { aspect-ratio: 16 / 9; overflow: hidden; }
+  .next { display: block; margin: var(--sec) var(--pad) 0; padding-top: 18px; border-top: 1px solid var(--line); text-decoration: none; }
+  .next b { display: block; margin-top: 10px; font: 400 clamp(44px, 7vw, 112px)/1 var(--serif); transition: color 160ms ease; }
+  .next:hover b { color: var(--accent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(16px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+  @media (max-width: 900px) {
+    .hero, .book, .rp { grid-template-columns: 1fr; }
+    .shows li { grid-template-columns: 100px 1fr auto; }
+    .shows .venue { grid-column: 2; grid-row: 2; }
+    .shows .txt { grid-column: 3; grid-row: 1; }
+  }
+  @media (max-width: 560px) {
+    form { grid-template-columns: 1fr; }
+    .rel { grid-template-columns: 72px 1fr; }
+    .rel .txt { grid-column: 2; justify-self: start; }
+    .shows li { grid-template-columns: 1fr auto; gap: 6px 16px; }
+    .shows .d { grid-column: 1 / -1; }
+    .shows .venue { grid-column: 1; grid-row: auto; }
+    .shows .txt { grid-column: 2; grid-row: 2; }
+    header nav a.hide-sm { display: none; }
+    .btn { padding: 11px 14px; letter-spacing: 0.12em; }
+  }
+</style>
+</head>
+<body data-site="Marit Lowe" data-title="Marit Lowe · Composer and pianist">
+
+<header class="top">
+  <a class="mark" href="#/">Marit Lowe</a>
+  <nav aria-label="Main">
+    <a class="hide-sm" href="#/music">Music</a>
+    <a class="hide-sm" href="#/shows">Shows</a>
+    <a class="btn" href="#/booking">Booking enquiries</a>
+  </nav>
+</header>
+
+<main data-view="home">
+  <div class="hero">
+    <div>
+      <h1>Marit <em>Lowe</em></h1>
+      <p>Composer and pianist from Bergen. Quiet records, film scores, and concerts in rooms with good acoustics.</p>
+      <a class="btn" href="#/booking">Booking enquiries →</a>
+    </div>
+    <div class="ph rv"><img src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?w=1400&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?w=800&q=80&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1517462964-21fdcec3f25b?w=1400&q=80&auto=format&fit=crop 1400w" sizes="(max-width:900px) 100vw, 50vw" alt="Portrait of Marit Lowe, dark hair, in a wool coat against a dark wall" fetchpriority="high"></div>
+  </div>
+
+  <section id="music" aria-labelledby="music-h">
+    <div class="sh"><h2 id="music-h">Releases</h2><span class="lab muted">2023 to 2026</span></div>
+    <div id="rel-list"></div>
+  </section>
+
+  <div class="alone">
+    <div class="ph rv"><img src="https://images.unsplash.com/photo-1519683109079-d5f539e1542f?w=2200&q=80&auto=format&fit=crop" alt="A gilded concert hall seen from the balcony, with an orchestra on stage" loading="lazy"></div>
+    <p class="lab muted">Low Weather with the Vestland Chamber Orchestra, Havnehuset, March 2026</p>
+  </div>
+
+  <section id="shows" aria-labelledby="shows-h">
+    <div class="sh"><h2 id="shows-h">Shows</h2><span class="lab muted">Spring 2027</span></div>
+    <ol class="shows" id="show-list"></ol>
+  </section>
+
+  <section aria-label="Press">
+    <blockquote class="q rv">Music that makes the room go still. Lowe writes the way snow falls.</blockquote>
+    <span class="q-by lab muted">The Northern Review, on Low Weather</span>
+  </section>
+
+  <section id="booking" aria-labelledby="book-h">
+    <div class="sh"><h2 id="book-h">Booking enquiries</h2><span class="lab muted">Reply within three working days</span></div>
+    <div class="book">
+      <div>
+        <p style="margin:0;max-width:36ch">Concerts, festivals, scores and commissions. Tell me the date, the room and the idea.</p>
+        <ul class="svc">
+          <li><span>Solo piano concert</span><span class="muted">from €1,400</span></li>
+          <li><span>Trio, with cello and electronics</span><span class="muted">from €3,200</span></li>
+          <li><span>Score for film or theatre</span><span class="muted">from €4,500</span></li>
+        </ul>
+        <p class="lab muted" style="margin-top:24px">Agent · Signe Haug · <a class="txt" href="mailto:signe@example.com">signe@example.com</a></p>
+      </div>
+      <form data-enquire novalidate aria-label="Booking enquiry">
+        <div class="f"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="b-type">Enquiry</label>
+          <select id="b-type" name="type" required><option value="">Choose one</option><option>Concert or festival</option><option>Score for film or theatre</option><option>Commission</option><option>Press</option></select></div>
+        <div class="f"><label for="b-date">Date</label><input id="b-date" name="date" type="date"></div>
+        <div class="f full"><label for="b-msg">Venue, city and anything else</label><textarea id="b-msg" name="message" required></textarea></div>
+        <div class="form-foot"><button class="btn" type="submit">Send enquiry →</button></div>
+        <div data-done tabindex="-1" role="status"><p>Thank you, <span data-name></span>. Signe or I will reply within three working days.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main data-view="work" hidden></main>
+
+<footer>
+  <span class="lab">© 2026 Marit Lowe</span>
+  <span class="lab"><a href="#">Instagram</a> · <a href="#">Bandcamp</a> · <a href="#">Newsletter</a></span>
+  <span class="lab muted">Built with WordPress.com</span>
+</footer>
+
+<script src="starter.js"></script>
+<script>
+  window.WORK = [
+    { slug: 'low-weather', title: 'Low Weather', kind: 'Album', year: 2026, label: 'Fjordlight Records', img: 'photo-1484402628941-0bb40fc029e7', alt: 'Album cover: fog drifting through a pine forest',
+      line: 'Nine pieces for piano and room tone, recorded over three winter nights.',
+      body: 'I recorded on an old upright in a wooden hall outside Bergen, with the microphones far enough back to hear the building. Nothing was edited inside a take.',
+      tracks: [['First Light', '4:12'], ['Low Weather', '6:40'], ['Coat Hooks', '3:05'], ['Ferry Lane', '5:22'], ['Snow on the Organ', '7:48']],
+      wide: ['photo-1513883049090-d0b7439799bf', 'Hands on the keys of a piano, in black and white'],
+      credits: 'Piano Marit Lowe · Recorded by Eirik Sand · Mastered by Ola Brekke' },
+    { slug: 'glasshouse', title: 'Glasshouse', kind: 'EP', year: 2025, label: 'Fjordlight Records', img: 'photo-1520523839897-bd0b52f945a0', alt: 'EP cover: piano keys in soft side light',
+      line: 'Four short pieces written in a botanical garden greenhouse, one for each season.',
+      body: 'Commissioned by the garden for its centenary. The rain on the glass roof is on every track, because there was no way to keep it out.',
+      tracks: [['March', '3:40'], ['June', '4:02'], ['September', '3:18'], ['December', '5:11']],
+      wide: ['photo-1507838153414-b4b713384a76', 'Pencilled score open on a music stand'],
+      credits: 'Piano Marit Lowe · Commissioned by Nordnes Garden Society' },
+    { slug: 'the-boathouse', title: 'The Boathouse', kind: 'Film score', year: 2024, label: 'Saltmarsh Pictures', img: 'photo-1470770841072-f978cf4d019e', alt: 'Score cover: a boathouse on a still mountain lake',
+      line: 'The score for a 14 minute short about two sisters and a house they have to sell.',
+      body: 'Three lines of dialogue in the whole film, so the music does most of the talking. Written for piano, cello and a recording of the lake at night.',
+      tracks: [['The Drive Up', '2:10'], ['Two Coffees', '3:24'], ['The Water', '4:50']],
+      wide: ['photo-1465847899084-d164df4dedc6', 'String players reading from scores during a session'],
+      credits: 'Music Marit Lowe · Cello Anja Rud · Director Ilse Varga' },
+    { slug: 'night-lines', title: 'Night Lines', kind: 'Single', year: 2024, label: 'Self-released', img: 'photo-1519608487953-e999c86e7455', alt: 'Single cover: an empty city street at night in purple light',
+      line: 'A piano piece with a synth bass, written on the last tram home.',
+      body: 'The only thing I have made with a drum machine. It ended up on two late-night radio playlists and in a car advert I said no to.',
+      tracks: [['Night Lines', '4:36'], ['Night Lines (piano only)', '4:10']],
+      wide: ['photo-1478737270239-2f02b77fc618', 'A studio microphone with a pop filter in a dark room'],
+      credits: 'Piano, synths Marit Lowe · Mixed by Jonas Pohl' },
+    { slug: 'field-recordings', title: 'Field Recordings, Vol. 1', kind: 'Album', year: 2023, label: 'Fjordlight Records', img: 'photo-1519681393784-d120267933ba', alt: 'Album cover: snowy mountains under a starry night sky',
+      line: 'Piano improvisations recorded outdoors on a portable keyboard, in seven places I love.',
+      body: 'A mountain hut, a ferry deck, a bus shelter in the rain. The places are as loud as the piano, and that was the point.',
+      tracks: [['Hut', '5:02'], ['Ferry Deck', '6:15'], ['Bus Shelter', '3:30'], ['Summit', '8:04']],
+      wide: ['photo-1458560871784-56d23406c091', 'A record spinning on a turntable'],
+      credits: 'Keys, recording Marit Lowe · Mastered by Ola Brekke' },
+  ];
+  const SHOWS = [
+    ['14 Feb', 'Bergen', 'Fjellsalen', 'Low Weather, solo'],
+    ['28 Feb', 'Oslo', 'Kirkesal Nord', 'Trio'],
+    ['12 Mar', 'Copenhagen', 'Havnekirken', 'Solo'],
+    ['03 Apr', 'Berlin', 'Spreeufer Saal', 'Trio'],
+    ['19 Apr', 'Leeds', 'Wharf Street Rooms', 'Solo, sold out'],
+  ];
+
+  document.getElementById('rel-list').innerHTML = WORK.map((w) => `
+    <div class="rel rv">
+      <a class="cover" href="#/work/${w.slug}" tabindex="-1" aria-hidden="true">${pic(w.img, w.alt, '', '132px')}</a>
+      <div><h3><a href="#/work/${w.slug}">${w.title}</a></h3><span class="lab muted">${w.kind} · ${w.year} · ${w.label}</span></div>
+      <a class="txt lab" href="#" data-listen>Listen<span class="sr"> to ${w.title}</span></a>
+    </div>`).join('');
+
+  document.getElementById('show-list').innerHTML = SHOWS.map(([d, city, venue, what]) => `
+    <li class="rv"><span class="d">${d}</span><b>${city}</b><span class="venue muted">${venue} · ${what}</span>
+      ${/sold out/.test(what) ? '<span class="lab muted">Sold out</span>' : `<a class="txt lab" href="#" data-listen>Tickets</a>`}</li>`).join('');
+
+  window.renderWork = (w, next) => `
+    <div class="rp">
+      <div class="cover">${pic(w.img, w.alt, '', '(max-width:900px) 100vw, 50vw')}</div>
+      <div>
+        <a class="lab muted" href="#/music" style="text-decoration:none">← All releases</a>
+        <h1>${w.title}</h1>
+        <span class="lab muted">${w.kind} · ${w.year} · ${w.label}</span>
+        <p class="big">${w.line}</p>
+        <ol class="tracks">${w.tracks.map(([t, l]) => `<li><span>${t}</span><span class="muted">${l}</span></li>`).join('')}</ol>
+        <p class="muted">${w.body}</p>
+        <p class="lab muted">${w.credits}</p>
+        <p style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:28px"><a class="txt lab" href="#" data-listen>Listen</a><a class="btn" href="#/booking">Booking enquiries →</a></p>
+      </div>
+    </div>
+    <div class="rp-wide"><div class="ph rv">${pic(w.wide[0], w.wide[1])}</div></div>
+    <a class="next" href="#/work/${next.slug}"><span class="lab muted">Next release · ${next.year}</span><b>${next.title} →</b></a>`;
+
+  // Streaming and ticket links are placeholders in this preview.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-listen]');
+    if (!a) return;
+    e.preventDefault();
+    a.firstChild.textContent = 'Links are off in this preview';
+  });
+</script>
+</body>
+</html>
