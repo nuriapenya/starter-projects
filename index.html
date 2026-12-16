@@ -238,6 +238,14 @@ a { color: var(--wpcom-link); }
 .rcount { font-size: 14px; color: var(--wpcom-text-2); margin: 20px 0 16px; }
 .sgrid, .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 16px; align-content: start; }
 .scard { color: inherit; text-decoration: none; display: block; }
+/* Real sites on WordPress.com: screenshot previews and a small label */
+.scard.is-real { position: relative; }
+.real-tag { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.94); color: #1e1e1e; font-size: 12px; font-weight: 500; line-height: 1.3; box-shadow: 0 1px 2px rgba(0,0,0,.12); pointer-events: none; }
+.s-shot { background: #fff; }
+.s-shot img { display: block; width: 100%; height: auto; }
+.real-kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 13px; color: var(--wpcom-text-2); }
+.real-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--wpcom-success); }
+.real-cap { margin: 12px 0 0; font-size: 13px; color: var(--wpcom-text-2); text-align: center; }
 .scard .thumb { border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
 .scard .thumb::after { content: ""; position: absolute; inset: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.07); transition: background var(--wpcom-dur-fast) var(--wpcom-ease); }
 .scard:hover .thumb::after { background: rgba(0,0,0,.04); }
@@ -626,6 +634,7 @@ dialog.plans::backdrop { background: rgba(16,21,23,.45); }
 	.mast .msearch { flex: 1; }
 	.brand svg { width: 134px; height: 18px; }
 	.lib, .detail, .about, .make, .ed-body, .co-grid { grid-template-columns: 1fr; }
+	.detail { grid-template-columns: minmax(0, 1fr); }
 	.side { position: static; }
 	.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.stage { position: static; height: 70vh; }
@@ -1160,6 +1169,118 @@ const FEAT = [
 	about: `One ${f.kind.toLowerCase()} block for the site you already have.`, forList: ['Existing WordPress.com sites'], ...f }));
 // Spread them through the grid: one in every six.
 FEAT.forEach((f, i) => R.splice(3 + i * 6, 0, f));
+// Real sites: starters built on WordPress.com, every page, form and button working. Previews are screenshots for now (starters/real/<id>/).
+// h = page height at 1280px wide, so the preview keeps its size before the image loads.
+const REAL = [
+	{ id: 'wedding-orchard', h: 3936, title: 'Maren & Theo', kind: 'Orchard wedding', sub: 'Events', plan: 'personal', cta: 'RSVP', tagline: 'We’re getting married in the orchard',
+	  blurb: 'An orchard wedding with a live countdown, the weekend’s schedule, a hotel map, FAQs, the registry and an RSVP form that works.',
+	  feats: [['RSVP form', 'Guests reply online, you get every answer.'], ['Countdown', 'Days to go, right at the top.'], ['Schedule and map', 'Where to be, when, and where to stay.']],
+	  uses: ['RSVP form', 'Countdown', 'Schedule', 'Map', 'FAQ', 'Registry links'], forList: ['Couples', 'Wedding planners'] },
+	{ id: 'trades-remodeller', h: 5815, title: 'Fennick & Rowe Carpentry', kind: 'Carpenter and remodeller', sub: 'Services', plan: 'premium', cta: 'Get a free quote', tagline: 'Carpentry and remodelling in Asheville',
+	  blurb: 'A remodeller and carpenter in Asheville with tap-to-call, a free-quote form, services, a projects page and a page for each town they cover.',
+	  feats: [['Quote form', 'The job, the address and a good time to call.'], ['Tap to call', 'One tap on a phone.'], ['A page per town', 'Each service area gets its own page.']],
+	  uses: ['Quote form', 'Tap to call', 'Service areas', 'Projects', 'Map', 'Opening hours'], forList: ['Carpenters and remodellers', 'Local trades'] },
+	{ id: 'podcast-show', h: 4346, title: 'Kept Hours', kind: 'Podcast', sub: 'Blog', plan: 'business', cta: 'Listen', tagline: 'A weekly interview show',
+	  blurb: 'A weekly interview show with the latest episode up top, an episode grid, show notes and transcripts for every episode, a be-a-guest form and a small merch shop.',
+	  feats: [['Episode pages', 'Show notes and transcript in tabs.'], ['Guest form', 'People pitch themselves to be on the show.'], ['Merch shop', 'A few products, paid by bank transfer.']],
+	  uses: ['Episodes', 'Show notes', 'Guest form', 'Newsletter', 'WooCommerce shop'], forList: ['Podcasters', 'Interview shows'] },
+	{ id: 'launch-coming-soon', h: 6223, title: 'Leatherhard', kind: 'Opening-soon ceramics shop', cat: 'Stores', sub: 'Store', plan: 'business', cta: 'Get on the list', tagline: 'Opening soon in Beacon, NY',
+	  blurb: 'An opening-soon page for a ceramics shop and open studio: a countdown to opening day, a sign-up list, pre-orders from the first kiln firing and a studio visit form.',
+	  feats: [['Countdown', 'Days until the doors open.'], ['Pre-orders', 'Sell the first firing before it’s out of the kiln.'], ['Visit form', 'Book a look around the studio.']],
+	  uses: ['Countdown', 'Email sign-up', 'WooCommerce pre-orders', 'Local pickup', 'Visit form', 'Map'], forList: ['Shops about to open', 'Makers and studios'] },
+	{ id: 'cake-studio', h: 5324, title: 'Wrenfield Cake Studio', kind: 'Custom cake studio', sub: 'Food and drink', plan: 'business', cta: 'Order a cake', tagline: 'Cakes made by one baker in Charlottesville',
+	  blurb: 'A one-baker cake studio in Charlottesville. Order cakes, cupcakes and a tasting box online for pickup, browse past work and send a wedding cake enquiry.',
+	  feats: [['Shop', 'Cakes, cupcakes and a tasting box, paid on pickup.'], ['Holiday pre-orders', 'A daily limit so you never take too many.'], ['Enquiry form', 'Dates, guests and flavours for wedding cakes.']],
+	  uses: ['WooCommerce shop', 'Pre-orders', 'Pay on pickup', 'Enquiry form', 'Delivery map', 'FAQ'], forList: ['Bakers and cake makers', 'Small food businesses'] },
+	{ id: 'author-crafted', h: 6153, title: 'Isla Marrick', kind: 'Literary novelist', sub: 'Portfolio', plan: 'business', cta: 'Read the first chapter', tagline: 'Novelist',
+	  blurb: 'A words-first site for a literary novelist: the new book up top, a books grid, a page for each book with a buy box, events and a first-chapter sign-up.',
+	  feats: [['Book pages', 'Cover, blurb, reviews and where to buy.'], ['First chapter', 'Readers sign up and get it by email.'], ['Signed copies', 'Pre-order in the shop.']],
+	  uses: ['Newsletter', 'Book pages', 'Events', 'WooCommerce pre-orders', 'Signed copies'], forList: ['Novelists', 'Poets and essayists'] },
+	{ id: 'author-speaker', h: 4616, title: 'Odette Varley', kind: 'Nature writer and speaker', sub: 'Portfolio', plan: 'business', cta: 'Book a talk', tagline: 'The wild next door.',
+	  blurb: 'A nature writer who also gives talks: talk topics with fees, dated talks, a booking enquiry, reviews, the new book and a fortnightly letter.',
+	  feats: [['Talks and fees', 'Each topic with what it costs.'], ['Booking enquiry', 'Date, audience and budget in one form.'], ['Letter', 'A fortnightly newsletter.']],
+	  uses: ['Speaking enquiry form', 'Talks list', 'Reviews', 'Newsletter', 'WooCommerce shop', 'Reservations'], forList: ['Writers who speak', 'Experts and coaches'] },
+	{ id: 'author-series', h: 4610, title: 'Freya Lumley', kind: 'Crime novelist', sub: 'Portfolio', plan: 'business', cta: 'Start the series', tagline: 'Crime fiction set in Sunderland',
+	  blurb: 'A crime novelist with a six-book series: the new book up top, a numbered series grid, a start-here page, a monthly letter and a signed set in the shop.',
+	  feats: [['Series grid', 'Every book, numbered, in reading order.'], ['Start here', 'A page for new readers.'], ['Signed set', 'The whole series in the shop.']],
+	  uses: ['Series grid', 'Start here page', 'Newsletter', 'Events', 'Contact form', 'WooCommerce shop'], forList: ['Series authors', 'Genre writers'] },
+	{ id: 'wedding-lake-ink', h: 4290, title: 'Agnese & Callum', kind: 'Destination wedding', sub: 'Events', plan: 'personal', cta: 'Reply', tagline: 'A weekend on Lake Como',
+	  blurb: 'A Lake Como weekend in oxblood ink on cream: a day-by-day schedule, a travel guide for guests flying in, a printed menu card and an RSVP with a link for each household.',
+	  feats: [['Household RSVP', 'Each household gets its own link.'], ['Travel guide', 'Flights, transfers and where to stay.'], ['Private guest list', 'Only you see who’s coming.']],
+	  uses: ['RSVP form', 'Household links', 'Private guest list', 'Schedule', 'Travel guide', 'Add to calendar'], forList: ['Couples marrying abroad', 'Wedding planners'] },
+	{ id: 'wedding-stone-ink', h: 4261, title: 'Celia & Marcus', kind: 'City wedding', sub: 'Events', plan: 'personal', cta: 'RSVP', tagline: 'A wedding at the print works',
+	  blurb: 'A city wedding in a Pittsburgh print works that opens on a printed invitation, with engagement photos, a menu card, a full household RSVP and a private guest list.',
+	  feats: [['Household RSVP', 'A row and a main course for every guest.'], ['Add to calendar', 'Google and Outlook in one tap.'], ['After the wedding', 'A page for the photos and thanks.']],
+	  uses: ['RSVP form', 'Household links', 'Private guest list', 'Add to calendar', 'Schedule', 'FAQ', 'Registry links'], forList: ['Couples', 'Wedding planners'] },
+	{ id: 'trades-general-contractor', h: 6223, title: 'Stavig Built', kind: 'Builder', sub: 'Services', plan: 'premium', cta: 'Get a quote', tagline: 'Homes built in Bozeman',
+	  blurb: 'A Bozeman builder with project pages and before-and-after sliders, local price ranges, a service-area map and a quote form that asks about the lot, budget and timing.',
+	  feats: [['Project pages', 'Before and after, with what it took.'], ['Prices and timing', 'Honest ranges for the area.'], ['Quote form', 'Lot, budget and timing up front.']],
+	  uses: ['Quote form', 'Tap to call', 'Project pages', 'Before and after', 'Prices', 'Team', 'Reviews', 'Service areas'], forList: ['Builders and contractors', 'Remodellers'] },
+	{ id: 'trades-electrician', h: 6223, title: 'Ottway Electric & Solar', kind: 'Electrician and solar', sub: 'Services', plan: 'premium', cta: 'Get a fixed price', tagline: 'Electrical and solar in Sacramento',
+	  blurb: 'A calm, photo-led site for an electrician and solar installer in Sacramento, with real prices for the big jobs, an urgent page and a fixed-price form one tap away.',
+	  feats: [['Fixed-price form', 'Customers can text a photo too.'], ['Prices', 'The big jobs, priced up front.'], ['Urgent page', 'What to do after hours.']],
+	  uses: ['Quote form', 'Tap to call', 'Prices', 'Before and after', 'Area check', 'Reviews', 'FAQ'], forList: ['Electricians', 'Solar installers'] },
+	{ id: 'trades-house-cleaning', h: 5722, title: 'Thursday House Cleaning', kind: 'Eco house cleaners', sub: 'Services', plan: 'premium', cta: 'Get a quote', tagline: 'Eco house cleaning in Ann Arbor',
+	  blurb: 'Eco house cleaners in Ann Arbor with prices by home size, the same named cleaner every visit, a room-by-room checklist and a quote form.',
+	  feats: [['Price guide', 'By home size, no surprises.'], ['Checklist', 'What gets done in every room.'], ['Same cleaner', 'Portraits of the team.']],
+	  uses: ['Quote form', 'Price guide', 'Checklist', 'Reviews', 'FAQ', 'Hiring page', 'Gift cleans'], forList: ['Cleaners', 'Home services'] },
+	{ id: 'trades-landscaping', h: 6223, title: 'Burdock & Vale', kind: 'Yard care and landscaping', sub: 'Services', plan: 'premium', cta: 'Get a quote', tagline: 'Yard care all year in Madison',
+	  blurb: 'Madison yard care that sells the whole year: a 12-month timetable, care plans with monthly prices, projects with before and after, and forms for quotes and plans.',
+	  feats: [['Care plans', 'Three plans with monthly prices.'], ['Year timetable', 'What happens in the yard each month.'], ['This month', 'Updates itself from the latest post.']],
+	  uses: ['Care plans', 'Quote form', 'Care plan form', 'Before and after', 'Timetable', 'Call bar'], forList: ['Landscapers', 'Gardeners'] },
+	{ id: 'plumber', h: 5546, title: 'Harbor & Sons.', kind: 'Plumber', sub: 'Services', plan: 'premium', cta: 'Book', tagline: 'Plumbing in Riverside',
+	  blurb: 'A plumbing company with Call and Book in the header, an emergency page, real Riverside prices, a booking form that remembers the service you tapped, and reviews.',
+	  feats: [['Booking form', 'Filled in with the service you picked.'], ['Emergency page', 'Starts with the water heater.'], ['Prices', 'Local prices for common jobs.']],
+	  uses: ['Booking form', 'Emergency page', 'Prices', 'Reviews', 'Service areas', 'Team', 'Careers form', 'FAQ'], forList: ['Plumbers', 'Heating and cooling'] },
+	{ id: 'coach', h: 6223, title: 'Amara Okafor', kind: 'Coach', sub: 'Services', plan: 'premium', cta: 'Book a free call', tagline: 'Coaching in the Bay Area',
+	  blurb: 'A coaching practice with a free-call request form, a book-a-session page, fees with insurance and employer payment, credentials and notes.',
+	  feats: [['Free call', 'A request form right in the first screen.'], ['Fees', 'Including insurance and employer payment.'], ['First session', 'What to expect, step by step.']],
+	  uses: ['Booking request form', 'Book a session', 'Fees', 'Credentials', 'FAQ', 'Blog'], forList: ['Coaches', 'Therapists and counsellors'] },
+	{ id: 'patisserie', h: 4994, title: 'Jean-Luc Pâtisserie', kind: 'Bakery', sub: 'Food and drink', plan: 'business', cta: 'Pre-order', tagline: 'A French pâtisserie in Brooklyn',
+	  blurb: 'A Brooklyn pâtisserie with a pre-order shop (pick a pickup day, pay at pickup), the daily menu as a paper card, hours and a map, and a wholesale form.',
+	  feats: [['Pre-orders', 'Pickup days with stock for each day.'], ['Menu card', 'Today’s prices, like the one on the counter.'], ['Wholesale form', 'For cafés and restaurants.']],
+	  uses: ['WooCommerce pre-orders', 'Pickup days', 'Pay at pickup', 'Menu with prices', 'Hours and map', 'Contact form', 'Wholesale form', 'FAQ'], forList: ['Bakeries and cafés', 'Food shops'] },
+	{ id: 'seafood-restaurant', h: 6114, title: 'Peirao', kind: 'Seafood restaurant', sub: 'Food and drink', plan: 'premium', cta: 'Book a table', tagline: 'A Galician seafood canteen',
+	  blurb: 'A Galician seafood canteen with the menu and prices, table requests, a private events form, gift cards, hours, a map and WhatsApp.',
+	  feats: [['Menu', 'Prices on the page, plus a PDF.'], ['Table requests', 'Closed days already blocked.'], ['Private events', 'A form for groups and parties.']],
+	  uses: ['Menu with prices', 'Table requests', 'Events form', 'Gift cards', 'Hours and map', 'FAQ', 'Reviews'], forList: ['Restaurants', 'Bars and canteens'] },
+	{ id: 'cleaning-company', h: 6223, title: 'Mop & Glow', kind: 'Cleaning company', sub: 'Services', plan: 'premium', cta: 'Book a clean', tagline: 'Home and office cleaning in Columbus',
+	  blurb: 'A Columbus cleaning company with Book and Call always in reach, booking and office quote forms with a price rail, prices for every home size, gift cards and hiring.',
+	  feats: [['Booking form', 'With the price shown as you fill it in.'], ['Office quotes', 'A separate form for businesses.'], ['Gift cards', 'A clean as a present.']],
+	  uses: ['Booking form', 'Quote form', 'Prices', 'Team', 'Reviews', 'Gift cards', 'Hiring form', 'Service area map'], forList: ['Cleaners', 'Home services'] },
+	{ id: 'furniture-shop', h: 5800, title: 'Repose', kind: 'Furniture shop', cat: 'Stores', sub: 'Store', plan: 'business', cta: 'Shop sofas', tagline: 'Sofas made in London',
+	  blurb: 'A London sofa workshop with a full store of 12 pieces in colourways and sizes, UK and international delivery, a showroom booking form and a trade application.',
+	  feats: [['Store', '12 products with colour, width and size options.'], ['Showroom', 'Hours, map and a booking form.'], ['Trade', 'An application form for designers.']],
+	  uses: ['WooCommerce store', 'Product options', 'Bank transfer', 'Delivery zones', 'Showroom booking', 'Trade form', 'Reviews', 'Newsletter'], forList: ['Furniture makers', 'Homeware shops'] },
+	{ id: 'art-director', h: 6223, title: 'Ilse Quennell', kind: 'Art director', sub: 'Portfolio', plan: 'premium', cta: 'Start a project', tagline: 'Art direction from Rotterdam',
+	  blurb: 'An art director’s portfolio with six case studies, project prices and day rates, and an enquiry form that asks what you need, your budget and when it starts.',
+	  feats: [['Case studies', 'Six projects, each with its own page.'], ['Prices', 'Project prices and day rates.'], ['Enquiry form', 'Need, budget and timing.']],
+	  uses: ['Enquiry form', 'Case studies', 'Prices', 'Reviews', 'Clients list', 'Newsletter', 'Journal'], forList: ['Art directors and designers', 'Freelancers'] },
+	{ id: 'ayurveda', h: 6223, title: 'Dosha', kind: 'Ayurvedic practitioner', sub: 'Services', plan: 'premium', cta: 'Book', tagline: 'Ayurveda in Los Angeles',
+	  blurb: 'An Ayurvedic practice in Los Angeles with a Book button on every screen, a booking request form, prices, gift cards, the team, an FAQ and a map.',
+	  feats: [['Booking requests', 'Pick a treatment with one tap.'], ['Gift cards', 'Ordered online, paid by phone.'], ['Hours and map', 'Easy to find, easy to call.']],
+	  uses: ['Booking request form', 'Gift card form', 'Prices', 'Team', 'Reviews', 'FAQ', 'Hours and map'], forList: ['Wellness practitioners', 'Spas and salons'] },
+	{ id: 'yoga-studio', h: 4617, title: 'Kamala Studio', kind: 'Yoga studio', sub: 'Fitness', plan: 'premium', cta: 'Book a class', tagline: 'Yoga in Silver Lake',
+	  blurb: 'A Silver Lake yoga studio with a 24-class weekly timetable where every Book button fills in the form, an intro offer, workshops, a retreat and teacher training.',
+	  feats: [['Timetable', 'Every class books in one tap.'], ['Workshops', 'Sign-up forms for workshops and a retreat.'], ['Teacher training', 'An application form.']],
+	  uses: ['Class timetable', 'Booking form', 'Prices', 'Workshop sign-up', 'Training application', 'Newsletter', 'Map'], forList: ['Yoga and pilates studios', 'Fitness classes'] },
+	{ id: 'dentist', h: 5971, title: 'Denton', kind: 'Dentist', sub: 'Services', plan: 'premium', cta: 'Book now', tagline: 'A dental practice in Bristol',
+	  blurb: 'A Bristol dental practice where Book now opens a request form for the clinician you picked, with an emergency page, prices in pounds, clinician profiles and a map.',
+	  feats: [['Booking requests', 'Filled in with the clinician you picked.'], ['Emergency page', 'With tap to call.'], ['Prices', 'Common treatments, priced up front.']],
+	  uses: ['Booking request form', 'Question form', 'Emergency page', 'Prices', 'Team profiles', 'Map', 'FAQ'], forList: ['Dentists', 'Clinics'] },
+	{ id: 'knitwear-shop', h: 5960, title: 'Woolfinch', kind: 'Knitwear shop', cat: 'Stores', sub: 'Store', plan: 'business', cta: 'Shop knits', tagline: 'Colourful knits from San Francisco',
+	  blurb: 'A colourful knitwear label in San Francisco with a store of 14 knits in colours and sizes, shipping and free pickup, a repair request form and a wholesale form.',
+	  feats: [['Store', '14 knits in every colour and size.'], ['Free repairs', 'A request form for mending.'], ['Wholesale', 'Stockists and an enquiry form.']],
+	  uses: ['WooCommerce store', 'Product options', 'Shipping and pickup', 'Repair form', 'Wholesale form', 'Size guide', 'Newsletter'], forList: ['Clothing labels', 'Small shops'] },
+	{ id: 'coffee-roaster', h: 6223, title: 'Cortado', kind: 'Coffee shop and roaster', sub: 'Food and drink', plan: 'business', cta: 'Order online', tagline: 'Coffee in Somerville',
+	  blurb: 'A Somerville coffee shop and roaster with an online shop for beans, a monthly beans plan, the full menu with prices, catering and wholesale forms, and events.',
+	  feats: [['Shop', 'Beans in sizes and grinds, paid at pickup.'], ['Monthly beans', 'A prepaid plan.'], ['Catering and wholesale', 'A form for each.']],
+	  uses: ['WooCommerce shop', 'Monthly plan', 'Pay at pickup', 'Menu with prices', 'Catering form', 'Wholesale form', 'Events', 'Newsletter'], forList: ['Coffee shops', 'Roasters'] },
+].map(x => ({ cat: 'Websites', real: true, shot: `starters/real/${x.id}/`, brand: x.title, line: x.kind, subline: x.blurb, font: 'sans',
+	pal: { bg: '#ffffff', fg: '#111111', ac: '#111111', soft: '#f0f0f0' },
+	about: 'A real site on WordPress.com, built this week with sample content. Every page, form and button works.', ...x, id: 'wp-' + x.id }));
+// Spread them through the grid: one in every four cards, from the second.
+REAL.forEach((x, i) => R.splice(Math.min(R.length, 1 + i * 4), 0, x));
 const byId = id => id === 'mix' ? mixR() : R.find(r => r.id === id);
 
 /* ===== Mix & match: one look plus the sections you pick, as a starter of its own ===== */
@@ -1318,6 +1439,8 @@ function feature(r, d, o) {
 	return `<div class="s-site fe fe-${r.feature}${m}" style="${bg};--ac:${ac}">${body}</div>`;
 }
 function site(r, d, o = {}) {
+	if (r.shot) return o.mobile ? `<div class="s-site s-shot m"><img src="${r.shot}phone.webp" alt="${esc(r.title)} on a phone" width="390" height="844" loading="lazy" decoding="async"></div>`
+		: `<div class="s-site s-shot"><img src="${r.shot}${o.still || o.small ? 'card' : 'page'}.webp" alt="${esc(r.title)} home page" width="1280" height="${r.h}" loading="lazy" decoding="async"></div>`;
 	if (r.src) return `<iframe class="pf" src="${r.src}" title="${esc(r.title)} preview" loading="lazy" tabindex="-1" data-m="${o.mobile ? 1 : 0}"></iframe>`;
 	d = d || {};
 	if (r.feature) return feature(r, d, o);
@@ -1475,7 +1598,7 @@ function seg(dev) {
 function gallery() {
 	const q = S.q.trim().toLowerCase();
 	const inCat = R.filter(r => S.cat === 'All' || r.cat === S.cat);
-	const list = inCat.filter(r => (!S.subs.length || S.subs.includes(r.sub)) && (!q || (r.title + r.line + r.sub + r.cat).toLowerCase().includes(q)));
+	const list = inCat.filter(r => (!S.real || r.real) && (!S.subs.length || S.subs.includes(r.sub)) && (!q || (r.title + r.line + r.sub + r.cat).toLowerCase().includes(q)));
 	const cats = ['All', 'Websites', 'Stores', 'Apps'];
 	const subs = [...new Set(R.map(r => r.sub))];
 	const pages = Math.max(1, Math.ceil(list.length / PER)), page = Math.min(Math.max(1, S.page || 1), pages);
@@ -1488,6 +1611,7 @@ function gallery() {
 	<div class="lib">
 		<aside class="side" aria-label="Filters"><h2>${list.length} ${list.length === 1 ? 'result' : 'results'}</h2>
 			<h3>Category</h3>${cats.map(c => `<button class="cat" data-cat="${c}" aria-pressed="${S.cat === c}"><span>${c}</span><span>${c === 'All' ? R.length : R.filter(r => r.cat === c).length}</span></button>`).join('')}
+			<h3>Show</h3><label class="sub"><input type="checkbox" data-real ${S.real ? 'checked' : ''}><span>Real sites on WordPress.com</span><span>${R.filter(r => r.real).length}</span></label>
 			<h3>Subcategory</h3>${subs.map(s => `<label class="sub"><input type="checkbox" data-sub="${esc(s)}" ${S.subs.includes(s) ? 'checked' : ''}><span>${esc(s)}</span><span>${R.filter(r => r.sub === s).length}</span></label>`).join('')}
 			<div class="mx-card"><div class="mx-faces" aria-hidden="true">${MIXLOOKS.slice(0, 4).map(id => `<i style="background-image:url(${img(PH[id].hero, 120)})"></i>`).join('')}</div>
 				<h3>Mix & match</h3><p>Pick a look, add the sections you need, and get a starter made for you.</p>
@@ -1544,7 +1668,7 @@ function thumbHTML(r, big) {
 }
 function scard(r, i) {
 	const big = i !== undefined;
-	return `<a class="scard" href="#/t/${r.id}"${big ? ` style="--i:${i % 3}"` : ''}>${thumbHTML(r, big)}
+	return `<a class="scard${r.real ? ' is-real' : ''}" href="#/t/${r.id}"${big ? ` style="--i:${i % 3}"` : ''}>${r.real ? '<span class="real-tag">Real site</span>' : ''}${thumbHTML(r, big)}
 		<div class="smeta"><div><b>${esc(r.title)}</b><span>${esc(r.kind || r.sub)}</span></div></div></a>`;
 }
 function paintResults() {
@@ -1573,25 +1697,25 @@ function recipe(r) {
 	return mast() + `<div class="wrap wide">
 	<div class="crumbs"><a href="#/">Starter projects</a> / <b>${esc(r.sub)}</b></div>
 	<div class="detail">
-		<div><div class="shell${m ? ' mobile' : ''}"><div class="frame${m ? ' mobile' : ''}" id="live" tabindex="0" aria-label="Live preview of ${esc(r.title)}">${site(r, S, { mobile: m })}</div></div>${seg(S.device)}</div>
+		<div><div class="shell${m ? ' mobile' : ''}"><div class="frame${m ? ' mobile' : ''}" id="live" tabindex="0" aria-label="${r.shot ? 'Screenshot' : 'Live preview'} of ${esc(r.title)}">${site(r, S, { mobile: m })}</div></div>${seg(S.device)}${r.shot ? '<p class="real-cap">A screenshot of the real site. The live preview on WordPress.com is coming soon.</p>' : ''}</div>
 		<form class="aside" id="make" novalidate>
-			<h1>${esc(r.title)}</h1>
+			${r.real ? '<p class="real-kicker"><span class="real-dot" aria-hidden="true"></span>Real site on WordPress.com</p>' : ''}<h1>${esc(r.title)}</h1>
 			<p class="desc">${esc(r.blurb)}</p>
 			<div class="quick">
 				${r.addon ? field('name', 'Your name', S.name, 'Ana Ribeiro') : field('business', 'Site name', S.business, r.brand)}
-				${r.addon ? '' : field('tagline', 'Headline', S.tagline, r.tagline)}
+				${r.addon || r.shot ? '' : field('tagline', 'Headline', S.tagline, r.tagline)}
 				${r.addon && r.extra ? field('extra', r.extra.label, S.extra, r.extra.value, r.extra.unit) : ''}
-				${r.addon || r.src ? '' : `<div class="field"><span class="lbl" id="pl">Colours</span><div class="dots" role="radiogroup" aria-labelledby="pl">${palOpts.map(([k, p]) => `<button type="button" class="dot" role="radio" data-pal="${k}" aria-checked="${S.palette === k}" title="${esc(p.name)}" aria-label="${esc(p.name)}" style="background:linear-gradient(135deg, ${p.bg} 0 50%, ${p.ac} 50% 100%)"></button>`).join('')}</div></div>`}
+				${r.addon || r.src || r.shot ? '' : `<div class="field"><span class="lbl" id="pl">Colours</span><div class="dots" role="radiogroup" aria-labelledby="pl">${palOpts.map(([k, p]) => `<button type="button" class="dot" role="radio" data-pal="${k}" aria-checked="${S.palette === k}" title="${esc(p.name)}" aria-label="${esc(p.name)}" style="background:linear-gradient(135deg, ${p.bg} 0 50%, ${p.ac} 50% 100%)"></button>`).join('')}</div></div>`}
 			</div>
 			<div class="cta"><button class="btn primary lg block" id="go">Start with this design</button></div>
 		</form>
 	</div>
 	<div class="about">
-		<div><h2>About this site</h2><p>${esc(r.about)} The layout, colours and fonts come from a real block theme, so the first version looks like this preview. Your agent changes it from there.</p>
+		<div><h2>About this site</h2><p>${esc(r.about)} ${r.shot ? 'Your copy starts exactly like this, and your agent changes it from there.' : 'The layout, colours and fonts come from a real block theme, so the first version looks like this preview. Your agent changes it from there.'}</p>
 			<div class="feats">${r.feats.map(([t, x]) => `<div><h4>${esc(t)}</h4><p>${esc(x)}</p></div>`).join('')}</div></div>
 		<div><h5>Designed for</h5><ul>${r.forList.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
 			<h5>Plan to publish</h5><ul><li>${esc(PLANS.find(p => p.id === recPlan(r)).name)}</li></ul>
-			<h5>What it uses</h5><div class="tags">${r.uses.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div></div>
+			<h5>${r.real ? 'What it has' : 'What it uses'}</h5><div class="tags">${r.uses.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div></div>
 	</div>
 	<section class="related" aria-labelledby="rel-h"><div class="rel-head"><h2 id="rel-h">More like this</h2><a href="#/">See all starter projects</a></div><div class="grid">${similar(r).map(card).join('')}</div></section>
 	</div>`;
@@ -1917,6 +2041,7 @@ function bind(view) {
 		q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); goSearch(q.value, true); } };
 		document.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { S.cat = b.dataset.cat; S.page = 1; route(); });
 		document.querySelectorAll('[data-page]').forEach(b => b.onclick = () => { S.page = +b.dataset.page; route(); $('.lib').scrollIntoView({ block: 'start' }); window.scrollBy(0, -88); });
+		$('[data-real]').onchange = e => { S.real = e.target.checked; S.page = 1; route(); };
 		document.querySelectorAll('[data-sub]').forEach(c => c.onchange = () => { const s = c.dataset.sub; S.subs = c.checked ? [...S.subs, s] : S.subs.filter(x => x !== s); S.page = 1; route(); });
 	}
 	if (view === 'mix') {
@@ -1948,7 +2073,7 @@ function bind(view) {
 		};
 	}
 	if (view === 'recipe') {
-		const live = () => { const f = $('#live'); if (r.src && f.querySelector('iframe')) { pfText(f.querySelector('iframe'), r); save(); return; } f.innerHTML = site(r, S, { mobile: S.device === 'mobile' }); fit(f); save(); };
+		const live = () => { const f = $('#live'); if (r.shot) { save(); return; } if (r.src && f.querySelector('iframe')) { pfText(f.querySelector('iframe'), r); save(); return; } f.innerHTML = site(r, S, { mobile: S.device === 'mobile' }); fit(f); save(); };
 		document.querySelectorAll('[data-k]').forEach(i => i.oninput = () => { S[i.dataset.k] = i.value; live(); });
 		document.querySelectorAll('[data-pal]').forEach(b => b.onclick = () => { S.palette = b.dataset.pal; document.querySelectorAll('[data-pal]').forEach(x => x.setAttribute('aria-checked', x === b)); live(); });
 		bindAgent(r);
